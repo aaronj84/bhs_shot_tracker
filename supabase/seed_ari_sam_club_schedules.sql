@@ -1,4 +1,4 @@
--- Add club schedules for Ari Mlikota and Sam Wood
+-- Add club schedules for Ari Mlikota, Sam Wood, and Lyla Thomas
 -- Safe to re-run: uses fixed demo UUIDs and upserts where possible
 
 -- First, ensure the Brighton high school players exist
@@ -7,7 +7,8 @@ insert into public.players (name, short_name)
 select v.name, v.short_name
 from (values
   ('Ari Mlikota', 'Ari'),
-  ('Sam Wood', 'Sam')
+  ('Sam Wood', 'Sam'),
+  ('Lyla Thomas', 'Lyla')
 ) as v(name, short_name)
 where not exists (
   select 1 from public.players p where p.name = v.name
@@ -18,7 +19,8 @@ insert into public.club_players (name, short_name)
 select v.name, v.short_name
 from (values
   ('Ari Mlikota', 'Ari'),
-  ('Sam Wood', 'Sam')
+  ('Sam Wood', 'Sam'),
+  ('Lyla Thomas', 'Lyla')
 ) as v(name, short_name)
 where not exists (
   select 1 from public.club_players cp where cp.name = v.name
@@ -29,7 +31,8 @@ insert into public.club_player_links (player_id, club_player_id)
 select p.id, cp.id
 from (values
   ('Ari Mlikota'),
-  ('Sam Wood')
+  ('Sam Wood'),
+  ('Lyla Thomas')
 ) as v(name)
 join public.players p on p.name = v.name
 join public.club_players cp on cp.name = v.name
@@ -42,18 +45,20 @@ where not exists (
 insert into public.club_teams (id, organization_name, team_name, age_group, gender_division, normalized_name, active)
 values
   ('b2000000-0000-4000-8000-000000000001', 'Utah Avalanche', 'Avalanche ECNL G2009/10', 'U17', 'Girls', 'avalanche ecnl g2009/10', true),
-  ('b2000000-0000-4000-8000-000000000002', 'La Roca FC', 'La Roca FC ECNL G2010/11', 'U16', 'Girls', 'la roca fc ecnl g2010/11', true)
+  ('b2000000-0000-4000-8000-000000000002', 'La Roca FC', 'La Roca FC ECNL G2010/11', 'U16', 'Girls', 'la roca fc ecnl g2010/11', true),
+  ('b2000000-0000-4000-8000-000000000003', 'La Roca', 'La Roca DPL', 'U16/U17', 'Girls', 'la roca dpl', true)
 on conflict (id) do update set
   team_name = excluded.team_name,
   age_group = excluded.age_group,
   gender_division = excluded.gender_division,
   normalized_name = excluded.normalized_name;
 
--- Create competitions (ECNL Northwest Girls divisions)
+-- Create competitions (ECNL and DPL)
 insert into public.club_competitions (id, name, competition_type, organizer, season_year, status, website)
 values
   ('c2000000-0000-4000-8000-000000000001', 'Northwest Girls U17 ECNL', 'league', 'ECNL', 2024, 'active', 'https://theecnl.com'),
-  ('c2000000-0000-4000-8000-000000000002', 'Northwest Girls U16 ECNL', 'league', 'ECNL', 2024, 'active', 'https://theecnl.com')
+  ('c2000000-0000-4000-8000-000000000002', 'Northwest Girls U16 ECNL', 'league', 'ECNL', 2024, 'active', 'https://theecnl.com'),
+  ('c2000000-0000-4000-8000-000000000003', 'DPL (Discovery Player League)', 'league', 'US Club Soccer', 2024, 'active', 'https://www.usclubsoccer.org/dpl')
 on conflict (id) do update set
   name = excluded.name,
   season_year = excluded.season_year;
@@ -62,11 +67,12 @@ on conflict (id) do update set
 insert into public.club_team_competitions (id, club_team_id, club_competition_id, enrollment_status)
 values
   ('d2000000-0000-4000-8000-000000000001', 'b2000000-0000-4000-8000-000000000001', 'c2000000-0000-4000-8000-000000000001', 'enrolled'),
-  ('d2000000-0000-4000-8000-000000000002', 'b2000000-0000-4000-8000-000000000002', 'c2000000-0000-4000-8000-000000000002', 'enrolled')
+  ('d2000000-0000-4000-8000-000000000002', 'b2000000-0000-4000-8000-000000000002', 'c2000000-0000-4000-8000-000000000002', 'enrolled'),
+  ('d2000000-0000-4000-8000-000000000003', 'b2000000-0000-4000-8000-000000000003', 'c2000000-0000-4000-8000-000000000003', 'enrolled')
 on conflict (club_team_id, club_competition_id) do nothing;
 
--- Create schedule sources pointing to ECNL schedule pages
--- Note: Both teams are using the same schedule URL in the original request.
+-- Create schedule sources pointing to ECNL and GotSport schedule pages
+-- Note: Ari and Sam are using the same ECNL schedule URL.
 -- This may need adjustment once the actual team-specific URLs are confirmed.
 insert into public.club_schedule_sources (id, club_team_competition_id, source_url, provider, enabled, sync_status, parser_config)
 values
@@ -87,6 +93,15 @@ values
     true,
     'idle',
     '{"adapter": "generic_table"}'::jsonb
+  ),
+  (
+    'e2000000-0000-4000-8000-000000000003',
+    'd2000000-0000-4000-8000-000000000003',
+    'https://system.gotsport.com/org_event/events/51974/schedules?team=3919109',
+    'html',
+    true,
+    'idle',
+    '{"adapter": "generic_table"}'::jsonb
   )
 on conflict (id) do update set
   source_url = excluded.source_url,
@@ -94,11 +109,12 @@ on conflict (id) do update set
 
 -- Create player affiliations (linking Brighton players to their club teams)
 insert into public.club_player_affiliations (club_player_id, club_team_id, active, season_label)
-select cp.id, x.team_id, true, '2024-25 ECNL'
+select cp.id, x.team_id, true, x.season_label
 from (values
-  ('Ari Mlikota', 'b2000000-0000-4000-8000-000000000001'::uuid),
-  ('Sam Wood', 'b2000000-0000-4000-8000-000000000002'::uuid)
-) as x(player_name, team_id)
+  ('Ari Mlikota', 'b2000000-0000-4000-8000-000000000001'::uuid, '2024-25 ECNL'),
+  ('Sam Wood', 'b2000000-0000-4000-8000-000000000002'::uuid, '2024-25 ECNL'),
+  ('Lyla Thomas', 'b2000000-0000-4000-8000-000000000003'::uuid, '2024-25 DPL')
+) as x(player_name, team_id, season_label)
 join public.club_players cp on cp.name = x.player_name
 where not exists (
   select 1 from public.club_player_affiliations a

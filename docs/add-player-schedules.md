@@ -1,13 +1,15 @@
-# Adding Ari Mlikota and Sam Wood Club Schedules
+# Adding Player Club Schedules
 
-This document describes how to add club schedules for Ari Mlikota and Sam Wood to the shot tracker.
+This document describes how to add club schedules for Brighton players to the shot tracker.
 
 ## Players
 
 - **Ari Mlikota** - Avalanche ECNL G2009/10, Northwest Girls U17
+  - Schedule: https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx
 - **Sam Wood** - La Roca FC ECNL G2010/11, Northwest Girls U16
-
-Both players have ECNL schedule sources at: https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx
+  - Schedule: https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx
+- **Lyla Thomas** - La Roca DPL, U16/U17
+  - Schedule: https://system.gotsport.com/org_event/events/51974/schedules?team=3919109
 
 ## Methods
 
@@ -29,10 +31,10 @@ The script will:
 1. Create the players in `public.players` (if they don't exist)
 2. Create corresponding `club_players` entries
 3. Link them via `club_player_links`
-4. Create the club teams (Avalanche ECNL G2009/10, La Roca FC ECNL G2010/11)
-5. Create the competitions (Northwest Girls U17/U16 ECNL)
+4. Create the club teams (Avalanche ECNL G2009/10, La Roca FC ECNL G2010/11, La Roca DPL)
+5. Create the competitions (Northwest Girls U17/U16 ECNL, DPL)
 6. Link teams to competitions
-7. Add schedule sources (HTML provider with ECNL URLs)
+7. Add schedule sources (HTML provider with ECNL and GotSport URLs)
 8. Create player affiliations
 
 ### Method 2: SQL File (For SQL Editor)
@@ -63,11 +65,12 @@ The HTML parser will attempt to scrape the ECNL schedule pages. If the parser ne
 
 After adding, verify in the app:
 1. Go to `#club-agenda` to see upcoming games
-2. Filter by player name (Ari or Sam) to see their specific schedules
+2. Filter by player name (Ari, Sam, or Lyla) to see their specific schedules
 3. Check `#club-data` to verify teams, competitions, and sources are set up correctly
 
 ## Notes
 
-- Both players currently reference the same ECNL schedule URL. You may need to update with team-specific URLs once confirmed.
+- Ari and Sam currently reference the same ECNL schedule URL. You may need to update with team-specific URLs once confirmed.
+- Lyla's schedule uses GotSport (different from ECNL). The HTML parser may need a GotSport-specific adapter.
 - The script is safe to re-run - it will skip existing records
-- Schedule URLs use the `html` provider with `generic_table` adapter - this may need adjustment based on actual ECNL page structure
+- Schedule URLs use the `html` provider with `generic_table` adapter - this may need adjustment based on actual page structures

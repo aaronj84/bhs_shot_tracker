@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Add club schedules for Ari Mlikota and Sam Wood.
+ * Add club schedules for Ari Mlikota, Sam Wood, and Lyla Thomas.
  *
  * Usage:
  *   # Dry-run (reads, does not write):
@@ -56,6 +56,26 @@ const PLAYERS = [
     },
     scheduleUrl: "https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx",
     seasonLabel: "2024-25 ECNL",
+  },
+  {
+    name: "Lyla Thomas",
+    shortName: "Lyla",
+    clubTeam: {
+      organizationName: "La Roca",
+      teamName: "La Roca DPL",
+      ageGroup: "U16/U17",
+      genderDivision: "Girls",
+      normalizedName: "la roca dpl",
+    },
+    competition: {
+      name: "DPL (Discovery Player League)",
+      competitionType: "league",
+      organizer: "US Club Soccer",
+      seasonYear: 2024,
+      website: "https://www.usclubsoccer.org/dpl",
+    },
+    scheduleUrl: "https://system.gotsport.com/org_event/events/51974/schedules?team=3919109",
+    seasonLabel: "2024-25 DPL",
   },
 ];
 
