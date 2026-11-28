@@ -13,7 +13,25 @@ Use Google Sheets to maintain club player assignments with guest play tracking. 
 
 ### 1. Create Your Google Sheet
 
-Create a new Google Sheet with these columns (column order matters):
+Create a new Google Sheet with these columns (column order matters).
+
+**File Naming Convention:**
+
+Name your Google Drive file following the BHS standard:
+
+```
+BHS - 2027 - Club - Player Assignments
+```
+
+**Standard Format:** `BHS - <year> - <segment> - <purpose>`
+- **Title Case** with ` - ` (space, hyphen, space) as the delimiter between parts
+- `<year>`: Season year (e.g., 2027)
+- `<segment>`: "Club" for cross-team sheets spanning multiple club teams
+- `<purpose>`: What the sheet holds (e.g., Player Assignments)
+
+**Note:** This is the Drive file name. The in-database competition name (referenced below) can be different (e.g., "Brighton Club Player Assignments").
+
+**Sheet Columns:**
 
 | Column | Required | Description | Example |
 |--------|----------|-------------|---------|
@@ -59,7 +77,8 @@ You have two options:
 3. Go to the **Sources** section
 4. Click **Add Source**
 5. Fill in:
-   - **Team/Competition**: Select or create a placeholder (e.g., "Brighton Club Assignments")
+   - **Team/Competition**: Select or create a placeholder (e.g., "Brighton Club Player Assignments")
+     - _Note: This is the in-database name, not the Drive file name_
    - **Source URL**: Paste your published Google Sheets CSV URL
    - **Provider**: Select `csv`
    - **Parser Config**: 
@@ -80,6 +99,7 @@ You have two options:
 
 ```sql
 -- First, create a placeholder competition for player assignments
+-- Note: This is the in-database name, not the Drive file name
 insert into public.club_competitions (name, competition_type, season_year, status)
 values ('Brighton Club Player Assignments', 'other', 2024, 'active')
 returning id;
