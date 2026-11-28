@@ -89,6 +89,14 @@ Respect robots/terms; do not bypass login/CAPTCHA. A failed sync never deletes p
 
 Club Data → CSV import accepts teams, affiliations, facilities, fields, competitions, schedule sources, and games with preview/validation. Column headers are documented in the UI. Alternatively run `seed_club_demo.sql` for a repeatable demo set.
 
+### Google Sheets for Player Assignments
+
+For easy maintenance of player-to-team assignments with guest play tracking, use Google Sheets published as CSV. See [`docs/club-google-sheets-setup.md`](club-google-sheets-setup.md) for complete setup instructions including:
+- Sheet template and column structure
+- Publishing to CSV for automatic sync
+- Guest player flag (`is_guest_player`) for occasional appearances
+- Best practices for name matching and sync
+
 ## Itinerary calendar export
 
 On **Itinerary**, each saved plan has a private **Calendar subscribe** URL (`club-itinerary-ics` Edge Function). The 48-hex `feed_token` on `club_itineraries` is the only credential (no JWT — calendar apps can’t send one).
