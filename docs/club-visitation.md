@@ -97,6 +97,8 @@ For easy maintenance of player-to-team assignments with guest play tracking, use
 - Guest player flag (`is_guest_player`) for occasional appearances
 - Best practices for name matching and sync
 
+Returning-player list (Class of 2027 excluded) and roster source: [`docs/club-returning-players.md`](club-returning-players.md). Template CSV: [`docs/club-player-assignments-template.csv`](club-player-assignments-template.csv).
+
 ## Itinerary calendar export
 
 On **Itinerary**, each saved plan has a private **Calendar subscribe** URL (`club-itinerary-ics` Edge Function). The 48-hex `feed_token` on `club_itineraries` is the only credential (no JWT — calendar apps can’t send one).

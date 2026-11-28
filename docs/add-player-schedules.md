@@ -2,14 +2,18 @@
 
 This document describes how to add club schedules for Brighton players to the shot tracker.
 
-## Players
+## Players with known club schedules
 
-- **Ari Mlikota** - Avalanche ECNL G2009/10, Northwest Girls U17
+Shot-tracker names (exact):
+
+- **Ariana Mlikota** - Avalanche ECNL G2009/10, Northwest Girls U17
   - Schedule: https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx
-- **Sam Wood** - La Roca FC ECNL G2010/11, Northwest Girls U16
+- **Samantha Wood** - La Roca FC ECNL G2010/11, Northwest Girls U16
   - Schedule: https://theecnl.com/sports/2023/8/8/ECNLG_0808235238.aspx
 - **Lyla Thomas** - La Roca DPL, U16/U17
   - Schedule: https://system.gotsport.com/org_event/events/51974/schedules?team=3919109
+
+For the full list of returning players to track (Class of 2027 excluded), see [`club-returning-players.md`](club-returning-players.md) and [`club-player-assignments-template.csv`](club-player-assignments-template.csv).
 
 ## Methods
 
@@ -70,7 +74,7 @@ After adding, verify in the app:
 
 ## Notes
 
-- Ari and Sam currently reference the same ECNL schedule URL. You may need to update with team-specific URLs once confirmed.
+- Ariana and Samantha currently reference the same ECNL schedule URL. You may need to update with team-specific URLs once confirmed.
 - Lyla's schedule uses GotSport (different from ECNL). The HTML parser may need a GotSport-specific adapter.
 - The script is safe to re-run - it will skip existing records
 - Schedule URLs use the `html` provider with `generic_table` adapter - this may need adjustment based on actual page structures

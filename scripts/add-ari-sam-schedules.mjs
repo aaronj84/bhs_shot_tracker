@@ -1,6 +1,14 @@
 #!/usr/bin/env node
 /**
- * Add club schedules for Ari Mlikota, Sam Wood, and Lyla Thomas.
+ * Seed club visitation players / known club schedules.
+ *
+ * - Ensures club_players (+ optional shot-tracker links) for all returning
+ *   Varsity/JV players (Class of 2027 excluded).
+ * - Seeds club teams, competitions, schedule sources, and affiliations for
+ *   players with known club assignments (Ariana, Samantha, Lyla).
+ *
+ * Fresh/Soph Blue & Orange names live in the Google Sheet template only until
+ * they appear in public.players.
  *
  * Usage:
  *   # Dry-run (reads, does not write):
@@ -16,9 +24,40 @@ import { createClient } from "@supabase/supabase-js";
 
 const PROD_REF = "sczdnalqmymhdornhkbn";
 
+/** Returning Varsity/JV (Class of 2028–2030). Exact public.players names. */
+const TRACKED_PLAYERS = [
+  { name: "Abigail Platz", shortName: "Abby" },
+  { name: "Abigail Tait", shortName: null },
+  { name: "Alegra Frye", shortName: null },
+  { name: "Ariana Mlikota", shortName: "Ari" },
+  { name: "Audrey Curry", shortName: null },
+  { name: "Avery Christensen", shortName: null },
+  { name: "Caroline Sadler", shortName: null },
+  { name: "Charlotte McKinney", shortName: "Charli" },
+  { name: "Finley Thomas", shortName: "Finley" },
+  { name: "Grace Slagle", shortName: "Grace" },
+  { name: "Hadlee Winegar", shortName: null },
+  { name: "Jane Erickson", shortName: null },
+  { name: "Jane Thackeray", shortName: "Jane" },
+  { name: "Jaqueline Scott", shortName: "Jackie" },
+  { name: "Jocelyn Waddoups", shortName: null },
+  { name: "Lyla Thomas", shortName: "Lyla" },
+  { name: "Michi Matsumori", shortName: null },
+  { name: "Olivia West", shortName: null },
+  { name: "Paisley Beckstead", shortName: null },
+  { name: "Ruby Beckstead", shortName: null },
+  { name: "Samantha Wood", shortName: "Sam" },
+  { name: "Savanna Zenger", shortName: "Savvy" },
+  { name: "Sierra Smith", shortName: null },
+  { name: "Sophi Samani", shortName: null },
+  { name: "Susie Soffe", shortName: null },
+  { name: "Svea Johnson", shortName: null },
+];
+
+/** Known club teams + schedule URLs. */
 const PLAYERS = [
   {
-    name: "Ari Mlikota",
+    name: "Ariana Mlikota",
     shortName: "Ari",
     clubTeam: {
       organizationName: "Utah Avalanche",
@@ -38,7 +77,7 @@ const PLAYERS = [
     seasonLabel: "2024-25 ECNL",
   },
   {
-    name: "Sam Wood",
+    name: "Samantha Wood",
     shortName: "Sam",
     clubTeam: {
       organizationName: "La Roca FC",
@@ -356,10 +395,33 @@ async function main() {
   const sb = await connect(url, anonKey);
   const log = (msg) => console.log(`  ${msg}`);
 
-  for (const player of PLAYERS) {
-    console.log(`\nProcessing: ${player.name}`);
+  console.log(`\n--- Tracked returning players (${TRACKED_PLAYERS.length}) ---`);
+  for (const player of TRACKED_PLAYERS) {
+    console.log(`\nTracking: ${player.name}`);
+    // Prefer existing shot-tracker row; do not invent HS players for Fresh/Soph here.
+    const hsRows = unwrap(
+      await sb.from("players").select("id, name, short_name").eq("name", player.name),
+      `query players for ${player.name}`
+    );
+    const hsPlayerId = hsRows[0]?.id || null;
+    if (!hsPlayerId) {
+      log(`HS player missing (skip create): ${player.name}`);
+    } else {
+      log(`HS player exists: ${player.name}`);
+    }
+    const clubPlayerId = await ensureClubPlayer(sb, player.name, player.shortName, apply, log);
+    await linkPlayers(sb, hsPlayerId, clubPlayerId, apply, log);
+  }
 
-    const hsPlayerId = await ensureHighSchoolPlayer(sb, player.name, player.shortName, apply, log);
+  console.log(`\n--- Known club schedules (${PLAYERS.length}) ---`);
+  for (const player of PLAYERS) {
+    console.log(`\nScheduling: ${player.name}`);
+
+    const hsRows = unwrap(
+      await sb.from("players").select("id").eq("name", player.name),
+      `query players for ${player.name}`
+    );
+    const hsPlayerId = hsRows[0]?.id || null;
     const clubPlayerId = await ensureClubPlayer(sb, player.name, player.shortName, apply, log);
     await linkPlayers(sb, hsPlayerId, clubPlayerId, apply, log);
 

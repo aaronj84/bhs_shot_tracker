@@ -35,8 +35,8 @@ BHS - 2027 - Club - Player Assignments
 
 | Column | Required | Description | Example |
 |--------|----------|-------------|---------|
-| `player_name` | Yes | Brighton player's full name (must match shot tracker) | `Makenna Smith` |
-| `short_name` | No | Preferred short name | `Makenna` |
+| `player_name` | Yes | Brighton player's full name (must match shot tracker) | `Ariana Mlikota` |
+| `short_name` | No | Preferred short name | `Ari` |
 | `club_organization` | Yes | Club organization name | `La Roca` |
 | `club_team` | Yes | Full team name | `La Roca ECRL G2009` |
 | `age_group` | No | Age group | `U17` |
@@ -48,12 +48,16 @@ BHS - 2027 - Club - Player Assignments
 
 ### Example Sheet
 
+Start from [`club-player-assignments-template.csv`](club-player-assignments-template.csv) (61 returning players from the 2026 rosters; Class of 2027 excluded). Sample rows:
+
 | player_name | short_name | club_organization | club_team | age_group | competition | is_guest_player | notes |
 |-------------|------------|-------------------|-----------|-----------|-------------|-----------------|-------|
-| Ari Mlikota | Ari | Utah Avalanche | Avalanche ECNL G2009/10 | U17 | Northwest Girls U17 ECNL | | Regular player |
-| Sam Wood | Sam | La Roca FC | La Roca FC ECNL G2010/11 | U16 | Northwest Girls U16 ECNL | | Regular player |
-| Lyla Thomas | Lyla | La Roca | La Roca DPL | U16/U17 | DPL | | Regular player |
-| Makenna Smith | Makenna | La Roca | La Roca ECRL G2009 | U17 | ECRL | yes | Occasional guest appearances |
+| Ariana Mlikota | Ari | Utah Avalanche | Avalanche ECNL G2009/10 | U17 | Northwest Girls U17 ECNL | | Class of 2028 |
+| Samantha Wood | Sam | La Roca FC | La Roca FC ECNL G2010/11 | U16 | Northwest Girls U16 ECNL | | Class of 2029 |
+| Lyla Thomas | Lyla | La Roca | La Roca DPL | U16/U17 | DPL | | Class of 2029 |
+| Makenna Karr | | | | | | yes | Guest-play candidate — check before attending |
+
+See [`club-returning-players.md`](club-returning-players.md) for the full include/exclude list and roster source.
 
 ### 2. Publish the Sheet as CSV
 
