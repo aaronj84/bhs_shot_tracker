@@ -7030,3 +7030,380 @@ body.club-view .app-main {
   min-height: 36px;
   padding: 0.3rem 0.4rem;
 }
+
+/* ==========================================================================
+   Prep -> Quadrants (2027 Non-Region Opponent Quadrants, iPhone 390px first)
+   ========================================================================== */
+.quadrants-page {
+  padding-bottom: calc(1.5rem + var(--safe-bottom));
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.q-head h2 {
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.15rem;
+}
+
+.q-sub {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+}
+
+.q-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.q-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.q-chip {
+  min-height: 34px;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q-chip.is-on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.q-search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+}
+
+.q-search,
+.q-sort {
+  min-height: 40px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.q-plot-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.4rem 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.q-plot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.q-dot-g {
+  cursor: pointer;
+}
+
+.q-plot-caption {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.q-detail {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.q-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.q-detail-name {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.q-detail-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.q-detail-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.q-code,
+.q-code-sm {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.78rem;
+}
+
+.q-code-sm {
+  font-size: 0.74rem;
+  padding: 0.08rem 0.28rem;
+}
+
+.q-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.q-badge-lead,
+.q-code.q-badge-lead,
+.q-code-sm.q-badge-lead {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.q-badge-hv,
+.q-code.q-badge-hv,
+.q-code-sm.q-badge-hv {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.q-badge-dev,
+.q-code.q-badge-dev,
+.q-code-sm.q-badge-dev {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.q-badge-avoid,
+.q-code.q-badge-avoid,
+.q-code-sm.q-badge-avoid {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.q-tag-pill {
+  display: inline-block;
+  background: rgba(241, 90, 36, 0.14);
+  color: var(--accent-dim);
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.q-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin: 0.55rem 0 0.5rem;
+  padding: 0.45rem 0.35rem;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.q-stat-strip span {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+.q-stat-strip strong {
+  font-size: 0.86rem;
+}
+
+.q-detail-why {
+  margin: 0 0 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.38;
+}
+
+.q-detail-hist {
+  margin: 0;
+  font-size: 0.73rem;
+  color: var(--text-dim);
+}
+
+.q-table-wrap {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.q-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  table-layout: fixed;
+}
+
+.q-table th {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.q-table th:nth-child(1) { width: 36%; }
+.q-table th:nth-child(2) { width: 16%; }
+.q-table th:nth-child(3) { width: 11%; }
+.q-table th:nth-child(4) { width: 15%; }
+.q-table th:nth-child(5) { width: 22%; }
+
+.q-table td {
+  padding: 0.48rem 0.35rem;
+  border-bottom: 1px solid var(--bg-soft);
+  vertical-align: middle;
+}
+
+.q-row {
+  cursor: pointer;
+}
+
+.q-row.is-selected td {
+  background: rgba(26, 77, 124, 0.09);
+}
+
+.q-td-team {
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.q-td-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.q-rank {
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.q-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-pos {
+  color: var(--correct);
+  font-weight: 700;
+}
+
+.is-neg {
+  color: var(--incorrect);
+  font-weight: 700;
+}
+
+.q-faq {
+  margin-top: 1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+.q-faq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.q-faq-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.q-faq-search {
+  width: 100%;
+  margin-bottom: 0.55rem;
+}
+
+.q-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.q-faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 0.45rem 0.6rem;
+}
+
+.q-faq-item summary {
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.q-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.q-faq-item summary::after {
+  content: "+";
+  font-weight: 800;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.q-faq-item[open] summary::after {
+  content: "−";
+}
+
+.q-faq-item p {
+  margin: 0.45rem 0 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+

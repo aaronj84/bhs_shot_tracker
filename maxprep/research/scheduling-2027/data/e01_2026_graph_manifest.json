@@ -1,0 +1,45 @@
+{
+  "archive_project": "fmiymqnfezkqagpbrmoi",
+  "archive_source": "DEV public.mp_games and public.mp_teams",
+  "classification_sources": {
+    "": 4,
+    "MaxPreps-Oct-1-5A": 13,
+    "UHSAA-bracket": 82,
+    "archive-unverified": 18
+  },
+  "first_match_date": "2026-08-03",
+  "last_match_date": "2026-10-24",
+  "local_inputs_sha256": {
+    "e01_game_adjudications.csv": "b3dfcb1e064ed5245659f7855fb2ad6720fc0334c279c42830aa7c1a267457df",
+    "mp_2026_uhsaa_playoffs.csv": "872c171ed7dfd2ba0990fb80fefa1fd7e99bbef3b3edbd8efe9c6163b3d67b47",
+    "mp_5a_2026-10-01_recovered.csv": "1cd5aae1ddccd4aa2480e6ba7a8e0005d0573d88b80c2fc3a846d88ac6b0f644",
+    "mp_statewide_2026-11-27.csv": "a7ef6d392a605cfe1db991a1e61ccbc74f8d2e0d36d0718fe02073d8912244c1"
+  },
+  "outputs_sha256": {
+    "e01_2026_matches.csv": "bef314c24a51656fa6f83b23911105e856b37eca4c745e7ca2f4705caf1bda94",
+    "e01_2026_teams.csv": "ebbde05dd2999ba57d9789817dab83b0c3dcefd4e88a14ac1c76313a2bae5d1e"
+  },
+  "playoffs_by_class": {
+    "2A": 18,
+    "3A": 14,
+    "4A": 15,
+    "5A": 15,
+    "6A": 15
+  },
+  "rated_contests": 1022,
+  "record_only_forfeits": 4,
+  "scored_contests": 1026,
+  "shootouts": 49,
+  "source_rows": 1029,
+  "source_sha256": "b84f10669ea69c3e6267dd58b4d9fbb78f7804532ad0c3da883ad7caf906a072",
+  "source_teams": 117,
+  "stage_counts": {
+    "final": 5,
+    "play-in": 3,
+    "quarterfinal": 20,
+    "regular-season": 949,
+    "round-of-16": 39,
+    "semifinal": 10
+  },
+  "version": "E01-2026-12-10-reconciled-v1"
+}

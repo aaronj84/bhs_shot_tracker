@@ -1,0 +1,1320 @@
+{
+  "run": "E02a-2026-12-10-local-region-swap-v1",
+  "scorer": {
+    "source": "51254fd",
+    "params": {
+      "cap": 4.0,
+      "ridge": 1.0,
+      "result_bonus": 10.0,
+      "pk_margin": 1.0,
+      "home_adv": 0.0
+    },
+    "scale": [
+      1.366,
+      0.238
+    ]
+  },
+  "inputs_sha256": {
+    "research/scheduling-2027/data/e02a_cyprus_inputs.json": "0b7d65ec1c424af239ae91d5d824a5a799660676cab9879b56629d544a68b838",
+    "research/scheduling-2027/data/e01_2026_matches.csv": "bef314c24a51656fa6f83b23911105e856b37eca4c745e7ca2f4705caf1bda94",
+    "research/scheduling-2027/data/e01_2026_teams.csv": "ebbde05dd2999ba57d9789817dab83b0c3dcefd4e88a14ac1c76313a2bae5d1e",
+    "research/scheduling-2027/data/e01_2026_graph_manifest.json": "ee8060a18ef6bbd274ad51122a222ab0f5b3dd43b64ec5c96abf2a78f691996c",
+    "research/scheduling-2027/data/uhsaa_2026_gsoccer_selection.csv": "b067315bedb718e85c37d060d5f40449dcf6ad6e315c2210e0f77640c476a3b2",
+    "deClaude/mp_rating.py": "44380dd38b9e7ba9992fab554bab29cc8e5b92d91e17146f772168be4fe1175b"
+  },
+  "selection_archive": {
+    "record_games": 949,
+    "rated_games": 945,
+    "teams": 117,
+    "playoff_games": 0,
+    "max_utah_team_games": 18,
+    "cutoff_inclusive": "2026-10-09",
+    "selection_records_matched": 112
+  },
+  "untrimmed_booked_2026_ratings_for_brighton_region_context": {
+    "Alta": 3.277261,
+    "Bountiful": 18.701446,
+    "Brighton": 14.885324,
+    "Hillcrest": -0.787376,
+    "Olympus": 16.562027,
+    "Park City": 18.201345,
+    "Skyline": 3.960115,
+    "Viewmont": 6.940879,
+    "Woods Cross": 0.652923
+  },
+  "untrimmed_2026_reference": {
+    "cyprus_region_record": "10-4-0",
+    "without_booking": {
+      "brighton_record": "12-4-0",
+      "cyprus_record": "11-6-0",
+      "brighton_games": 16,
+      "cyprus_games": 17,
+      "brighton_rating": 14.964296,
+      "cyprus_rating": -5.433438,
+      "cyprus_mean_opponent_rating": -10.668581
+    },
+    "booking_by_brighton_margin": {
+      "8": {
+        "brighton_rating_delta": -0.078973,
+        "brighton_record": "13-4-0",
+        "cyprus_record": "11-7-0"
+      },
+      "4": {
+        "brighton_rating_delta": -0.078973,
+        "brighton_record": "13-4-0",
+        "cyprus_record": "11-7-0"
+      },
+      "3": {
+        "brighton_rating_delta": -0.163666,
+        "brighton_record": "13-4-0",
+        "cyprus_record": "11-7-0"
+      },
+      "2": {
+        "brighton_rating_delta": -0.248359,
+        "brighton_record": "13-4-0",
+        "cyprus_record": "11-7-0"
+      },
+      "1": {
+        "brighton_rating_delta": -0.333052,
+        "brighton_record": "13-4-0",
+        "cyprus_record": "11-7-0"
+      },
+      "-1": {
+        "brighton_rating_delta": -2.196302,
+        "brighton_record": "12-5-0",
+        "cyprus_record": "12-6-0"
+      }
+    }
+  },
+  "fixture_ledger": {
+    "focal_observed_booking": {
+      "date": "2026-08-13",
+      "home": "Cyprus",
+      "away": "Brighton",
+      "home_score": 0,
+      "away_score": 8,
+      "shootout_winner": null
+    },
+    "tooele_result_retained_and_reclassified": {
+      "date": "2026-08-11",
+      "home": "Tooele",
+      "away": "Cyprus",
+      "home_score": 3,
+      "away_score": 5,
+      "shootout_winner": null
+    },
+    "retained_old_region": [
+      {
+        "date": "2026-08-20",
+        "home": "Granger",
+        "away": "Cyprus",
+        "home_score": 2,
+        "away_score": 0,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-08-27",
+        "home": "Cyprus",
+        "away": "Kearns",
+        "home_score": 2,
+        "away_score": 0,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-01",
+        "home": "Hunter",
+        "away": "Cyprus",
+        "home_score": 1,
+        "away_score": 9,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-15",
+        "home": "Cyprus",
+        "away": "Granger",
+        "home_score": 0,
+        "away_score": 0,
+        "shootout_winner": "Cyprus"
+      },
+      {
+        "date": "2026-09-22",
+        "home": "Kearns",
+        "away": "Cyprus",
+        "home_score": 3,
+        "away_score": 2,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-24",
+        "home": "Cyprus",
+        "away": "Hunter",
+        "home_score": 5,
+        "away_score": 0,
+        "shootout_winner": null
+      }
+    ],
+    "departing_old_region": [
+      {
+        "date": "2026-08-18",
+        "home": "West",
+        "away": "Cyprus",
+        "home_score": 1,
+        "away_score": 2,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-08-25",
+        "home": "Taylorsville",
+        "away": "Cyprus",
+        "home_score": 2,
+        "away_score": 6,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-03",
+        "home": "Cyprus",
+        "away": "Hillcrest",
+        "home_score": 1,
+        "away_score": 9,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-08",
+        "home": "West Jordan",
+        "away": "Cyprus",
+        "home_score": 0,
+        "away_score": 8,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-10",
+        "home": "Cyprus",
+        "away": "West",
+        "home_score": 4,
+        "away_score": 3,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-17",
+        "home": "Cyprus",
+        "away": "Taylorsville",
+        "home_score": 2,
+        "away_score": 1,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-09-29",
+        "home": "Hillcrest",
+        "away": "Cyprus",
+        "home_score": 6,
+        "away_score": 0,
+        "shootout_winner": null
+      },
+      {
+        "date": "2026-10-01",
+        "home": "Cyprus",
+        "away": "West Jordan",
+        "home_score": 7,
+        "away_score": 0,
+        "shootout_winner": null
+      }
+    ],
+    "new_region_slots": [
+      {
+        "slot": "home_stansbury",
+        "home": "Cyprus",
+        "away": "Stansbury",
+        "date": null,
+        "assumed_cyprus_margin": -1
+      },
+      {
+        "slot": "away_stansbury",
+        "home": "Stansbury",
+        "away": "Cyprus",
+        "date": null,
+        "assumed_cyprus_margin": -1
+      },
+      {
+        "slot": "home_tooele",
+        "home": "Cyprus",
+        "away": "Tooele",
+        "date": null,
+        "assumed_cyprus_margin": 2
+      }
+    ]
+  },
+  "grid": {
+    "new_cyprus_margins": [
+      -4,
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4
+    ],
+    "decided_score_cases": 512,
+    "balanced_backfill_choices": 24,
+    "probability_weights": null
+  },
+  "venue_slot_controls": {
+    "latest-departing-region-slots": {
+      "removed_for_capacity": [
+        {
+          "date": "2026-10-01",
+          "home": "Stansbury",
+          "away": "Green Canyon",
+          "home_score": 0,
+          "away_score": 2,
+          "shootout_winner": null
+        },
+        {
+          "date": "2026-10-05",
+          "home": "Green Canyon",
+          "away": "Tooele",
+          "home_score": 10,
+          "away_score": 0,
+          "shootout_winner": null
+        },
+        {
+          "date": "2026-10-05",
+          "home": "Ridgeline",
+          "away": "Stansbury",
+          "home_score": 6,
+          "away_score": 1,
+          "shootout_winner": null
+        }
+      ],
+      "old_region": {
+        "cyprus_region_record": "10-4-0",
+        "without_booking": {
+          "brighton_record": "12-4-0",
+          "cyprus_record": "11-6-0",
+          "brighton_games": 16,
+          "cyprus_games": 17,
+          "brighton_rating": 14.954005,
+          "cyprus_rating": -5.49476,
+          "cyprus_mean_opponent_rating": -10.733511
+        },
+        "booking_by_brighton_margin": {
+          "8": {
+            "brighton_rating_delta": -0.082137,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "4": {
+            "brighton_rating_delta": -0.082137,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "3": {
+            "brighton_rating_delta": -0.16683,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "2": {
+            "brighton_rating_delta": -0.251524,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "1": {
+            "brighton_rating_delta": -0.336217,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "-1": {
+            "brighton_rating_delta": -2.199474,
+            "brighton_record": "12-5-0",
+            "cyprus_record": "12-6-0"
+          }
+        },
+        "audit_without_booking": {
+          "record_games": 945,
+          "rated_games": 941,
+          "teams": 117,
+          "playoff_games": 0,
+          "max_utah_team_games": 18
+        },
+        "audit_with_booking": {
+          "record_games": 946,
+          "rated_games": 942,
+          "teams": 117,
+          "playoff_games": 0,
+          "max_utah_team_games": 18
+        }
+      },
+      "draft_open_dates": {
+        "illustrative_scores": {
+          "cyprus_region_record": "6-4-0",
+          "without_booking": {
+            "brighton_record": "12-4-0",
+            "cyprus_record": "6-6-0",
+            "brighton_games": 16,
+            "cyprus_games": 12,
+            "brighton_rating": 14.829943,
+            "cyprus_rating": -6.175591,
+            "cyprus_mean_opponent_rating": -7.16539
+          },
+          "booking_by_brighton_margin": {
+            "8": {
+              "brighton_rating_delta": -0.116261,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "4": {
+              "brighton_rating_delta": -0.116261,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "3": {
+              "brighton_rating_delta": -0.200667,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "2": {
+              "brighton_rating_delta": -0.285073,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "1": {
+              "brighton_rating_delta": -0.369479,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "-1": {
+              "brighton_rating_delta": -2.226411,
+              "brighton_record": "12-5-0",
+              "cyprus_record": "7-6-0"
+            }
+          },
+          "audit_without_booking": {
+            "record_games": 940,
+            "rated_games": 936,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          },
+          "audit_with_booking": {
+            "record_games": 941,
+            "rated_games": 937,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          }
+        },
+        "all_decided_margins": {
+          "score_cases": 512,
+          "cyprus_rating_without_booking": [
+            -9.500501,
+            -0.734539
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -7.19025,
+            -7.124709
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.315892,
+                0.20808
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.233755,
+                0.290216
+              ],
+              "above_zero": 253,
+              "below_zero": 259
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.315892,
+                0.20808
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.233755,
+                0.290216
+              ],
+              "above_zero": 253,
+              "below_zero": 259
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.400298,
+                0.123674
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.233468,
+                0.290504
+              ],
+              "above_zero": 64,
+              "below_zero": 448
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.484704,
+                0.039268
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.23318,
+                0.290791
+              ],
+              "above_zero": 54,
+              "below_zero": 458
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.56911,
+                -0.045138
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.232893,
+                0.291079
+              ],
+              "above_zero": 0,
+              "below_zero": 512
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.426042,
+                -1.90207
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.226568,
+                0.297404
+              ],
+              "above_zero": 0,
+              "below_zero": 512
+            }
+          }
+        },
+        "capped_win_delta_by_cyprus_region_record": {
+          "5-5-0": [
+            -0.315892,
+            -0.259752
+          ],
+          "6-4-0": [
+            -0.15996,
+            -0.103784
+          ],
+          "7-3-0": [
+            -0.004029,
+            0.052148
+          ],
+          "8-2-0": [
+            0.15194,
+            0.20808
+          ]
+        }
+      },
+      "draft_filled_dates": {
+        "first_balanced_choice": {
+          "cyprus_region_record": "6-4-0",
+          "without_booking": {
+            "brighton_record": "12-4-0",
+            "cyprus_record": "10-7-0",
+            "brighton_games": 16,
+            "cyprus_games": 17,
+            "brighton_rating": 14.892799,
+            "cyprus_rating": -5.359212,
+            "cyprus_mean_opponent_rating": -8.902577
+          },
+          "booking_by_brighton_margin": {
+            "8": {
+              "brighton_rating_delta": -0.070846,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "4": {
+              "brighton_rating_delta": -0.070846,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "3": {
+              "brighton_rating_delta": -0.15664,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "2": {
+              "brighton_rating_delta": -0.242434,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "1": {
+              "brighton_rating_delta": -0.328227,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "-1": {
+              "brighton_rating_delta": -2.215686,
+              "brighton_record": "12-5-0",
+              "cyprus_record": "11-7-0"
+            }
+          },
+          "audit_without_booking": {
+            "record_games": 945,
+            "rated_games": 941,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          },
+          "audit_with_booking": {
+            "record_games": 946,
+            "rated_games": 942,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          }
+        },
+        "first_choice_backfilled_as_non_region": [
+          {
+            "date": "2026-08-18",
+            "home": "West",
+            "away": "Cyprus",
+            "home_score": 1,
+            "away_score": 2,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-08-25",
+            "home": "Taylorsville",
+            "away": "Cyprus",
+            "home_score": 2,
+            "away_score": 6,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-03",
+            "home": "Cyprus",
+            "away": "Hillcrest",
+            "home_score": 1,
+            "away_score": 9,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-08",
+            "home": "West Jordan",
+            "away": "Cyprus",
+            "home_score": 0,
+            "away_score": 8,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-10",
+            "home": "Cyprus",
+            "away": "West",
+            "home_score": 4,
+            "away_score": 3,
+            "shootout_winner": null
+          }
+        ],
+        "illustrative_scores_all_balanced_choices": {
+          "score_cases": 24,
+          "cyprus_rating_without_booking": [
+            -6.775361,
+            -4.201194
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -10.007104,
+            -7.750547
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.161444,
+                0.005274
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.079307,
+                0.087411
+              ],
+              "above_zero": 3,
+              "below_zero": 21
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.161444,
+                0.005274
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.079307,
+                0.087411
+              ],
+              "above_zero": 3,
+              "below_zero": 21
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.246977,
+                -0.080721
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.080146,
+                0.086109
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.332509,
+                -0.166717
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.080986,
+                0.084807
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.418042,
+                -0.252712
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.081825,
+                0.083505
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.299765,
+                -2.144613
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.100291,
+                0.054861
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            }
+          },
+          "cyprus_overall_records_without_booking": [
+            "10-7-0",
+            "11-6-0",
+            "9-8-0"
+          ]
+        },
+        "all_decided_margins_all_balanced_choices": {
+          "score_cases": 12288,
+          "cyprus_rating_without_booking": [
+            -9.367283,
+            0.043923
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -10.181778,
+            -7.452947
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.317126,
+                0.260772
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.234989,
+                0.342909
+              ],
+              "above_zero": 4530,
+              "below_zero": 7758
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.317126,
+                0.260772
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.234989,
+                0.342909
+              ],
+              "above_zero": 4530,
+              "below_zero": 7758
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.402659,
+                0.174777
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.235828,
+                0.341607
+              ],
+              "above_zero": 1800,
+              "below_zero": 10488
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.488192,
+                0.088781
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.236668,
+                0.340305
+              ],
+              "above_zero": 264,
+              "below_zero": 12024
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.573724,
+                0.002786
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.237507,
+                0.339003
+              ],
+              "above_zero": 2,
+              "below_zero": 12286
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.455447,
+                -1.889115
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.255973,
+                0.310359
+              ],
+              "above_zero": 0,
+              "below_zero": 12288
+            }
+          }
+        }
+      }
+    },
+    "earliest-departing-region-slots": {
+      "removed_for_capacity": [
+        {
+          "date": "2026-08-17",
+          "home": "Mountain Crest",
+          "away": "Stansbury",
+          "home_score": 1,
+          "away_score": 0,
+          "shootout_winner": null
+        },
+        {
+          "date": "2026-08-19",
+          "home": "Stansbury",
+          "away": "Sky View",
+          "home_score": 1,
+          "away_score": 2,
+          "shootout_winner": null
+        },
+        {
+          "date": "2026-08-24",
+          "home": "Sky View",
+          "away": "Tooele",
+          "home_score": 8,
+          "away_score": 0,
+          "shootout_winner": null
+        }
+      ],
+      "old_region": {
+        "cyprus_region_record": "10-4-0",
+        "without_booking": {
+          "brighton_record": "12-4-0",
+          "cyprus_record": "11-6-0",
+          "brighton_games": 16,
+          "cyprus_games": 17,
+          "brighton_rating": 14.921134,
+          "cyprus_rating": -5.429504,
+          "cyprus_mean_opponent_rating": -10.664416
+        },
+        "booking_by_brighton_margin": {
+          "8": {
+            "brighton_rating_delta": -0.076054,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "4": {
+            "brighton_rating_delta": -0.076054,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "3": {
+            "brighton_rating_delta": -0.160748,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "2": {
+            "brighton_rating_delta": -0.245443,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "1": {
+            "brighton_rating_delta": -0.330137,
+            "brighton_record": "13-4-0",
+            "cyprus_record": "11-7-0"
+          },
+          "-1": {
+            "brighton_rating_delta": -2.193418,
+            "brighton_record": "12-5-0",
+            "cyprus_record": "12-6-0"
+          }
+        },
+        "audit_without_booking": {
+          "record_games": 945,
+          "rated_games": 941,
+          "teams": 117,
+          "playoff_games": 0,
+          "max_utah_team_games": 18
+        },
+        "audit_with_booking": {
+          "record_games": 946,
+          "rated_games": 942,
+          "teams": 117,
+          "playoff_games": 0,
+          "max_utah_team_games": 18
+        }
+      },
+      "draft_open_dates": {
+        "illustrative_scores": {
+          "cyprus_region_record": "6-4-0",
+          "without_booking": {
+            "brighton_record": "12-4-0",
+            "cyprus_record": "6-6-0",
+            "brighton_games": 16,
+            "cyprus_games": 12,
+            "brighton_rating": 14.802977,
+            "cyprus_rating": -5.883297,
+            "cyprus_mean_opponent_rating": -6.848738
+          },
+          "booking_by_brighton_margin": {
+            "8": {
+              "brighton_rating_delta": -0.096542,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "4": {
+              "brighton_rating_delta": -0.096542,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "3": {
+              "brighton_rating_delta": -0.180956,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "2": {
+              "brighton_rating_delta": -0.265369,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "1": {
+              "brighton_rating_delta": -0.349782,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "6-7-0"
+            },
+            "-1": {
+              "brighton_rating_delta": -2.206874,
+              "brighton_record": "12-5-0",
+              "cyprus_record": "7-6-0"
+            }
+          },
+          "audit_without_booking": {
+            "record_games": 940,
+            "rated_games": 936,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          },
+          "audit_with_booking": {
+            "record_games": 941,
+            "rated_games": 937,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          }
+        },
+        "all_decided_margins": {
+          "score_cases": 512,
+          "cyprus_rating_without_booking": [
+            -9.207949,
+            -0.443497
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -6.874955,
+            -6.807778
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.296198,
+                0.227572
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.220145,
+                0.303626
+              ],
+              "above_zero": 256,
+              "below_zero": 256
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.296198,
+                0.227572
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.220145,
+                0.303626
+              ],
+              "above_zero": 256,
+              "below_zero": 256
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.380612,
+                0.143159
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.219863,
+                0.303907
+              ],
+              "above_zero": 64,
+              "below_zero": 448
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.465025,
+                0.058746
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.219582,
+                0.304189
+              ],
+              "above_zero": 64,
+              "below_zero": 448
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.549438,
+                -0.025668
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.219301,
+                0.30447
+              ],
+              "above_zero": 0,
+              "below_zero": 512
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.406531,
+                -1.88276
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.213113,
+                0.310658
+              ],
+              "above_zero": 0,
+              "below_zero": 512
+            }
+          }
+        },
+        "capped_win_delta_by_cyprus_region_record": {
+          "5-5-0": [
+            -0.296198,
+            -0.24008
+          ],
+          "6-4-0": [
+            -0.140382,
+            -0.084061
+          ],
+          "7-3-0": [
+            0.015434,
+            0.071756
+          ],
+          "8-2-0": [
+            0.171454,
+            0.227572
+          ]
+        }
+      },
+      "draft_filled_dates": {
+        "first_balanced_choice": {
+          "cyprus_region_record": "6-4-0",
+          "without_booking": {
+            "brighton_record": "12-4-0",
+            "cyprus_record": "10-7-0",
+            "brighton_games": 16,
+            "cyprus_games": 17,
+            "brighton_rating": 14.866144,
+            "cyprus_rating": -5.131416,
+            "cyprus_mean_opponent_rating": -8.661382
+          },
+          "booking_by_brighton_margin": {
+            "8": {
+              "brighton_rating_delta": -0.054869,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "4": {
+              "brighton_rating_delta": -0.054869,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "3": {
+              "brighton_rating_delta": -0.140669,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "2": {
+              "brighton_rating_delta": -0.226469,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "1": {
+              "brighton_rating_delta": -0.312268,
+              "brighton_record": "13-4-0",
+              "cyprus_record": "10-8-0"
+            },
+            "-1": {
+              "brighton_rating_delta": -2.199863,
+              "brighton_record": "12-5-0",
+              "cyprus_record": "11-7-0"
+            }
+          },
+          "audit_without_booking": {
+            "record_games": 945,
+            "rated_games": 941,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          },
+          "audit_with_booking": {
+            "record_games": 946,
+            "rated_games": 942,
+            "teams": 117,
+            "playoff_games": 0,
+            "max_utah_team_games": 18
+          }
+        },
+        "first_choice_backfilled_as_non_region": [
+          {
+            "date": "2026-08-18",
+            "home": "West",
+            "away": "Cyprus",
+            "home_score": 1,
+            "away_score": 2,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-08-25",
+            "home": "Taylorsville",
+            "away": "Cyprus",
+            "home_score": 2,
+            "away_score": 6,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-03",
+            "home": "Cyprus",
+            "away": "Hillcrest",
+            "home_score": 1,
+            "away_score": 9,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-08",
+            "home": "West Jordan",
+            "away": "Cyprus",
+            "home_score": 0,
+            "away_score": 8,
+            "shootout_winner": null
+          },
+          {
+            "date": "2026-09-10",
+            "home": "Cyprus",
+            "away": "West",
+            "home_score": 4,
+            "away_score": 3,
+            "shootout_winner": null
+          }
+        ],
+        "illustrative_scores_all_balanced_choices": {
+          "score_cases": 24,
+          "cyprus_rating_without_booking": [
+            -6.545732,
+            -3.972286
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -9.763545,
+            -7.509666
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.145453,
+                0.021409
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.069399,
+                0.097463
+              ],
+              "above_zero": 3,
+              "below_zero": 21
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.145453,
+                0.021409
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.069399,
+                0.097463
+              ],
+              "above_zero": 3,
+              "below_zero": 21
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.230992,
+                -0.064592
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.070243,
+                0.096156
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.316531,
+                -0.150594
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.071088,
+                0.094849
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.40207,
+                -0.236596
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.071932,
+                0.093542
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.283928,
+                -2.128633
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.09051,
+                0.064785
+              ],
+              "above_zero": 0,
+              "below_zero": 24
+            }
+          },
+          "cyprus_overall_records_without_booking": [
+            "10-7-0",
+            "11-6-0",
+            "9-8-0"
+          ]
+        },
+        "all_decided_margins_all_balanced_choices": {
+          "score_cases": 12288,
+          "cyprus_rating_without_booking": [
+            -9.137401,
+            0.271808
+          ],
+          "cyprus_mean_opponent_rating_without_booking": [
+            -9.937949,
+            -7.21312
+          ],
+          "brighton_delta_by_margin": {
+            "8": {
+              "draft_booking_delta": [
+                -0.301152,
+                0.276676
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.225098,
+                0.35273
+              ],
+              "above_zero": 4893,
+              "below_zero": 7395
+            },
+            "4": {
+              "draft_booking_delta": [
+                -0.301152,
+                0.276676
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.225098,
+                0.35273
+              ],
+              "above_zero": 4893,
+              "below_zero": 7395
+            },
+            "3": {
+              "draft_booking_delta": [
+                -0.386691,
+                0.190675
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.225942,
+                0.351423
+              ],
+              "above_zero": 2032,
+              "below_zero": 10256
+            },
+            "2": {
+              "draft_booking_delta": [
+                -0.47223,
+                0.104673
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.226787,
+                0.350116
+              ],
+              "above_zero": 570,
+              "below_zero": 11718
+            },
+            "1": {
+              "draft_booking_delta": [
+                -0.557769,
+                0.018671
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.227631,
+                0.348809
+              ],
+              "above_zero": 60,
+              "below_zero": 12228
+            },
+            "-1": {
+              "draft_booking_delta": [
+                -2.439627,
+                -1.873366
+              ],
+              "draft_minus_old_booking_delta": [
+                -0.246209,
+                0.320052
+              ],
+              "above_zero": 0,
+              "below_zero": 12288
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "direct_scorer_parity_graphs": 31,
+    "max_direct_scorer_error_rating_points": 1.116e-09,
+    "parity_absolute_tolerance": 1e-07
+  }
+}

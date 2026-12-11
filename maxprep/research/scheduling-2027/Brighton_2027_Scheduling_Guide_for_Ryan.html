@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Brighton Girls Soccer — 2027 Non-Region Scheduling Guide</title>
+<style>
+  @page { size: letter portrait; margin: 0.48in 0.52in; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    font-size: 9.5pt;
+    line-height: 1.38;
+    margin: 0;
+  }
+  .page-break { page-break-before: always; }
+  header.doc-head {
+    border-bottom: 2.5px solid #0b3b68;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  header.doc-head h1 { font-size: 17pt; margin: 0; color: #0b3b68; letter-spacing: -0.02em; }
+  header.doc-head .meta { font-size: 8.2pt; color: #475569; text-align: right; }
+  h2 {
+    font-size: 11.8pt;
+    color: #0b3b68;
+    margin: 12px 0 6px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+  }
+  p { margin: 0 0 6px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 9px; }
+  .kpi .k-lbl { font-size: 7.5pt; text-transform: uppercase; color: #475569; font-weight: 600; }
+  .kpi .k-val { font-size: 13pt; font-weight: 800; color: #0b3b68; margin-top: 2px; }
+  .kpi .k-sub { font-size: 7.6pt; color: #64748b; }
+  .callout {
+    background: #eff6ff;
+    border-left: 3.5px solid #1d4ed8;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin: 8px 0 10px;
+    font-size: 8.8pt;
+  }
+  .chart-svg { width: 100%; height: auto; display: block; margin: 4px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin: 4px 0 8px; }
+  th {
+    background: #0b3b68;
+    color: #ffffff;
+    text-align: left;
+    padding: 4.5px 5.5px;
+    font-weight: 600;
+    font-size: 7.8pt;
+  }
+  td { padding: 4px 5.5px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.pos { color: #047857; font-weight: 700; }
+  td.why { font-size: 7.8pt; color: #334155; }
+  .sub { font-size: 7.3pt; color: #64748b; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 99px;
+    font-size: 7.2pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-lead { background: #d1fae5; color: #065f46; }
+  .b-hv { background: #fef3c7; color: #92400e; }
+  .b-dev { background: #e2e8f0; color: #334155; }
+  .b-neu { background: #eff6ff; color: #1e40af; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; background: #ffffff; }
+  .box h3 { margin: 0 0 4px; font-size: 9.5pt; color: #0b3b68; }
+  .foot { font-size: 7.4pt; color: #64748b; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: METHODOLOGY & CONCEPTUAL QUADRANTS -->
+<header class="doc-head">
+  <div>
+    <h1>Brighton Girls Soccer — 2027 Non-Region Scheduling Guide</h1>
+    <div style="font-size:9pt; color:#475569; margin-top:2px;">Data-Driven Opponent Quadrants, Top 30 Targets &amp; 7-Game Blueprints for Coach Ryan</div>
+  </div>
+  <div class="meta">
+    Prepared Dec. 11, 2026<br/>
+    2027 Draft 6A (21 Teams · Pre-Dec. 17 BOT)
+  </div>
+</header>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="k-lbl">Optimal Schedule</div><div class="k-val">17 Games</div><div class="k-sub">10 Reg 5 + 7 Non-Region (protect rest)</div></div>
+  <div class="kpi"><div class="k-lbl">Projected 6A Seed</div><div class="k-val">#3.4 / 21</div><div class="k-sub">76.8% odds of Top-4 QF Home</div></div>
+  <div class="kpi"><div class="k-lbl">Backtest Gain</div><div class="k-val">4.38 MAE</div><div class="k-sub">Multi-yr shrinkage vs 5.27 1-yr</div></div>
+  <div class="kpi"><div class="k-lbl">Trap Avoidance</div><div class="k-val">+1.01 pts</div><div class="k-sub">+11.1% Top-4 odds vs Cyprus slate</div></div>
+</div>
+
+<h2>1. Methodology Summarized</h2>
+<p><strong>Priorities (Ryan's Confirmed Order):</strong> (1) <em>Development &amp; winning culture</em> (winnable games, attacking reps, meaningful minutes), (2) <em>Regular-season 6A seeding</em> at the UHSAA cutoff (no state playoff games enter the calculation), and (3) <em>Postseason preparation</em> across the full season (counting Olympus &times;2 and Park City &times;2 in Region 5; preferring to avoid likely 6A playoff opponents in non-region).</p>
+<p><strong>Rating Engine &amp; 4-Year Backtest:</strong> We use the frozen October Freeman scorer (validated against the official 2026 UHSAA selection tables: <code>0.078</code> MAE and <strong>18/18 exact 6A seed order</strong>). To project 2027, we archived 2023–2026 statewide MaxPreps rankings (112 UHSAA schools joined by UUID), aligned prior years to the pre-playoff selection scale, and applied recency-weighted shrinkage — beating 1-year persistence on every holdout (2026 selection MAE <code>4.38</code> vs <code>5.27</code>). Classifications come from the official UHSAA Dec. 9 Second-Consideration alignment (Brighton, Olympus, Skyline, and Maple Mountain move up to 6A; 21 teams total).</p>
+<p><strong>5-Character Code <code>[Tier][Big-Win][Win%][Downside][Class]</code>:</strong> Char 1 (<code>1–9</code>) = overall fit tier; Char 2 (<code>A–F</code>) = capped win lift; Char 3 (<code>A–F</code>) = win probability; Char 4 (<code>A–F</code>) = downside loss protection (<code>A</code> safest); Char 5 (<code>6–2</code>) = 2027 draft class filter tag (zero weight in score).</p>
+
+<h2>2. Conceptual 2D Quadrants (Expected Return vs. Program Stability)</h2>
+<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+  <rect x="0" y="0" width="680" height="310" fill="#ffffff"/>
+  <!-- Quadrant fills -->
+  <rect x="70" y="24" width="280" height="122" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="350" y="24" width="306" height="122" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="70" y="146" width="280" height="122" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="350" y="146" width="306" height="122" fill="#fffbeb" stroke="#f59e0b"/>
+  <!-- Center dividers -->
+  <line x1="350" y1="24" x2="350" y2="268" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="70" y1="146" x2="656" y2="146" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Quadrant labels -->
+  <text x="86" y="48" font-size="13" font-weight="700" fill="#475569">TOP-LEFT: STEADY DEV / LOW LIFT</text>
+  <text x="86" y="66" font-size="10.5" fill="#64748b">Predictable, safe wins (97–99%) with near-zero</text>
+  <text x="86" y="81" font-size="10.5" fill="#64748b">rating lift. Good for 1–2 early confidence games.</text>
+  <text x="86" y="102" font-size="10" font-weight="600" fill="#334155">Examples: Highland, Dixie, Orem, Weber</text>
+
+  <text x="366" y="48" font-size="13" font-weight="700" fill="#065f46">TOP-RIGHT: LEADERS (PRIMARY TARGETS)</text>
+  <text x="366" y="66" font-size="10.5" fill="#047857">High expected rating return (+0.15 to +0.39)</text>
+  <text x="366" y="81" font-size="10.5" fill="#047857">AND historically steady program (RMS &lt;= 6.0).</text>
+  <text x="366" y="102" font-size="10" font-weight="600" fill="#064e3b">5A: West Field, Ridgeline, Timpanogos, Crimson Cliffs</text>
+  <text x="366" y="117" font-size="10" font-weight="600" fill="#064e3b">4A: East, Mountain View, Wasatch, Uintah, Cedar, Sky View</text>
+
+  <text x="86" y="170" font-size="13" font-weight="700" fill="#991b1b">BOTTOM-LEFT: AVOID / TRAPS</text>
+  <text x="86" y="188" font-size="10.5" fill="#b91c1c">Negative or flat rating return AND volatile</text>
+  <text x="86" y="203" font-size="10.5" fill="#b91c1c">program history — or coin-flip 6A stretch risks.</text>
+  <text x="86" y="224" font-size="10" font-weight="600" fill="#7f1d1d">Examples: Cyprus (-0.29 EV), Kearns, Lone Peak (6A)</text>
+
+  <text x="366" y="170" font-size="13" font-weight="700" fill="#92400e">BOTTOM-RIGHT: HIGH-VARIANCE BETS</text>
+  <text x="366" y="188" font-size="10.5" fill="#b45309">Strong projected rating return (+0.20 to +0.40),</text>
+  <text x="366" y="203" font-size="10.5" fill="#b45309">but wide year-to-year swings (RMS &gt; 6.0).</text>
+  <text x="366" y="224" font-size="10" font-weight="600" fill="#78350f">Examples: Desert Hills, Box Elder, Pleasant Grove,</text>
+  <text x="366" y="239" font-size="10" font-weight="600" fill="#78350f">Springville, Mountain Crest, Snow Canyon</text>
+
+  <!-- Axis titles -->
+  <text x="363" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Expected 2027 Rating Return E[Δr]  (Cutoff: +0.15 pts) →</text>
+  <text x="20" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" transform="rotate(-90 20 146)">Program Stability (Lower YoY RMS = Higher) →</text>
+  <text x="350" y="280" text-anchor="middle" font-size="9.5" fill="#475569">+0.15</text>
+  <text x="64" y="149" text-anchor="end" font-size="9.5" fill="#475569">6.0 RMS</text>
+</svg>
+<p class="foot">Note on stability: 3-year YoY RMS volatility modestly improves forecast reliability (r = +0.12) and separates dependable December bookings from roller-coaster programs, though high school graduation swings (+/- 4.5 to 6.0 pts) always remain possible.</p>
+
+<!-- PAGE 2: RYAN'S MENTIONED TEAMS & 7-GAME BLUEPRINTS -->
+<div class="page-break"></div>
+<h2>3. Teams You Mentioned — Where They Fit &amp; Why</h2>
+<table>
+  <thead><tr><th style="width:17%">Program</th><th style="width:20%">Mention / Role</th><th style="width:20%">Quadrant &amp; 2027 Class</th><th>Where They Fit &amp; Why</th></tr></thead>
+  <tbody><tr><td><strong>Cedar</strong></td><td>Lead — Cedar City trip anchor</td><td><span class='badge b-neu'>Top-Right Leaders (4A)</span></td><td class='why'>1BAB4 (Stab B): 96% win, +0.274 EV, 4/4 robust. Anchor of the Southern Utah trip.</td></tr>
+<tr><td><strong>Crimson Cliffs</strong></td><td>Lead — Early-season test</td><td><span class='badge b-neu'>Top-Right Leaders (5A)</span></td><td class='why'>4ACC5 (Stab D): Multi-year shrinkage pulls 16.8 -&gt; 12.7 (79% win, +0.347 EV). If Ryan&#x27;s downside read (-3 to -6 pts) hits, jumps to Tier 1-2 (+0.34 to +0.39 EV, 89-95% win).</td></tr>
+<tr><td><strong>Highland</strong></td><td>Lead — Intends to pursue</td><td><span class='badge b-neu'>Top-Left Steady Dev (4A)</span></td><td class='why'>5CAA4 (Stab C): 99% win, +0.082 EV. Clean developmental/confidence game; keep 1-2 like this, not 4.</td></tr>
+<tr><td><strong>Desert Hills</strong></td><td>Lead — St. George Cedar-trip pair</td><td><span class='badge b-neu'>Bottom-Right High-Variance (5A)</span></td><td class='why'>2ABC5 (Stab F): +0.389 EV, 89% win. Huge return for a Region 11 trip partner, with higher YoY swing.</td></tr>
+<tr><td><strong>Snow Canyon</strong></td><td>Alt — St. George Cedar-trip pair</td><td><span class='badge b-neu'>Bottom-Right High-Variance (4A)</span></td><td class='why'>4ACC4 (Stab F): +0.341 EV, 78% win. Tougher Southern Utah test if Desert Hills isn&#x27;t available.</td></tr>
+<tr><td><strong>Timpview</strong></td><td>Coaching downside scenario</td><td><span class='badge b-neu'>Top-Right Leaders (5A)</span></td><td class='why'>2ABC5 (Stab D): Stays Tier 1-3 (+0.21 to +0.38 EV, 84-98% win) across the entire -6 to +2 pt range. Forgiving backup.</td></tr>
+<tr><td><strong>Bountiful</strong></td><td>Coaching downside scenario</td><td><span class='badge b-neu'>Top-Right Leaders (5A, edge)</span></td><td class='why'>6ADD5 (Stab D): 62% win (+0.174 EV) at baseline; drops to 49% (+0.038 EV) if they reload. Only book if confident they drop 3-6 pts.</td></tr>
+<tr><td><strong>Cyprus</strong></td><td>2026 example / Realignment test</td><td><span class='badge b-neu'>Bottom-Left Avoid (5A)</span></td><td class='why'>9FAA5 (Stab F): Even after moving to Region 9, forecasts -6.2 (-0.289 EV). Costs -0.43 pts as an 8th game.</td></tr>
+<tr><td><strong>Hillcrest</strong></td><td>2026 example -&gt; Draft Region 5</td><td><span class='badge b-neu'>Locked In-Region (5A)</span></td><td class='why'>8DAA5 (Stab D): Moves into Brighton&#x27;s Region 5 (2 mandatory games), supplying built-in confidence/rotation minutes.</td></tr>
+<tr><td><strong>Olympus &amp; Park City</strong></td><td>In-region postseason prep</td><td><span class='badge b-neu'>Locked In-Region (6A / 5A)</span></td><td class='why'>Olympus (6ADC6, 15.3) &amp; Park City (4ACC5, 13.5) give Brighton 4 guaranteed high-level region prep tests.</td></tr></tbody>
+</table>
+
+<h2>4. Recommended 7-Game Non-Region Blueprints (5,000 Frozen-Freeman Seasons)</h2>
+<div class="two-col">
+  <div class="box">
+    <h3>Option A — Leads + Steady Leaders (Recommended)</h3>
+    <p><strong>7 Games:</strong> Highland, Cedar, Crimson Cliffs, Desert Hills, West Field, Uintah, East (<strong>0 non-region 6A</strong>)</p>
+    <p><strong>Expected:</strong> <strong>14.48 wins / 17</strong> (6.17/7 NR, 10.8 wins by 2+) · Rating <strong>18.18</strong> · Seed <strong>#3.43</strong> · <strong>76.8% Top-4 QF Home</strong> · 7 prep tests.</p>
+  </div>
+  <div class="box">
+    <h3>Option B — Leads + Wasatch Front (Lower Travel)</h3>
+    <p><strong>7 Games:</strong> Highland, Cedar, Crimson Cliffs, Desert Hills, East, Mountain View, Wasatch (<strong>0 non-region 6A</strong>)</p>
+    <p><strong>Expected:</strong> <strong>14.26 wins / 17</strong> (5.96/7 NR, 10.5 wins by 2+) · Rating <strong>18.21</strong> · Seed <strong>#3.44</strong> · <strong>76.8% Top-4 QF Home</strong> · 9 prep tests.</p>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:10px;">
+  <strong>Why 17 Games Beats 18 (Rest Rule) &amp; Why Not to Overload Contenders:</strong><br/>
+  &bull; <strong>Optional 8th Game:</strong> On top of Option A, adding even a Tier 1 Leader (Sky View) or solid Idaho opponent adds only <strong>+0.03 to +0.05 rating pts</strong> (+0.2–0.3% Top-4 odds). Adding Cyprus as an 18th game <em>drops</em> rating <strong>-0.43 pts (-4.4% Top-4)</strong>. Keep 17 games for rest unless a late Idaho game serves team experience.<br/>
+  &bull; <strong>Overloading Coin-Flips Hurts:</strong> Adding Bountiful + Green Canyon + Riverton drops wins by <strong>-0.53</strong> AND lowers 6A Top-4 odds from <strong>76.8% &rarr; 72.8%</strong>. Olympus &times;2 and Park City &times;2 already anchor postseason prep in Region 5.
+</div>
+
+<!-- PAGE 3: DETAILED TOP-RIGHT QUADRANT FOR 5A -->
+<div class="page-break"></div>
+<h2>5. Detailed Top-Right Quadrant ("Leaders") — 2027 Draft 5A (Non-Region 5)</h2>
+<p>Every non-Region-5 2027 Draft 5A school with Expected Return <code>E[&Delta;r] &ge; +0.15</code> and Program Stability <code>RMS &le; 6.0</code> (<strong>9 teams</strong>). Hollow diamonds mark locked Region 5 5A benchmarks (Park City, Alta).</p>
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+  <rect x="0" y="0" width="680" height="320" fill="#ffffff"/>
+  <rect x="64" y="24" width="582" height="250" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <line x1="84.8" y1="24" x2="84.8" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="84.8" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.15</text>
+  <line x1="188.7" y1="24" x2="188.7" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="188.7" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.20</text>
+  <line x1="292.6" y1="24" x2="292.6" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="292.6" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.25</text>
+  <line x1="396.6" y1="24" x2="396.6" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="396.6" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.30</text>
+  <line x1="500.5" y1="24" x2="500.5" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="500.5" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.35</text>
+  <line x1="604.4" y1="24" x2="604.4" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="604.4" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.40</text>
+  <line x1="64" y1="49.9" x2="646" y2="49.9" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="53.4" text-anchor="end" font-size="10" fill="#475569">1</text>
+  <line x1="64" y1="93.0" x2="646" y2="93.0" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="96.5" text-anchor="end" font-size="10" fill="#475569">2</text>
+  <line x1="64" y1="136.1" x2="646" y2="136.1" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="139.6" text-anchor="end" font-size="10" fill="#475569">3</text>
+  <line x1="64" y1="179.2" x2="646" y2="179.2" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="182.7" text-anchor="end" font-size="10" fill="#475569">4</text>
+  <line x1="64" y1="222.3" x2="646" y2="222.3" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="225.8" text-anchor="end" font-size="10" fill="#475569">5</text>
+  <line x1="64" y1="265.4" x2="646" y2="265.4" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="268.9" text-anchor="end" font-size="10" fill="#475569">6</text>
+  <text x="70" y="58.5" font-size="9" font-weight="600" fill="#059669">Rock-Solid (Stab A)</text>
+  <text x="70" y="127.4" font-size="9" font-weight="600" fill="#0d9488">Steady (Stab B)</text>
+  <text x="70" y="239.5" font-size="9" font-weight="600" fill="#64748b">Moderate (Stab C–D)</text>
+  <polygon points="219.7,132.2 225.7,138.2 219.7,144.2 213.7,138.2" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="227.7" y="141.7" font-size="9.5" fill="#64748b" font-style="italic">Alta (Reg 5)</text>
+  <polygon points="356.2,228.3 362.2,234.3 356.2,240.3 350.2,234.3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="364.2" y="237.8" font-size="9.5" fill="#64748b" font-style="italic">Park City (Reg 5)</text>
+  <circle cx="480.1" cy="50.3" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="490.1" y="47.3" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Ridgeline (4ACC5, 77%)</text>
+  <line x1="462.5" y1="59.8" x2="472.5" y2="67.8" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="462.5" cy="59.8" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="472.5" y="70.8" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">West Field (1BAB5, 95%)</text>
+  <circle cx="256.9" cy="152.0" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="266.9" y="156.0" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Viewmont (3BAA5, 97%)</text>
+  <line x1="208.5" y1="190.8" x2="218.5" y2="177.8" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="208.5" cy="190.8" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="218.5" y="180.8" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Green Canyon (6ADD5, 64%)</text>
+  <line x1="292.6" y1="193.8" x2="302.6" y2="208.8" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="292.6" cy="193.8" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="302.6" y="211.8" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Salem Hills (1BAB5, 97%)</text>
+  <circle cx="495.1" cy="205.0" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="505.1" y="202.0" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Crimson Cliffs (4ACC5, 79%)</text>
+  <circle cx="518.4" cy="225.3" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="508.4" y="222.3" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f172a">Timpanogos (1ABB5, 94%)</text>
+  <circle cx="133.6" cy="230.5" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="143.6" y="234.5" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Bountiful (6ADD5, 62%)</text>
+  <line x1="568.3" y1="234.3" x2="558.3" y2="249.3" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="568.3" cy="234.3" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="558.3" y="252.3" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f172a">Timpview (2ABC5, 90%)</text>
+  <text x="355.0" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Expected 2027 Rating Return E[Δr] (rating pts per game)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 16 149.0)">YoY Volatility RMS (lower = steadier)</text>
+</svg>
+<table>
+  <thead><tr><th>5A Leader</th><th>2027 Region</th><th>Code</th><th class="num">2027 Fcst</th><th class="num">Stab (RMS)</th><th class="num">Win%</th><th class="num">E[&Delta;r]</th></tr></thead>
+  <tbody><tr><td><strong>Timpview</strong></td><td>Region 6</td><td><code>2ABC5</code></td><td class='num'>9.4</td><td class='num'>D (5.28)</td><td class='num'>90%</td><td class='num pos'>+0.383</td></tr>
+<tr><td><strong>Timpanogos</strong></td><td>Region 6</td><td><code>1ABB5</code></td><td class='num'>7.6</td><td class='num'>D (5.07)</td><td class='num'>94%</td><td class='num pos'>+0.359</td></tr>
+<tr><td><strong>Crimson Cliffs</strong></td><td>Region 11</td><td><code>4ACC5</code></td><td class='num'>12.7</td><td class='num'>D (4.60)</td><td class='num'>79%</td><td class='num pos'>+0.347</td></tr>
+<tr><td><strong>Ridgeline</strong></td><td>Region 4</td><td><code>4ACC5</code></td><td class='num'>13.1</td><td class='num'>A (1.01)</td><td class='num'>77%</td><td class='num pos'>+0.340</td></tr>
+<tr><td><strong>West Field</strong></td><td>Region 4</td><td><code>1BAB5</code></td><td class='num'>6.5</td><td class='num'>A (1.23)</td><td class='num'>95%</td><td class='num pos'>+0.332</td></tr>
+<tr><td><strong>Salem Hills</strong></td><td>Region 6</td><td><code>1BAB5</code></td><td class='num'>4.2</td><td class='num'>C (4.34)</td><td class='num'>97%</td><td class='num pos'>+0.250</td></tr>
+<tr><td><strong>Viewmont</strong></td><td>Region 1</td><td><code>3BAA5</code></td><td class='num'>4.3</td><td class='num'>C (3.37)</td><td class='num'>97%</td><td class='num pos'>+0.233</td></tr>
+<tr><td><strong>Green Canyon</strong></td><td>Region 7</td><td><code>6ADD5</code></td><td class='num'>15.4</td><td class='num'>C (4.27)</td><td class='num'>64%</td><td class='num pos'>+0.209</td></tr>
+<tr><td><strong>Bountiful</strong></td><td>Region 1</td><td><code>6ADD5</code></td><td class='num'>15.7</td><td class='num'>D (5.19)</td><td class='num'>62%</td><td class='num pos'>+0.173</td></tr></tbody>
+</table>
+<p class="foot"><strong>5A High-Variance Bets (EV &ge; +0.15, RMS &gt; 6.0 — just below the Top-Right box):</strong> Desert Hills (2ABC5, +0.389, RMS 8.0), Springville (1ABB5, +0.379, RMS 7.1), Pleasant Grove (1ABB5, +0.371, RMS 6.3), Box Elder (1ABB5, +0.359, RMS 6.3), Spanish Fork (1BAB5, +0.310, RMS 8.0).</p>
+
+<!-- PAGE 4: DETAILED TOP-RIGHT QUADRANT FOR 4A -->
+<div class="page-break"></div>
+<h2>6. Detailed Top-Right Quadrant ("Leaders") — 2027 Draft 4A</h2>
+<p>Every 2027 Draft 4A school with Expected Return <code>E[&Delta;r] &ge; +0.15</code> and Program Stability <code>RMS &le; 6.0</code> (<strong>8 teams</strong>). 4A offers Brighton's richest cluster of rock-solid, zero-6A-overlap outreach targets.</p>
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+  <rect x="0" y="0" width="680" height="320" fill="#ffffff"/>
+  <rect x="64" y="24" width="582" height="250" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <line x1="84.8" y1="24" x2="84.8" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="84.8" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.15</text>
+  <line x1="188.7" y1="24" x2="188.7" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="188.7" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.20</text>
+  <line x1="292.6" y1="24" x2="292.6" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="292.6" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.25</text>
+  <line x1="396.6" y1="24" x2="396.6" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="396.6" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.30</text>
+  <line x1="500.5" y1="24" x2="500.5" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="500.5" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.35</text>
+  <line x1="604.4" y1="24" x2="604.4" y2="274" stroke="#dcfce7" stroke-width="1"/>
+  <text x="604.4" y="289" text-anchor="middle" font-size="10" fill="#475569">+0.40</text>
+  <line x1="64" y1="49.9" x2="646" y2="49.9" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="53.4" text-anchor="end" font-size="10" fill="#475569">1</text>
+  <line x1="64" y1="93.0" x2="646" y2="93.0" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="96.5" text-anchor="end" font-size="10" fill="#475569">2</text>
+  <line x1="64" y1="136.1" x2="646" y2="136.1" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="139.6" text-anchor="end" font-size="10" fill="#475569">3</text>
+  <line x1="64" y1="179.2" x2="646" y2="179.2" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="182.7" text-anchor="end" font-size="10" fill="#475569">4</text>
+  <line x1="64" y1="222.3" x2="646" y2="222.3" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="225.8" text-anchor="end" font-size="10" fill="#475569">5</text>
+  <line x1="64" y1="265.4" x2="646" y2="265.4" stroke="#dcfce7" stroke-width="1"/>
+  <text x="56" y="268.9" text-anchor="end" font-size="10" fill="#475569">6</text>
+  <text x="70" y="58.5" font-size="9" font-weight="600" fill="#059669">Rock-Solid (Stab A)</text>
+  <text x="70" y="127.4" font-size="9" font-weight="600" fill="#0d9488">Steady (Stab B)</text>
+  <text x="70" y="239.5" font-size="9" font-weight="600" fill="#64748b">Moderate (Stab C–D)</text>
+  <line x1="438.8" y1="92.5" x2="448.8" y2="72.5" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="438.8" cy="92.5" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="448.8" y="75.5" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Uintah (1BAB4, 96%)</text>
+  <line x1="341.9" y1="94.3" x2="351.9" y2="102.3" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="341.9" cy="94.3" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="351.9" y="105.3" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Sky View (1BAB4, 97%)</text>
+  <circle cx="578.7" cy="102.4" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="568.7" y="99.4" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f172a">Mountain View (2ABC4, 87%)</text>
+  <line x1="341.7" y1="118.0" x2="351.7" y2="126.0" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="341.7" cy="118.0" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="351.7" y="129.0" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Cedar (1BAB4, 96%)</text>
+  <circle cx="542.1" cy="122.3" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="532.1" y="126.3" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f172a">East (1ABB4, 90%)</text>
+  <line x1="576.2" y1="129.2" x2="566.2" y2="144.2" stroke="#94a3b8" stroke-width="0.8"/>
+  <circle cx="576.2" cy="129.2" r="6.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="566.2" y="147.2" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f172a">Wasatch (2ABC4, 87%)</text>
+  <circle cx="472.9" cy="221.8" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="482.9" y="225.8" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Bonneville (1AAB4, 95%)</text>
+  <circle cx="432.7" cy="255.9" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="442.7" y="259.9" text-anchor="start" font-size="10.5" font-weight="600" fill="#0f172a">Stansbury (1BAB4, 96%)</text>
+  <text x="355.0" y="312" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Expected 2027 Rating Return E[Δr] (rating pts per game)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 16 149.0)">YoY Volatility RMS (lower = steadier)</text>
+</svg>
+<table>
+  <thead><tr><th>4A Leader</th><th>2027 Region</th><th>Code</th><th class="num">2027 Fcst</th><th class="num">Stab (RMS)</th><th class="num">Win%</th><th class="num">E[&Delta;r]</th></tr></thead>
+  <tbody><tr><td><strong>Mountain View</strong></td><td>Region 10</td><td><code>2ABC4</code></td><td class='num'>10.6</td><td class='num'>B (2.22)</td><td class='num'>87%</td><td class='num pos'>+0.388</td></tr>
+<tr><td><strong>Wasatch</strong></td><td>Region 10</td><td><code>2ABC4</code></td><td class='num'>10.5</td><td class='num'>B (2.84)</td><td class='num'>87%</td><td class='num pos'>+0.386</td></tr>
+<tr><td><strong>East</strong></td><td>Region 8</td><td><code>1ABB4</code></td><td class='num'>9.2</td><td class='num'>B (2.68)</td><td class='num'>90%</td><td class='num pos'>+0.370</td></tr>
+<tr><td><strong>Bonneville</strong></td><td>Region 7</td><td><code>1AAB4</code></td><td class='num'>6.6</td><td class='num'>D (4.99)</td><td class='num'>95%</td><td class='num pos'>+0.337</td></tr>
+<tr><td><strong>Uintah</strong></td><td>Region 10</td><td><code>1BAB4</code></td><td class='num'>6.2</td><td class='num'>A (1.99)</td><td class='num'>96%</td><td class='num pos'>+0.320</td></tr>
+<tr><td><strong>Stansbury</strong></td><td>Region 9</td><td><code>1BAB4</code></td><td class='num'>5.9</td><td class='num'>D (5.78)</td><td class='num'>96%</td><td class='num pos'>+0.317</td></tr>
+<tr><td><strong>Sky View</strong></td><td>Region 7</td><td><code>1BAB4</code></td><td class='num'>4.7</td><td class='num'>A (2.03)</td><td class='num'>97%</td><td class='num pos'>+0.274</td></tr>
+<tr><td><strong>Cedar</strong></td><td>Region 11</td><td><code>1BAB4</code></td><td class='num'>5.3</td><td class='num'>B (2.58)</td><td class='num'>96%</td><td class='num pos'>+0.274</td></tr></tbody>
+</table>
+<p class="foot"><strong>4A High-Variance Bets (EV &ge; +0.15, RMS &gt; 6.0 — just below the Top-Right box):</strong> Mountain Crest (2ABC4, +0.395, RMS 11.6), Snow Canyon (4ACC4, +0.341, RMS 9.5), Morgan (3BAA4, +0.243, RMS 9.6).</p>
+
+<!-- PAGE 5: TOP 30 RECOMMENDED (1-15) -->
+<div class="page-break"></div>
+<h2>7. Top 30 Recommended Non-Region Opponents (1–15 · Non-6A, Non-Region 5)</h2>
+<table>
+  <thead>
+    <tr><th class="num">#</th><th>Team</th><th>Code</th><th>Quadrant</th><th class="num">Fcst</th><th class="num">Stab</th><th class="num">Win%</th><th class="num">E[&Delta;r]</th><th>Why</th></tr>
+  </thead>
+  <tbody><tr><td class='num'>1</td><td><strong>West Field</strong><br><span class='sub'>5A · Region 4</span></td><td><code>1BAB5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>6.5</td><td class='num'>A <span class='sub'>(1.2)</span></td><td class='num'>95%</td><td class='num pos'>+0.332</td><td class='why'>Flagship 5A Leader: ultra-consistent 4-yr profile (Stab A, RMS 1.23), 95% win, +0.332 EV, 4/4 Brighton stress-test robust.</td></tr>
+<tr><td class='num'>2</td><td><strong>East</strong><br><span class='sub'>4A · Region 8</span></td><td><code>1ABB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>9.2</td><td class='num'>B <span class='sub'>(2.7)</span></td><td class='num'>90%</td><td class='num pos'>+0.370</td><td class='why'>Local SLC 4A Leader: high rating lift (+0.370 EV) with 90% win odds and strong 4-yr stability (Stab B, RMS 2.68).</td></tr>
+<tr><td class='num'>3</td><td><strong>Uintah</strong><br><span class='sub'>4A · Region 10</span></td><td><code>1BAB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>6.2</td><td class='num'>A <span class='sub'>(2.0)</span></td><td class='num'>96%</td><td class='num pos'>+0.320</td><td class='why'>Rock-solid 4A Leader (Stab A, RMS 1.99): 96% win, +0.320 EV, 4/4 robust. Best as a Brighton home game to avoid Vernal drive.</td></tr>
+<tr><td class='num'>4</td><td><strong>Manti</strong><br><span class='sub'>3A · Region 14</span></td><td><code>1ABB3</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>7.7</td><td class='num'>D <span class='sub'>(5.1)</span></td><td class='num'>94%</td><td class='num pos'>+0.375</td><td class='why'>Top 3A powerhouse (+0.375 EV, 94% win, 3/4 robust), though 3A classification &amp; Sanpete travel make it a lower practical priority.</td></tr>
+<tr><td class='num'>5</td><td><strong>Box Elder</strong><br><span class='sub'>5A · Region 4</span></td><td><code>1ABB5</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>7.5</td><td class='num'>E <span class='sub'>(6.3)</span></td><td class='num'>94%</td><td class='num pos'>+0.359</td><td class='why'>High-EV 5A Tier 1 (+0.359 EV, 94% win, 4/4 robust), but higher year-to-year swing (Stab E, RMS 6.33).</td></tr>
+<tr><td class='num'>6</td><td><strong>Bonneville</strong><br><span class='sub'>4A · Region 7</span></td><td><code>1AAB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>6.6</td><td class='num'>D <span class='sub'>(5.0)</span></td><td class='num'>95%</td><td class='num pos'>+0.337</td><td class='why'>Northern 4A Tier 1 (drops from 5A): +0.337 EV, 95% win, 4/4 robust; moderate volatility (Stab D, RMS 4.99).</td></tr>
+<tr><td class='num'>7</td><td><strong>Timpanogos</strong><br><span class='sub'>5A · Region 6</span></td><td><code>1ABB5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>7.6</td><td class='num'>D <span class='sub'>(5.1)</span></td><td class='num'>94%</td><td class='num pos'>+0.359</td><td class='why'>Nearby 5A (up from 4A) Tier 1 target: +0.359 EV, 94% win, 3/4 robust, moderate stability (Stab D).</td></tr>
+<tr><td class='num'>8</td><td><strong>Pleasant Grove</strong><br><span class='sub'>5A · Region 6</span></td><td><code>1ABB5</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>8.0</td><td class='num'>E <span class='sub'>(6.3)</span></td><td class='num'>93%</td><td class='num pos'>+0.371</td><td class='why'>Nearby Utah County 5A Tier 1 (+0.371 EV, 93% win, 4/4 robust), though program fluctuates (Stab E, RMS 6.32).</td></tr>
+<tr><td class='num'>9</td><td><strong>Springville</strong><br><span class='sub'>5A · Region 6</span></td><td><code>1ABB5</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>8.4</td><td class='num'>E <span class='sub'>(7.1)</span></td><td class='num'>92%</td><td class='num pos'>+0.379</td><td class='why'>Utah County 5A Tier 1 (+0.379 EV, 92% win), strong upside but volatile 4-yr curve (Stab E, RMS 7.14).</td></tr>
+<tr><td class='num'>10</td><td><strong>Mountain View</strong><br><span class='sub'>4A · Region 10</span></td><td><code>2ABC4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>10.6</td><td class='num'>B <span class='sub'>(2.2)</span></td><td class='num'>87%</td><td class='num pos'>+0.388</td><td class='why'>Nearby Utah County 4A power (Stab B, RMS 2.22): top-tier +0.388 EV with 87% win odds; sharpens prep without 6A exposure.</td></tr>
+<tr><td class='num'>11</td><td><strong>Sky View</strong><br><span class='sub'>4A · Region 7</span></td><td><code>1BAB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>4.7</td><td class='num'>A <span class='sub'>(2.0)</span></td><td class='num'>97%</td><td class='num pos'>+0.274</td><td class='why'>Cache Valley 4A Leader (Stab A, RMS 2.03): 97% win floor, +0.274 EV, 4/4 stress-test robust.</td></tr>
+<tr><td class='num'>12</td><td><strong>Cedar</strong><br><span class='sub'>4A · Region 11</span></td><td><code>1BAB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>5.3</td><td class='num'>B <span class='sub'>(2.6)</span></td><td class='num'>96%</td><td class='num pos'>+0.274</td><td class='why'>Ryan&#x27;s Southern Utah anchor (Stab B, RMS 2.58): 96% win, +0.274 EV, 4/4 robust — ideal centerpiece for a 2-game Cedar City trip.</td></tr>
+<tr><td class='num'>13</td><td><strong>Wasatch</strong><br><span class='sub'>4A · Region 10</span></td><td><code>2ABC4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>10.5</td><td class='num'>B <span class='sub'>(2.8)</span></td><td class='num'>87%</td><td class='num pos'>+0.386</td><td class='why'>Nearby Heber 4A Leader (Stab B, RMS 2.84): +0.386 EV, 87% win odds, consistent program with easy Wasatch Back access.</td></tr>
+<tr><td class='num'>14</td><td><strong>Stansbury</strong><br><span class='sub'>4A · Region 9</span></td><td><code>1BAB4</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>5.9</td><td class='num'>D <span class='sub'>(5.8)</span></td><td class='num'>96%</td><td class='num pos'>+0.317</td><td class='why'>4A Tier 1 (Region 9): +0.317 EV, 96% win, 4/4 robust; manageable Tooele Valley drive, moderate stability (Stab D).</td></tr>
+<tr><td class='num'>15</td><td><strong>Judge Memorial Catholic</strong><br><span class='sub'>3A · Region 13</span></td><td><code>1BBB3</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>6.6</td><td class='num'>E <span class='sub'>(6.7)</span></td><td class='num'>95%</td><td class='num pos'>+0.321</td><td class='why'>Local SLC 3A (drops from 4A) Tier 1 (+0.321 EV, 95% win, 4/4 robust) — convenient local option despite Stab E volatility.</td></tr></tbody>
+</table>
+
+<!-- PAGE 6: TOP 30 RECOMMENDED (16-30) -->
+<div class="page-break"></div>
+<h2>8. Top 30 Recommended Non-Region Opponents (16–30 · Non-6A, Non-Region 5)</h2>
+<table>
+  <thead>
+    <tr><th class="num">#</th><th>Team</th><th>Code</th><th>Quadrant</th><th class="num">Fcst</th><th class="num">Stab</th><th class="num">Win%</th><th class="num">E[&Delta;r]</th><th>Why</th></tr>
+  </thead>
+  <tbody><tr><td class='num'>16</td><td><strong>Carbon</strong><br><span class='sub'>3A · Region 14</span></td><td><code>1BAB3</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>4.9</td><td class='num'>D <span class='sub'>(5.8)</span></td><td class='num'>97%</td><td class='num pos'>+0.285</td><td class='why'>3A Tier 1 (+0.285 EV, 97% win, 4/4 robust), moderate stability (Stab D); Price travel limits practicality unless neutral/home.</td></tr>
+<tr><td class='num'>17</td><td><strong>Timpview</strong><br><span class='sub'>5A · Region 6</span></td><td><code>2ABC5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>9.4</td><td class='num'>D <span class='sub'>(5.3)</span></td><td class='num'>90%</td><td class='num pos'>+0.383</td><td class='why'>Forgiving 5A backup (Region 6): stays Tier 1-3 (+0.21 to +0.38 EV, 84-98% win) even if Ryan&#x27;s downside scenario hits (-6 pts).</td></tr>
+<tr><td class='num'>18</td><td><strong>Spanish Fork</strong><br><span class='sub'>5A · Region 6</span></td><td><code>1BAB5</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>5.8</td><td class='num'>F <span class='sub'>(8.0)</span></td><td class='num'>96%</td><td class='num pos'>+0.310</td><td class='why'>Utah County 5A Tier 1 (+0.310 EV, 96% win, 4/4 robust), sits in High-Variance Bets due to wide YoY swings (Stab F, RMS 8.03).</td></tr>
+<tr><td class='num'>19</td><td><strong>Salem Hills</strong><br><span class='sub'>5A · Region 6</span></td><td><code>1BAB5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>4.2</td><td class='num'>C <span class='sub'>(4.3)</span></td><td class='num'>97%</td><td class='num pos'>+0.250</td><td class='why'>Steady Utah County 5A Tier 1 (Stab C, RMS 4.34): 97% win floor, +0.250 EV, 4/4 robust across all Brighton scenarios.</td></tr>
+<tr><td class='num'>20</td><td><strong>Desert Hills</strong><br><span class='sub'>5A · Region 11</span></td><td><code>2ABC5</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>9.6</td><td class='num'>F <span class='sub'>(8.0)</span></td><td class='num'>89%</td><td class='num pos'>+0.389</td><td class='why'>Top Cedar-trip St. George partner (5A, up from 4A): +0.389 EV, 89% win; high-variance program (Stab F, RMS 8.02).</td></tr>
+<tr><td class='num'>21</td><td><strong>Ogden</strong><br><span class='sub'>3A · Region 12</span></td><td><code>2ABC3</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>10.2</td><td class='num'>F <span class='sub'>(10.7)</span></td><td class='num'>88%</td><td class='num pos'>+0.387</td><td class='why'>Strong 3A Tier 2 (+0.387 EV, 88% win), very volatile YoY (Stab F, RMS 10.68).</td></tr>
+<tr><td class='num'>22</td><td><strong>Mountain Crest</strong><br><span class='sub'>4A · Region 7</span></td><td><code>2ABC4</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>10.3</td><td class='num'>F <span class='sub'>(11.6)</span></td><td class='num'>87%</td><td class='num pos'>+0.395</td><td class='why'>Huge rating EV (+0.395, 87% win) in 4A, but Utah&#x27;s wildest YoY roller coaster (Stab F, RMS 11.58: +25.4 in &#x27;24 to +6.4 in &#x27;26).</td></tr>
+<tr><td class='num'>23</td><td><strong>Ridgeline</strong><br><span class='sub'>5A · Region 4</span></td><td><code>4ACC5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>13.1</td><td class='num'>A <span class='sub'>(1.0)</span></td><td class='num'>77%</td><td class='num pos'>+0.340</td><td class='why'>Utah&#x27;s steadiest 5A test (Stab A, RMS 1.01, up from 4A): +0.340 EV, 77% win — clean postseason-prep rep with zero 6A overlap.</td></tr>
+<tr><td class='num'>24</td><td><strong>Crimson Cliffs</strong><br><span class='sub'>5A · Region 11</span></td><td><code>4ACC5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>12.7</td><td class='num'>D <span class='sub'>(4.6)</span></td><td class='num'>79%</td><td class='num pos'>+0.347</td><td class='why'>Ryan&#x27;s early-season lead (5A, up from 4A): already +0.347 EV (79% win) at baseline, and jumps to Tier 1-2 if they regress 3-6 pts.</td></tr>
+<tr><td class='num'>25</td><td><strong>Viewmont</strong><br><span class='sub'>5A · Region 1</span></td><td><code>3BAA5</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>4.3</td><td class='num'>C <span class='sub'>(3.4)</span></td><td class='num'>97%</td><td class='num pos'>+0.233</td><td class='why'>Former Region 6 neighbor (5A, Stab C, RMS 3.37): 97% win floor, +0.233 EV, 4/4 robust — easy Davis County developmental win.</td></tr>
+<tr><td class='num'>26</td><td><strong>Canyon View</strong><br><span class='sub'>3A · Region 15</span></td><td><code>3BAA3</code></td><td><span class='badge b-lead'>Leaders</span></td><td class='num'>3.1</td><td class='num'>D <span class='sub'>(5.2)</span></td><td class='num'>98%</td><td class='num pos'>+0.208</td><td class='why'>Cedar City 3A confidence win (98% win, +0.208 EV, 4/4 robust) — easy secondary option if pairing a second Cedar City game.</td></tr>
+<tr><td class='num'>27</td><td><strong>Snow Canyon</strong><br><span class='sub'>4A · Region 11</span></td><td><code>4ACC4</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>12.9</td><td class='num'>F <span class='sub'>(9.5)</span></td><td class='num'>78%</td><td class='num pos'>+0.341</td><td class='why'>Tougher St. George trip alternate (4A): +0.341 EV, 78% win — strong test if Desert Hills isn&#x27;t available, volatile (Stab F).</td></tr>
+<tr><td class='num'>28</td><td><strong>Morgan</strong><br><span class='sub'>4A · Region 7</span></td><td><code>3BAA4</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>4.4</td><td class='num'>F <span class='sub'>(9.6)</span></td><td class='num'>97%</td><td class='num pos'>+0.243</td><td class='why'>4A (up from 3A) confidence builder (97% win, +0.243 EV, 4/4 robust), familiar 2026 opponent; high historical swing (Stab F).</td></tr>
+<tr><td class='num'>29</td><td><strong>Waterford</strong><br><span class='sub'>2A · Region 17</span></td><td><code>3BAA2</code></td><td><span class='badge b-hv'>High-Var</span></td><td class='num'>3.9</td><td class='num'>F <span class='sub'>(10.3)</span></td><td class='num'>98%</td><td class='num pos'>+0.239</td><td class='why'>Local Sandy 2A Tier 3 (98% win, +0.239 EV, 4/4 robust) — ultra-local confidence game, high YoY variance (Stab F).</td></tr>
+<tr><td class='num'>30</td><td><strong>Maeser Prep Academy</strong><br><span class='sub'>3A · Region 13</span></td><td><code>3CAA3</code></td><td><span class='badge b-dev'>Steady Dev / Low Lift</span></td><td class='num'>1.7</td><td class='num'>C <span class='sub'>(3.7)</span></td><td class='num'>99%</td><td class='num pos'>+0.139</td><td class='why'>Utah County 3A (up from 2A) steady confidence win (Stab C, 99% win, +0.139 EV).</td></tr></tbody>
+</table>
+<p class="foot">Pending Dec. 17 UHSAA BOT finalization: re-check 6A/5A/4A tags once official 2027–29 alignment is locked. Interactive version live in Shot Tracker &rarr; Prep &rarr; Quadrants.</p>
+
+</body>
+</html>

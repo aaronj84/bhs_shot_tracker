@@ -1,0 +1,2845 @@
+{
+  "inputs_sha256": {
+    "data/ut_girls_rankings_2026-09-13.csv": "1aab31353fd0e5a7924d0931f7b92ea14e7517fe395daf8e2575af8c5521fb15",
+    "data/ut_girls_soccer_2026.csv": "b588b45e20e780fb641fe3994744d46cb78db02bb666ece7a6a2a0be757c5e46",
+    "deClaude/mp_rating.py": "44380dd38b9e7ba9992fab554bab29cc8e5b92d91e17146f772168be4fe1175b",
+    "research/scheduling-2027/data/e01_2026_graph_manifest.json": "ee8060a18ef6bbd274ad51122a222ab0f5b3dd43b64ec5c96abf2a78f691996c",
+    "research/scheduling-2027/data/e01_2026_matches.csv": "bef314c24a51656fa6f83b23911105e856b37eca4c745e7ca2f4705caf1bda94",
+    "research/scheduling-2027/data/e01_2026_teams.csv": "ebbde05dd2999ba57d9789817dab83b0c3dcefd4e88a14ac1c76313a2bae5d1e",
+    "research/scheduling-2027/data/mp_5a_2026-10-01_recovered.csv": "1cd5aae1ddccd4aa2480e6ba7a8e0005d0573d88b80c2fc3a846d88ac6b0f644",
+    "research/scheduling-2027/data/mp_5a_2026-10-05_recovered.csv": "561a96bea491345b1b4e0516061efb3f9442a4a4a330a8968cf2dbf69bfd1284",
+    "research/scheduling-2027/data/mp_5a_2026-10-07_transcript.csv": "9122941ca7aa6a76e1c987f266a368aef65e26b857b1f563892361043181616e",
+    "research/scheduling-2027/data/mp_statewide_2026-11-27.csv": "a7ef6d392a605cfe1db991a1e61ccbc74f8d2e0d36d0718fe02073d8912244c1"
+  },
+  "material_change_rating_points": 0.25,
+  "nov27_unanchored_level_holdout": {
+    "by_playoff_matches": {
+      "0": {
+        "mae": 1.2446,
+        "mean_error": -0.1739,
+        "n": 31,
+        "rmse": 1.6998
+      },
+      "1": {
+        "mae": 2.5976,
+        "mean_error": 1.91,
+        "n": 39,
+        "rmse": 3.2113
+      },
+      "2": {
+        "mae": 1.7872,
+        "mean_error": 0.3021,
+        "n": 23,
+        "rmse": 2.2526
+      },
+      "3": {
+        "mae": 2.6611,
+        "mean_error": -2.5701,
+        "n": 11,
+        "rmse": 3.1018
+      },
+      "4": {
+        "mae": 5.8811,
+        "mean_error": -5.8811,
+        "n": 9,
+        "rmse": 6.3951
+      }
+    },
+    "mae": 2.3292,
+    "mean_error": -0.0456,
+    "n": 113,
+    "rank_mae": 5.2035,
+    "rmse": 3.0949,
+    "teams": [
+      {
+        "freeman_rank": 1,
+        "freeman_rating": 23.01156,
+        "playoff_games": 4,
+        "published_rank": 1,
+        "published_rating": 33.39,
+        "rating_error": -10.37844,
+        "team": "Lone Peak"
+      },
+      {
+        "freeman_rank": 8,
+        "freeman_rating": 17.74017,
+        "playoff_games": 4,
+        "published_rank": 2,
+        "published_rating": 25.23,
+        "rating_error": -7.48983,
+        "team": "Crimson Cliffs"
+      },
+      {
+        "freeman_rank": 10,
+        "freeman_rating": 16.90958,
+        "playoff_games": 4,
+        "published_rank": 3,
+        "published_rating": 24.73,
+        "rating_error": -7.82042,
+        "team": "Ridgeline"
+      },
+      {
+        "freeman_rank": 4,
+        "freeman_rating": 18.43248,
+        "playoff_games": 3,
+        "published_rank": 4,
+        "published_rating": 24.27,
+        "rating_error": -5.83752,
+        "team": "Green Canyon"
+      },
+      {
+        "freeman_rank": 7,
+        "freeman_rating": 18.03505,
+        "playoff_games": 4,
+        "published_rank": 5,
+        "published_rating": 24.23,
+        "rating_error": -6.19495,
+        "team": "Brighton"
+      },
+      {
+        "freeman_rank": 5,
+        "freeman_rating": 18.22902,
+        "playoff_games": 4,
+        "published_rank": 6,
+        "published_rating": 23.22,
+        "rating_error": -4.99098,
+        "team": "Olympus"
+      },
+      {
+        "freeman_rank": 2,
+        "freeman_rating": 19.33186,
+        "playoff_games": 3,
+        "published_rank": 7,
+        "published_rating": 22.86,
+        "rating_error": -3.52814,
+        "team": "Bountiful"
+      },
+      {
+        "freeman_rank": 6,
+        "freeman_rating": 18.10025,
+        "playoff_games": 3,
+        "published_rank": 8,
+        "published_rating": 20.86,
+        "rating_error": -2.75975,
+        "team": "Park City"
+      },
+      {
+        "freeman_rank": 9,
+        "freeman_rating": 17.27135,
+        "playoff_games": 3,
+        "published_rank": 9,
+        "published_rating": 20.53,
+        "rating_error": -3.25865,
+        "team": "Farmington"
+      },
+      {
+        "freeman_rank": 11,
+        "freeman_rating": 16.14005,
+        "playoff_games": 3,
+        "published_rank": 10,
+        "published_rating": 20.1,
+        "rating_error": -3.95995,
+        "team": "Maple Mountain"
+      },
+      {
+        "freeman_rank": 3,
+        "freeman_rating": 18.64497,
+        "playoff_games": 4,
+        "published_rank": 11,
+        "published_rating": 19.97,
+        "rating_error": -1.32503,
+        "team": "Davis"
+      },
+      {
+        "freeman_rank": 12,
+        "freeman_rating": 15.46133,
+        "playoff_games": 3,
+        "published_rank": 12,
+        "published_rating": 18.9,
+        "rating_error": -3.43867,
+        "team": "American Fork"
+      },
+      {
+        "freeman_rank": 23,
+        "freeman_rating": 10.33939,
+        "playoff_games": 4,
+        "published_rank": 13,
+        "published_rating": 16.54,
+        "rating_error": -6.20061,
+        "team": "Ogden"
+      },
+      {
+        "freeman_rank": 13,
+        "freeman_rating": 13.09075,
+        "playoff_games": 2,
+        "published_rank": 14,
+        "published_rating": 15.02,
+        "rating_error": -1.92925,
+        "team": "Corner Canyon"
+      },
+      {
+        "freeman_rank": 14,
+        "freeman_rating": 12.92131,
+        "playoff_games": 2,
+        "published_rank": 15,
+        "published_rating": 14.94,
+        "rating_error": -2.01869,
+        "team": "Lehi"
+      },
+      {
+        "freeman_rank": 16,
+        "freeman_rating": 12.35861,
+        "playoff_games": 2,
+        "published_rank": 16,
+        "published_rating": 13.97,
+        "rating_error": -1.61139,
+        "team": "Syracuse"
+      },
+      {
+        "freeman_rank": 18,
+        "freeman_rating": 11.87177,
+        "playoff_games": 2,
+        "published_rank": 17,
+        "published_rating": 12.95,
+        "rating_error": -1.07823,
+        "team": "East"
+      },
+      {
+        "freeman_rank": 19,
+        "freeman_rating": 11.67782,
+        "playoff_games": 2,
+        "published_rank": 18,
+        "published_rating": 12.93,
+        "rating_error": -1.25218,
+        "team": "Snow Canyon"
+      },
+      {
+        "freeman_rank": 17,
+        "freeman_rating": 12.03167,
+        "playoff_games": 3,
+        "published_rank": 19,
+        "published_rating": 12.74,
+        "rating_error": -0.70833,
+        "team": "Manti"
+      },
+      {
+        "freeman_rank": 22,
+        "freeman_rating": 11.19194,
+        "playoff_games": 2,
+        "published_rank": 20,
+        "published_rating": 11.97,
+        "rating_error": -0.77806,
+        "team": "Bonneville"
+      },
+      {
+        "freeman_rank": 21,
+        "freeman_rating": 11.34097,
+        "playoff_games": 1,
+        "published_rank": 21,
+        "published_rating": 11.55,
+        "rating_error": -0.20903,
+        "team": "Box Elder"
+      },
+      {
+        "freeman_rank": 24,
+        "freeman_rating": 10.08116,
+        "playoff_games": 2,
+        "published_rank": 22,
+        "published_rating": 11.13,
+        "rating_error": -1.04884,
+        "team": "Layton"
+      },
+      {
+        "freeman_rank": 28,
+        "freeman_rating": 8.60229,
+        "playoff_games": 2,
+        "published_rank": 23,
+        "published_rating": 10.91,
+        "rating_error": -2.30771,
+        "team": "Viewmont"
+      },
+      {
+        "freeman_rank": 15,
+        "freeman_rating": 12.80496,
+        "playoff_games": 2,
+        "published_rank": 24,
+        "published_rating": 10.58,
+        "rating_error": 2.22496,
+        "team": "Mountain View"
+      },
+      {
+        "freeman_rank": 36,
+        "freeman_rating": 6.51802,
+        "playoff_games": 3,
+        "published_rank": 25,
+        "published_rating": 9.6,
+        "rating_error": -3.08198,
+        "team": "Morgan"
+      },
+      {
+        "freeman_rank": 29,
+        "freeman_rating": 8.03092,
+        "playoff_games": 2,
+        "published_rank": 26,
+        "published_rating": 9.33,
+        "rating_error": -1.29908,
+        "team": "West Field"
+      },
+      {
+        "freeman_rank": 35,
+        "freeman_rating": 6.6594,
+        "playoff_games": 1,
+        "published_rank": 27,
+        "published_rating": 9.3,
+        "rating_error": -2.6406,
+        "team": "Mountain Crest"
+      },
+      {
+        "freeman_rank": 27,
+        "freeman_rating": 9.04329,
+        "playoff_games": 1,
+        "published_rank": 28,
+        "published_rating": 8.78,
+        "rating_error": 0.26329,
+        "team": "Desert Hills"
+      },
+      {
+        "freeman_rank": 49,
+        "freeman_rating": 4.41146,
+        "playoff_games": 1,
+        "published_rank": 29,
+        "published_rating": 8.27,
+        "rating_error": -3.85854,
+        "team": "Stansbury"
+      },
+      {
+        "freeman_rank": 58,
+        "freeman_rating": 2.35262,
+        "playoff_games": 4,
+        "published_rank": 30,
+        "published_rating": 7.89,
+        "rating_error": -5.53738,
+        "team": "Waterford"
+      },
+      {
+        "freeman_rank": 48,
+        "freeman_rating": 4.51627,
+        "playoff_games": 0,
+        "published_rank": 31,
+        "published_rating": 7.8,
+        "rating_error": -3.28373,
+        "team": "Sky View"
+      },
+      {
+        "freeman_rank": 26,
+        "freeman_rating": 9.67272,
+        "playoff_games": 1,
+        "published_rank": 32,
+        "published_rating": 7.66,
+        "rating_error": 2.01272,
+        "team": "Timpview"
+      },
+      {
+        "freeman_rank": 25,
+        "freeman_rating": 9.86762,
+        "playoff_games": 1,
+        "published_rank": 33,
+        "published_rating": 7.59,
+        "rating_error": 2.27762,
+        "team": "Pleasant Grove"
+      },
+      {
+        "freeman_rank": 20,
+        "freeman_rating": 11.55352,
+        "playoff_games": 1,
+        "published_rank": 34,
+        "published_rating": 7.56,
+        "rating_error": 3.99352,
+        "team": "Wasatch"
+      },
+      {
+        "freeman_rank": 50,
+        "freeman_rating": 4.40799,
+        "playoff_games": 4,
+        "published_rank": 35,
+        "published_rating": 7.4,
+        "rating_error": -2.99201,
+        "team": "Maeser Prep Academy"
+      },
+      {
+        "freeman_rank": 39,
+        "freeman_rating": 5.92641,
+        "playoff_games": 1,
+        "published_rank": 36,
+        "published_rating": 6.4,
+        "rating_error": -0.47359,
+        "team": "Cedar"
+      },
+      {
+        "freeman_rank": 46,
+        "freeman_rating": 4.80081,
+        "playoff_games": 1,
+        "published_rank": 37,
+        "published_rating": 6.08,
+        "rating_error": -1.27919,
+        "team": "Skyline"
+      },
+      {
+        "freeman_rank": 41,
+        "freeman_rating": 5.64471,
+        "playoff_games": 1,
+        "published_rank": 38,
+        "published_rating": 6.06,
+        "rating_error": -0.41529,
+        "team": "Weber"
+      },
+      {
+        "freeman_rank": 37,
+        "freeman_rating": 6.22399,
+        "playoff_games": 2,
+        "published_rank": 39,
+        "published_rating": 6.04,
+        "rating_error": 0.18399,
+        "team": "Carbon"
+      },
+      {
+        "freeman_rank": 34,
+        "freeman_rating": 6.9754,
+        "playoff_games": 1,
+        "published_rank": 40,
+        "published_rating": 5.7,
+        "rating_error": 1.2754,
+        "team": "Judge Memorial Catholic"
+      },
+      {
+        "freeman_rank": 33,
+        "freeman_rating": 7.34144,
+        "playoff_games": 1,
+        "published_rank": 41,
+        "published_rating": 5.65,
+        "rating_error": 1.69144,
+        "team": "Springville"
+      },
+      {
+        "freeman_rank": 55,
+        "freeman_rating": 3.29496,
+        "playoff_games": 1,
+        "published_rank": 42,
+        "published_rating": 5.61,
+        "rating_error": -2.31504,
+        "team": "Skyridge"
+      },
+      {
+        "freeman_rank": 31,
+        "freeman_rating": 7.69212,
+        "playoff_games": 1,
+        "published_rank": 43,
+        "published_rating": 5.55,
+        "rating_error": 2.14212,
+        "team": "Mountain Ridge"
+      },
+      {
+        "freeman_rank": 42,
+        "freeman_rating": 5.62061,
+        "playoff_games": 3,
+        "published_rank": 44,
+        "published_rating": 5.12,
+        "rating_error": 0.50061,
+        "team": "Richfield"
+      },
+      {
+        "freeman_rank": 53,
+        "freeman_rating": 3.75898,
+        "playoff_games": 1,
+        "published_rank": 45,
+        "published_rating": 4.56,
+        "rating_error": -0.80102,
+        "team": "Alta"
+      },
+      {
+        "freeman_rank": 32,
+        "freeman_rating": 7.61384,
+        "playoff_games": 2,
+        "published_rank": 46,
+        "published_rating": 4.37,
+        "rating_error": 3.24384,
+        "team": "Salem Hills"
+      },
+      {
+        "freeman_rank": 47,
+        "freeman_rating": 4.56428,
+        "playoff_games": 2,
+        "published_rank": 47,
+        "published_rating": 4.25,
+        "rating_error": 0.31428,
+        "team": "Canyon View"
+      },
+      {
+        "freeman_rank": 56,
+        "freeman_rating": 3.16167,
+        "playoff_games": 0,
+        "published_rank": 48,
+        "published_rating": 4.09,
+        "rating_error": -0.92833,
+        "team": "Dixie"
+      },
+      {
+        "freeman_rank": 59,
+        "freeman_rating": 1.8497,
+        "playoff_games": 1,
+        "published_rank": 49,
+        "published_rating": 3.14,
+        "rating_error": -1.2903,
+        "team": "Woods Cross"
+      },
+      {
+        "freeman_rank": 38,
+        "freeman_rating": 6.05036,
+        "playoff_games": 1,
+        "published_rank": 50,
+        "published_rating": 3.13,
+        "rating_error": 2.92036,
+        "team": "Cedar Valley"
+      },
+      {
+        "freeman_rank": 43,
+        "freeman_rating": 5.37677,
+        "playoff_games": 1,
+        "published_rank": 51,
+        "published_rating": 2.91,
+        "rating_error": 2.46677,
+        "team": "Herriman"
+      },
+      {
+        "freeman_rank": 44,
+        "freeman_rating": 5.24899,
+        "playoff_games": 1,
+        "published_rank": 52,
+        "published_rating": 2.75,
+        "rating_error": 2.49899,
+        "team": "Riverton"
+      },
+      {
+        "freeman_rank": 57,
+        "freeman_rating": 2.76557,
+        "playoff_games": 0,
+        "published_rank": 53,
+        "published_rating": 2.65,
+        "rating_error": 0.11557,
+        "team": "Highland"
+      },
+      {
+        "freeman_rank": 60,
+        "freeman_rating": 0.30304,
+        "playoff_games": 2,
+        "published_rank": 54,
+        "published_rating": 2.41,
+        "rating_error": -2.10696,
+        "team": "Union"
+      },
+      {
+        "freeman_rank": 52,
+        "freeman_rating": 3.76307,
+        "playoff_games": 1,
+        "published_rank": 55,
+        "published_rating": 2.06,
+        "rating_error": 1.70307,
+        "team": "Spanish Fork"
+      },
+      {
+        "freeman_rank": 45,
+        "freeman_rating": 5.02459,
+        "playoff_games": 1,
+        "published_rank": 56,
+        "published_rating": 2.03,
+        "rating_error": 2.99459,
+        "team": "Copper Hills"
+      },
+      {
+        "freeman_rank": 40,
+        "freeman_rating": 5.66053,
+        "playoff_games": 1,
+        "published_rank": 57,
+        "published_rating": 1.81,
+        "rating_error": 3.85053,
+        "team": "Uintah"
+      },
+      {
+        "freeman_rank": 30,
+        "freeman_rating": 7.93929,
+        "playoff_games": 2,
+        "published_rank": 58,
+        "published_rating": 1.63,
+        "rating_error": 6.30929,
+        "team": "Timpanogos"
+      },
+      {
+        "freeman_rank": 61,
+        "freeman_rating": -0.16141,
+        "playoff_games": 3,
+        "published_rank": 59,
+        "published_rating": 1.61,
+        "rating_error": -1.77141,
+        "team": "American Heritage"
+      },
+      {
+        "freeman_rank": 54,
+        "freeman_rating": 3.74844,
+        "playoff_games": 1,
+        "published_rank": 60,
+        "published_rating": 0.64,
+        "rating_error": 3.10844,
+        "team": "Bingham"
+      },
+      {
+        "freeman_rank": 51,
+        "freeman_rating": 3.9935,
+        "playoff_games": 1,
+        "published_rank": 61,
+        "published_rating": 0.35,
+        "rating_error": 3.6435,
+        "team": "Provo"
+      },
+      {
+        "freeman_rank": 62,
+        "freeman_rating": -0.51406,
+        "playoff_games": 0,
+        "published_rank": 62,
+        "published_rating": -0.04,
+        "rating_error": -0.47406,
+        "team": "Hillcrest"
+      },
+      {
+        "freeman_rank": 65,
+        "freeman_rating": -1.83825,
+        "playoff_games": 2,
+        "published_rank": 63,
+        "published_rating": -0.19,
+        "rating_error": -1.64825,
+        "team": "Grantsville"
+      },
+      {
+        "freeman_rank": 63,
+        "freeman_rating": -1.03691,
+        "playoff_games": 3,
+        "published_rank": 64,
+        "published_rating": -0.61,
+        "rating_error": -0.42691,
+        "team": "American Leadership Academy"
+      },
+      {
+        "freeman_rank": 68,
+        "freeman_rating": -2.5164,
+        "playoff_games": 0,
+        "published_rank": 65,
+        "published_rating": -1.3,
+        "rating_error": -1.2164,
+        "team": "Hurricane"
+      },
+      {
+        "freeman_rank": 66,
+        "freeman_rating": -1.95504,
+        "playoff_games": 0,
+        "published_rank": 66,
+        "published_rating": -1.63,
+        "rating_error": -0.32504,
+        "team": "Jordan"
+      },
+      {
+        "freeman_rank": 69,
+        "freeman_rating": -2.7397,
+        "playoff_games": 0,
+        "published_rank": 67,
+        "published_rating": -2.2,
+        "rating_error": -0.5397,
+        "team": "Kearns"
+      },
+      {
+        "freeman_rank": 71,
+        "freeman_rating": -3.58856,
+        "playoff_games": 0,
+        "published_rank": 68,
+        "published_rating": -2.45,
+        "rating_error": -1.13856,
+        "team": "Clearfield"
+      },
+      {
+        "freeman_rank": 70,
+        "freeman_rating": -3.30492,
+        "playoff_games": 0,
+        "published_rank": 69,
+        "published_rating": -2.88,
+        "rating_error": -0.42492,
+        "team": "Murray"
+      },
+      {
+        "freeman_rank": 73,
+        "freeman_rating": -4.20987,
+        "playoff_games": 0,
+        "published_rank": 70,
+        "published_rating": -3.02,
+        "rating_error": -1.18987,
+        "team": "Fremont"
+      },
+      {
+        "freeman_rank": 84,
+        "freeman_rating": -6.68361,
+        "playoff_games": 0,
+        "published_rank": 71,
+        "published_rating": -3.6,
+        "rating_error": -3.08361,
+        "team": "Bear River"
+      },
+      {
+        "freeman_rank": 64,
+        "freeman_rating": -1.12054,
+        "playoff_games": 0,
+        "published_rank": 72,
+        "published_rating": -3.77,
+        "rating_error": 2.64946,
+        "team": "Orem"
+      },
+      {
+        "freeman_rank": 75,
+        "freeman_rating": -4.89886,
+        "playoff_games": 0,
+        "published_rank": 73,
+        "published_rating": -4.31,
+        "rating_error": -0.58886,
+        "team": "Cyprus"
+      },
+      {
+        "freeman_rank": 80,
+        "freeman_rating": -5.45286,
+        "playoff_games": 0,
+        "published_rank": 74,
+        "published_rating": -4.63,
+        "rating_error": -0.82286,
+        "team": "Northridge"
+      },
+      {
+        "freeman_rank": 77,
+        "freeman_rating": -5.05091,
+        "playoff_games": 0,
+        "published_rank": 75,
+        "published_rating": -4.71,
+        "rating_error": -0.34091,
+        "team": "Pine View"
+      },
+      {
+        "freeman_rank": 76,
+        "freeman_rating": -4.98607,
+        "playoff_games": 1,
+        "published_rank": 76,
+        "published_rating": -4.86,
+        "rating_error": -0.12607,
+        "team": "Logan"
+      },
+      {
+        "freeman_rank": 67,
+        "freeman_rating": -2.23408,
+        "playoff_games": 2,
+        "published_rank": 77,
+        "published_rating": -5.65,
+        "rating_error": 3.41592,
+        "team": "Grand County"
+      },
+      {
+        "freeman_rank": 72,
+        "freeman_rating": -3.75627,
+        "playoff_games": 0,
+        "published_rank": 78,
+        "published_rating": -5.85,
+        "rating_error": 2.09373,
+        "team": "Salt Lake Academy"
+      },
+      {
+        "freeman_rank": 78,
+        "freeman_rating": -5.20205,
+        "playoff_games": 2,
+        "published_rank": 79,
+        "published_rating": -5.94,
+        "rating_error": 0.73795,
+        "team": "Enterprise"
+      },
+      {
+        "freeman_rank": 83,
+        "freeman_rating": -6.48339,
+        "playoff_games": 1,
+        "published_rank": 80,
+        "published_rating": -6.89,
+        "rating_error": 0.40661,
+        "team": "North Sanpete"
+      },
+      {
+        "freeman_rank": 82,
+        "freeman_rating": -6.09091,
+        "playoff_games": 0,
+        "published_rank": 81,
+        "published_rating": -7.12,
+        "rating_error": 1.02909,
+        "team": "Payson"
+      },
+      {
+        "freeman_rank": 85,
+        "freeman_rating": -7.57837,
+        "playoff_games": 0,
+        "published_rank": 82,
+        "published_rating": -7.62,
+        "rating_error": 0.04163,
+        "team": "Juan Diego Catholic"
+      },
+      {
+        "freeman_rank": 74,
+        "freeman_rating": -4.86594,
+        "playoff_games": 0,
+        "published_rank": 83,
+        "published_rating": -7.7,
+        "rating_error": 2.83406,
+        "team": "Deer Creek"
+      },
+      {
+        "freeman_rank": 92,
+        "freeman_rating": -11.08988,
+        "playoff_games": 0,
+        "published_rank": 84,
+        "published_rating": -8.06,
+        "rating_error": -3.02988,
+        "team": "Tooele"
+      },
+      {
+        "freeman_rank": 79,
+        "freeman_rating": -5.43748,
+        "playoff_games": 1,
+        "published_rank": 85,
+        "published_rating": -8.29,
+        "rating_error": 2.85252,
+        "team": "Juab"
+      },
+      {
+        "freeman_rank": 86,
+        "freeman_rating": -8.05432,
+        "playoff_games": 2,
+        "published_rank": 86,
+        "published_rating": -8.54,
+        "rating_error": 0.48568,
+        "team": "St. Joseph"
+      },
+      {
+        "freeman_rank": 81,
+        "freeman_rating": -6.04738,
+        "playoff_games": 2,
+        "published_rank": 87,
+        "published_rating": -8.8,
+        "rating_error": 2.75262,
+        "team": "Beaver"
+      },
+      {
+        "freeman_rank": 88,
+        "freeman_rating": -8.63071,
+        "playoff_games": 1,
+        "published_rank": 88,
+        "published_rating": -9.02,
+        "rating_error": 0.38929,
+        "team": "Ben Lomond"
+      },
+      {
+        "freeman_rank": 97,
+        "freeman_rating": -12.71114,
+        "playoff_games": 0,
+        "published_rank": 89,
+        "published_rating": -9.5,
+        "rating_error": -3.21114,
+        "team": "Deseret Peak"
+      },
+      {
+        "freeman_rank": 93,
+        "freeman_rating": -11.21162,
+        "playoff_games": 0,
+        "published_rank": 90,
+        "published_rating": -11.28,
+        "rating_error": 0.06838,
+        "team": "Granger"
+      },
+      {
+        "freeman_rank": 89,
+        "freeman_rating": -9.18568,
+        "playoff_games": 0,
+        "published_rank": 91,
+        "published_rating": -11.45,
+        "rating_error": 2.26432,
+        "team": "Westlake"
+      },
+      {
+        "freeman_rank": 90,
+        "freeman_rating": -10.21358,
+        "playoff_games": 1,
+        "published_rank": 92,
+        "published_rating": -11.78,
+        "rating_error": 1.56642,
+        "team": "Rowland Hall"
+      },
+      {
+        "freeman_rank": 87,
+        "freeman_rating": -8.13747,
+        "playoff_games": 1,
+        "published_rank": 93,
+        "published_rating": -11.92,
+        "rating_error": 3.78253,
+        "team": "Delta"
+      },
+      {
+        "freeman_rank": 94,
+        "freeman_rating": -11.48607,
+        "playoff_games": 1,
+        "published_rank": 94,
+        "published_rating": -13.3,
+        "rating_error": 1.81393,
+        "team": "South Summit"
+      },
+      {
+        "freeman_rank": 98,
+        "freeman_rating": -13.37183,
+        "playoff_games": 0,
+        "published_rank": 95,
+        "published_rating": -13.49,
+        "rating_error": 0.11817,
+        "team": "Cottonwood"
+      },
+      {
+        "freeman_rank": 99,
+        "freeman_rating": -14.27485,
+        "playoff_games": 0,
+        "published_rank": 96,
+        "published_rating": -13.91,
+        "rating_error": -0.36485,
+        "team": "West"
+      },
+      {
+        "freeman_rank": 100,
+        "freeman_rating": -14.60802,
+        "playoff_games": 0,
+        "published_rank": 97,
+        "published_rating": -14.1,
+        "rating_error": -0.50802,
+        "team": "Roy"
+      },
+      {
+        "freeman_rank": 101,
+        "freeman_rating": -14.72457,
+        "playoff_games": 0,
+        "published_rank": 98,
+        "published_rating": -14.38,
+        "rating_error": -0.34457,
+        "team": "Taylorsville"
+      },
+      {
+        "freeman_rank": 91,
+        "freeman_rating": -10.37416,
+        "playoff_games": 1,
+        "published_rank": 99,
+        "published_rating": -14.77,
+        "rating_error": 4.39584,
+        "team": "San Juan"
+      },
+      {
+        "freeman_rank": 103,
+        "freeman_rating": -15.78065,
+        "playoff_games": 2,
+        "published_rank": 100,
+        "published_rating": -16.29,
+        "rating_error": 0.50935,
+        "team": "Draper APA"
+      },
+      {
+        "freeman_rank": 96,
+        "freeman_rating": -12.68324,
+        "playoff_games": 0,
+        "published_rank": 101,
+        "published_rating": -16.44,
+        "rating_error": 3.75676,
+        "team": "Summit Academy"
+      },
+      {
+        "freeman_rank": 102,
+        "freeman_rating": -15.17381,
+        "playoff_games": 1,
+        "published_rank": 102,
+        "published_rating": -19.29,
+        "rating_error": 4.11619,
+        "team": "Providence Hall"
+      },
+      {
+        "freeman_rank": 95,
+        "freeman_rating": -11.54116,
+        "playoff_games": 1,
+        "published_rank": 103,
+        "published_rating": -19.48,
+        "rating_error": 7.93884,
+        "team": "Millard"
+      },
+      {
+        "freeman_rank": 108,
+        "freeman_rating": -19.79229,
+        "playoff_games": 0,
+        "published_rank": 104,
+        "published_rating": -19.84,
+        "rating_error": 0.04771,
+        "team": "West Jordan"
+      },
+      {
+        "freeman_rank": 104,
+        "freeman_rating": -15.80629,
+        "playoff_games": 1,
+        "published_rank": 105,
+        "published_rating": -20.68,
+        "rating_error": 4.87371,
+        "team": "Parowan"
+      },
+      {
+        "freeman_rank": 106,
+        "freeman_rating": -19.13951,
+        "playoff_games": 1,
+        "published_rank": 106,
+        "published_rating": -21.88,
+        "rating_error": 2.74049,
+        "team": "Utah Military Academy - Camp Williams"
+      },
+      {
+        "freeman_rank": 110,
+        "freeman_rating": -21.5135,
+        "playoff_games": 2,
+        "published_rank": 107,
+        "published_rating": -21.92,
+        "rating_error": 0.4065,
+        "team": "North Summit"
+      },
+      {
+        "freeman_rank": 109,
+        "freeman_rating": -19.99651,
+        "playoff_games": 1,
+        "published_rank": 108,
+        "published_rating": -22.51,
+        "rating_error": 2.51349,
+        "team": "Utah Military Academy - Hill Field"
+      },
+      {
+        "freeman_rank": 107,
+        "freeman_rating": -19.54769,
+        "playoff_games": 2,
+        "published_rank": 109,
+        "published_rating": -22.99,
+        "rating_error": 3.44231,
+        "team": "South Sevier"
+      },
+      {
+        "freeman_rank": 112,
+        "freeman_rating": -25.18197,
+        "playoff_games": 0,
+        "published_rank": 110,
+        "published_rating": -25.01,
+        "rating_error": -0.17197,
+        "team": "Hunter"
+      },
+      {
+        "freeman_rank": 105,
+        "freeman_rating": -18.62756,
+        "playoff_games": 1,
+        "published_rank": 111,
+        "published_rating": -27.33,
+        "rating_error": 8.70244,
+        "team": "Emery"
+      },
+      {
+        "freeman_rank": 113,
+        "freeman_rating": -27.21375,
+        "playoff_games": 0,
+        "published_rank": 112,
+        "published_rating": -28.79,
+        "rating_error": 1.57625,
+        "team": "American Prep WV"
+      },
+      {
+        "freeman_rank": 111,
+        "freeman_rating": -25.01609,
+        "playoff_games": 1,
+        "published_rank": 113,
+        "published_rating": -29.98,
+        "rating_error": 4.96391,
+        "team": "Gunnison Valley"
+      }
+    ],
+    "top16_matched_overlap": 15
+  },
+  "record_alignment": {
+    "Nov-27": {
+      "cutoff_inclusive": "2026-11-26",
+      "last_game_in_graph": "2026-10-24",
+      "matched_records": 113,
+      "published_records": 113,
+      "rated_games": 1022,
+      "record_mismatches": {},
+      "team_population": 117
+    },
+    "Oct-01": {
+      "candidates": [
+        {
+          "cutoff": "2026-09-27",
+          "includes_cyprus_8_0": false,
+          "matched_records": 3
+        },
+        {
+          "cutoff": "2026-09-27",
+          "includes_cyprus_8_0": true,
+          "matched_records": 4
+        },
+        {
+          "cutoff": "2026-09-28",
+          "includes_cyprus_8_0": false,
+          "matched_records": 3
+        },
+        {
+          "cutoff": "2026-09-28",
+          "includes_cyprus_8_0": true,
+          "matched_records": 4
+        },
+        {
+          "cutoff": "2026-09-29",
+          "includes_cyprus_8_0": false,
+          "matched_records": 29
+        },
+        {
+          "cutoff": "2026-09-29",
+          "includes_cyprus_8_0": true,
+          "matched_records": 27
+        },
+        {
+          "cutoff": "2026-09-30",
+          "includes_cyprus_8_0": false,
+          "matched_records": 29
+        },
+        {
+          "cutoff": "2026-09-30",
+          "includes_cyprus_8_0": true,
+          "matched_records": 27
+        }
+      ],
+      "cutoff_inclusive": "2026-09-30",
+      "includes_cyprus_8_0": false,
+      "last_game_in_graph": "2026-09-30",
+      "matched_records": 29,
+      "published_records": 29,
+      "rated_games": 852,
+      "record_mismatches": {},
+      "team_population": 117
+    },
+    "Oct-05": {
+      "candidates": [
+        {
+          "cutoff": "2026-10-01",
+          "includes_cyprus_8_0": false,
+          "matched_records": 17
+        },
+        {
+          "cutoff": "2026-10-01",
+          "includes_cyprus_8_0": true,
+          "matched_records": 15
+        },
+        {
+          "cutoff": "2026-10-02",
+          "includes_cyprus_8_0": false,
+          "matched_records": 21
+        },
+        {
+          "cutoff": "2026-10-02",
+          "includes_cyprus_8_0": true,
+          "matched_records": 19
+        },
+        {
+          "cutoff": "2026-10-03",
+          "includes_cyprus_8_0": false,
+          "matched_records": 23
+        },
+        {
+          "cutoff": "2026-10-03",
+          "includes_cyprus_8_0": true,
+          "matched_records": 21
+        },
+        {
+          "cutoff": "2026-10-04",
+          "includes_cyprus_8_0": false,
+          "matched_records": 23
+        },
+        {
+          "cutoff": "2026-10-04",
+          "includes_cyprus_8_0": true,
+          "matched_records": 21
+        }
+      ],
+      "cutoff_inclusive": "2026-10-04",
+      "includes_cyprus_8_0": false,
+      "last_game_in_graph": "2026-10-03",
+      "matched_records": 23,
+      "published_records": 23,
+      "rated_games": 898,
+      "record_mismatches": {},
+      "team_population": 117
+    },
+    "Sep-13": {
+      "candidates": [
+        {
+          "cutoff": "2026-09-07",
+          "includes_cyprus_8_0": false,
+          "matched_records": 32
+        },
+        {
+          "cutoff": "2026-09-07",
+          "includes_cyprus_8_0": true,
+          "matched_records": 33
+        },
+        {
+          "cutoff": "2026-09-08",
+          "includes_cyprus_8_0": false,
+          "matched_records": 99
+        },
+        {
+          "cutoff": "2026-09-08",
+          "includes_cyprus_8_0": true,
+          "matched_records": 100
+        },
+        {
+          "cutoff": "2026-09-09",
+          "includes_cyprus_8_0": false,
+          "matched_records": 101
+        },
+        {
+          "cutoff": "2026-09-09",
+          "includes_cyprus_8_0": true,
+          "matched_records": 102
+        },
+        {
+          "cutoff": "2026-09-10",
+          "includes_cyprus_8_0": false,
+          "matched_records": 13
+        },
+        {
+          "cutoff": "2026-09-10",
+          "includes_cyprus_8_0": true,
+          "matched_records": 14
+        },
+        {
+          "cutoff": "2026-09-11",
+          "includes_cyprus_8_0": false,
+          "matched_records": 11
+        },
+        {
+          "cutoff": "2026-09-11",
+          "includes_cyprus_8_0": true,
+          "matched_records": 12
+        },
+        {
+          "cutoff": "2026-09-12",
+          "includes_cyprus_8_0": false,
+          "matched_records": 10
+        },
+        {
+          "cutoff": "2026-09-12",
+          "includes_cyprus_8_0": true,
+          "matched_records": 11
+        }
+      ],
+      "cutoff_inclusive": "2026-09-09",
+      "includes_cyprus_8_0": true,
+      "last_game_in_graph": "2026-09-09",
+      "matched_records": 102,
+      "published_records": 113,
+      "rated_games": 540,
+      "record_mismatches": {
+        "Bear River": {
+          "graph": "2-9-0",
+          "published": "1-9-0"
+        },
+        "Cyprus": {
+          "graph": "6-5-0",
+          "published": "5-5-0"
+        },
+        "Delta": {
+          "graph": "4-6-0",
+          "published": "3-6-0"
+        },
+        "Deseret Peak": {
+          "graph": "0-10-0",
+          "published": "0-9-0"
+        },
+        "Granger": {
+          "graph": "4-6-0",
+          "published": "4-5-0"
+        },
+        "Millard": {
+          "graph": "4-5-0",
+          "published": "3-4-0"
+        },
+        "Parowan": {
+          "graph": "3-8-0",
+          "published": "3-7-0"
+        },
+        "Summit Academy": {
+          "graph": "1-9-0",
+          "published": "1-8-0"
+        },
+        "Timpanogos": {
+          "graph": "7-3-0",
+          "published": "6-3-0"
+        },
+        "West": {
+          "graph": "4-7-0",
+          "published": "3-7-0"
+        },
+        "West Jordan": {
+          "graph": "2-6-0",
+          "published": "2-5-0"
+        }
+      },
+      "team_population": 117
+    }
+  },
+  "release_pairs": {
+    "Oct-01_to_Oct-05": {
+      "all": {
+        "freeman": {
+          "mae": 0.052,
+          "mean_error": -0.0183,
+          "rmse": 0.068
+        },
+        "freeman_improved": 22,
+        "material_changes": 19,
+        "material_directions_correct": 19,
+        "n": 23,
+        "persistence": {
+          "mae": 0.5757,
+          "mean_error": -0.0922,
+          "rmse": 0.7058
+        },
+        "rank_mae_in_shared_cohort": {
+          "freeman": 0.087,
+          "persistence": 0.2609
+        }
+      },
+      "matches_added": 46,
+      "matches_removed": 0,
+      "matches_revised": 0,
+      "subgroups": {
+        "both_records_match": {
+          "freeman": {
+            "mae": 0.052,
+            "mean_error": -0.0183,
+            "rmse": 0.068
+          },
+          "freeman_improved": 22,
+          "material_changes": 19,
+          "material_directions_correct": 19,
+          "n": 23,
+          "persistence": {
+            "mae": 0.5757,
+            "mean_error": -0.0922,
+            "rmse": 0.7058
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0.087,
+            "persistence": 0.2609
+          }
+        },
+        "no_own_rated_game_edits": {
+          "freeman": {
+            "mae": 0.0217,
+            "mean_error": -0.0058,
+            "rmse": 0.0224
+          },
+          "freeman_improved": 2,
+          "material_changes": 0,
+          "material_directions_correct": 0,
+          "n": 2,
+          "persistence": {
+            "mae": 0.08,
+            "mean_error": -0.08,
+            "rmse": 0.0894
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0,
+            "persistence": 0
+          }
+        },
+        "with_own_shootout_edit": {
+          "freeman": {
+            "mae": 0.1105,
+            "mean_error": -0.1105,
+            "rmse": 0.1178
+          },
+          "freeman_improved": 2,
+          "material_changes": 2,
+          "material_directions_correct": 2,
+          "n": 2,
+          "persistence": {
+            "mae": 0.6,
+            "mean_error": -0.12,
+            "rmse": 0.6119
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0,
+            "persistence": 0
+          }
+        }
+      },
+      "teams": [
+        {
+          "freeman_change": 1.3678,
+          "observed_change": 1.39,
+          "observed_end_rank": 1,
+          "observed_end_rating": 18.46,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.39,
+          "predicted_end_rank": 1,
+          "predicted_end_rating": 18.4378,
+          "rating_error": -0.0222,
+          "record_matches_both_releases": true,
+          "start_rank": 1,
+          "start_rating": 17.07,
+          "team": "Bountiful",
+          "team_id": "gp9RBPuTDkCfuM7BEb_IzQ"
+        },
+        {
+          "freeman_change": 0.80609,
+          "observed_change": 0.85,
+          "observed_end_rank": 2,
+          "observed_end_rating": 16.59,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.85,
+          "predicted_end_rank": 2,
+          "predicted_end_rating": 16.54609,
+          "rating_error": -0.04391,
+          "record_matches_both_releases": true,
+          "start_rank": 3,
+          "start_rating": 15.74,
+          "team": "Maple Mountain",
+          "team_id": "7LyIC7MdBE2-cpDIW2ubAg"
+        },
+        {
+          "freeman_change": -1.03668,
+          "observed_change": -1.0,
+          "observed_end_rank": 3,
+          "observed_end_rating": 15.84,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.0,
+          "predicted_end_rank": 3,
+          "predicted_end_rating": 15.80332,
+          "rating_error": -0.03668,
+          "record_matches_both_releases": true,
+          "start_rank": 2,
+          "start_rating": 16.84,
+          "team": "Olympus",
+          "team_id": "7HjpjwfzpU6GkdCeGFVh_Q"
+        },
+        {
+          "freeman_change": 0.33007,
+          "observed_change": 0.3,
+          "observed_end_rank": 4,
+          "observed_end_rating": 14.88,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.3,
+          "predicted_end_rank": 4,
+          "predicted_end_rating": 14.91007,
+          "rating_error": 0.03007,
+          "record_matches_both_releases": true,
+          "start_rank": 4,
+          "start_rating": 14.58,
+          "team": "Brighton",
+          "team_id": "d7o70ttTskORC2J1WRlTuQ"
+        },
+        {
+          "freeman_change": -1.16221,
+          "observed_change": -1.23,
+          "observed_end_rank": 5,
+          "observed_end_rating": 11.63,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.23,
+          "predicted_end_rank": 5,
+          "predicted_end_rating": 11.69779,
+          "rating_error": 0.06779,
+          "record_matches_both_releases": true,
+          "start_rank": 5,
+          "start_rating": 12.86,
+          "team": "Box Elder",
+          "team_id": "0SBsTFySgU21WIhalXEU5g"
+        },
+        {
+          "freeman_change": -0.28931,
+          "observed_change": -0.25,
+          "observed_end_rank": 6,
+          "observed_end_rating": 11.16,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.25,
+          "predicted_end_rank": 6,
+          "predicted_end_rating": 11.12069,
+          "rating_error": -0.03931,
+          "record_matches_both_releases": true,
+          "start_rank": 6,
+          "start_rating": 11.41,
+          "team": "Pleasant Grove",
+          "team_id": "oFlF5I7CckK4gEE8o0M-qQ"
+        },
+        {
+          "freeman_change": 0.09296,
+          "observed_change": 0.01,
+          "observed_end_rank": 7,
+          "observed_end_rating": 10.37,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.01,
+          "predicted_end_rank": 7,
+          "predicted_end_rating": 10.45296,
+          "rating_error": 0.08296,
+          "record_matches_both_releases": true,
+          "start_rank": 8,
+          "start_rating": 10.36,
+          "team": "Bonneville",
+          "team_id": "A5FbmWmy1kCQbK_104f4xw"
+        },
+        {
+          "freeman_change": -0.83634,
+          "observed_change": -0.79,
+          "observed_end_rank": 8,
+          "observed_end_rating": 10.36,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.79,
+          "predicted_end_rank": 8,
+          "predicted_end_rating": 10.31366,
+          "rating_error": -0.04634,
+          "record_matches_both_releases": true,
+          "start_rank": 7,
+          "start_rating": 11.15,
+          "team": "Timpview",
+          "team_id": "szh6QyUMT0y47k3WDJY0kA"
+        },
+        {
+          "freeman_change": 0.39024,
+          "observed_change": 0.43,
+          "observed_end_rank": 9,
+          "observed_end_rating": 8.26,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.43,
+          "predicted_end_rank": 9,
+          "predicted_end_rating": 8.22024,
+          "rating_error": -0.03976,
+          "record_matches_both_releases": true,
+          "start_rank": 9,
+          "start_rating": 7.83,
+          "team": "Salem Hills",
+          "team_id": "0qGZxmqQ9EebK3P_H5Hnhg"
+        },
+        {
+          "freeman_change": 1.24018,
+          "observed_change": 1.27,
+          "observed_end_rank": 10,
+          "observed_end_rating": 7.5,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.27,
+          "predicted_end_rank": 11,
+          "predicted_end_rating": 7.47018,
+          "rating_error": -0.02982,
+          "record_matches_both_releases": true,
+          "start_rank": 11,
+          "start_rating": 6.23,
+          "team": "Springville",
+          "team_id": "fjvhFKFTk0C2RT-vLhBjFQ"
+        },
+        {
+          "freeman_change": -0.18273,
+          "observed_change": -0.26,
+          "observed_end_rank": 11,
+          "observed_end_rating": 7.48,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.26,
+          "predicted_end_rank": 10,
+          "predicted_end_rating": 7.55727,
+          "rating_error": 0.07727,
+          "record_matches_both_releases": true,
+          "start_rank": 10,
+          "start_rating": 7.74,
+          "team": "Viewmont",
+          "team_id": "Jn4kRvAczUe3Gk02GjwtCQ"
+        },
+        {
+          "freeman_change": 1.06937,
+          "observed_change": 1.07,
+          "observed_end_rank": 12,
+          "observed_end_rating": 6.49,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.07,
+          "predicted_end_rank": 12,
+          "predicted_end_rating": 6.48937,
+          "rating_error": -0.00063,
+          "record_matches_both_releases": true,
+          "start_rank": 12,
+          "start_rating": 5.42,
+          "team": "West Field",
+          "team_id": "J4BV14XsU0mbm_lDh2kzHw"
+        },
+        {
+          "freeman_change": 0.09259,
+          "observed_change": 0.12,
+          "observed_end_rank": 13,
+          "observed_end_rating": 5.48,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.12,
+          "predicted_end_rank": 13,
+          "predicted_end_rating": 5.45259,
+          "rating_error": -0.02741,
+          "record_matches_both_releases": true,
+          "start_rank": 13,
+          "start_rating": 5.36,
+          "team": "Spanish Fork",
+          "team_id": "iDNn5k1wEkGUq8u994wbhg"
+        },
+        {
+          "freeman_change": 0.70119,
+          "observed_change": 0.71,
+          "observed_end_rank": 14,
+          "observed_end_rating": 4.25,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.71,
+          "predicted_end_rank": 14,
+          "predicted_end_rating": 4.24119,
+          "rating_error": -0.00881,
+          "record_matches_both_releases": true,
+          "start_rank": 14,
+          "start_rating": 3.54,
+          "team": "Alta",
+          "team_id": "nJDp5m789UihkixEDnDCOQ"
+        },
+        {
+          "freeman_change": -0.46535,
+          "observed_change": -0.41,
+          "observed_end_rank": 15,
+          "observed_end_rating": 3.01,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.41,
+          "predicted_end_rank": 15,
+          "predicted_end_rating": 2.95465,
+          "rating_error": -0.05535,
+          "record_matches_both_releases": true,
+          "start_rank": 15,
+          "start_rating": 3.42,
+          "team": "Skyline",
+          "team_id": "dHHlIoYsbEmZybAkuFfL4A"
+        },
+        {
+          "freeman_change": -0.85673,
+          "observed_change": -0.85,
+          "observed_end_rank": 16,
+          "observed_end_rating": 0.56,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.85,
+          "predicted_end_rank": 16,
+          "predicted_end_rating": 0.55327,
+          "rating_error": -0.00673,
+          "record_matches_both_releases": true,
+          "start_rank": 16,
+          "start_rating": 1.41,
+          "team": "Woods Cross",
+          "team_id": "AP9OOlVsw0SpBYPbGVqDgQ"
+        },
+        {
+          "freeman_change": 0.65041,
+          "observed_change": 0.72,
+          "observed_end_rank": 17,
+          "observed_end_rating": -0.75,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 1,
+          "persistence_error": -0.72,
+          "predicted_end_rank": 17,
+          "predicted_end_rating": -0.81959,
+          "rating_error": -0.06959,
+          "record_matches_both_releases": true,
+          "start_rank": 17,
+          "start_rating": -1.47,
+          "team": "Hillcrest",
+          "team_id": "gtdtvRkPcE2cO8-2VCtkig"
+        },
+        {
+          "freeman_change": -0.63133,
+          "observed_change": -0.48,
+          "observed_end_rank": 18,
+          "observed_end_rating": -3.22,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 1,
+          "persistence_error": 0.48,
+          "predicted_end_rank": 18,
+          "predicted_end_rating": -3.37133,
+          "rating_error": -0.15133,
+          "record_matches_both_releases": true,
+          "start_rank": 18,
+          "start_rating": -2.74,
+          "team": "Kearns",
+          "team_id": "tif4SSihfE-eTHeOjNgcqw"
+        },
+        {
+          "freeman_change": -0.2871,
+          "observed_change": -0.29,
+          "observed_end_rank": 19,
+          "observed_end_rating": -4.31,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.29,
+          "predicted_end_rank": 19,
+          "predicted_end_rating": -4.3071,
+          "rating_error": 0.0029,
+          "record_matches_both_releases": true,
+          "start_rank": 19,
+          "start_rating": -4.02,
+          "team": "Clearfield",
+          "team_id": "szv6Ia2yJ0GYwLahjBqswA"
+        },
+        {
+          "freeman_change": 0.41981,
+          "observed_change": 0.31,
+          "observed_end_rank": 20,
+          "observed_end_rating": -5.04,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.31,
+          "predicted_end_rank": 20,
+          "predicted_end_rating": -4.93019,
+          "rating_error": 0.10981,
+          "record_matches_both_releases": true,
+          "start_rank": 20,
+          "start_rating": -5.35,
+          "team": "Fremont",
+          "team_id": "VCdl3-YaU0W-8yHRuLj4bg"
+        },
+        {
+          "freeman_change": 0.2239,
+          "observed_change": 0.4,
+          "observed_end_rank": 21,
+          "observed_end_rating": -5.48,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.4,
+          "predicted_end_rank": 21,
+          "predicted_end_rating": -5.6561,
+          "rating_error": -0.1761,
+          "record_matches_both_releases": true,
+          "start_rank": 21,
+          "start_rating": -5.88,
+          "team": "Cyprus",
+          "team_id": "5kaVdvKpJkyz4KyhLAp2JQ"
+        },
+        {
+          "freeman_change": 0.00566,
+          "observed_change": 0.06,
+          "observed_end_rank": 22,
+          "observed_end_rating": -5.83,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.06,
+          "predicted_end_rank": 22,
+          "predicted_end_rating": -5.88434,
+          "rating_error": -0.05434,
+          "record_matches_both_releases": true,
+          "start_rank": 22,
+          "start_rating": -5.89,
+          "team": "Payson",
+          "team_id": "HZOTMPfRb0yQ5UUkcXYQZw"
+        },
+        {
+          "freeman_change": 0.0559,
+          "observed_change": 0.04,
+          "observed_end_rank": 23,
+          "observed_end_rating": -6.04,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.04,
+          "predicted_end_rank": 23,
+          "predicted_end_rating": -6.0241,
+          "rating_error": 0.0159,
+          "record_matches_both_releases": true,
+          "start_rank": 23,
+          "start_rating": -6.08,
+          "team": "Northridge",
+          "team_id": "8aU3aN5kiEyMyiHI36acgQ"
+        }
+      ]
+    },
+    "Oct-05_to_Nov-27": {
+      "all": {
+        "freeman": {
+          "mae": 1.8083,
+          "mean_error": -0.8314,
+          "rmse": 2.3699
+        },
+        "freeman_improved": 21,
+        "material_changes": 22,
+        "material_directions_correct": 20,
+        "n": 23,
+        "persistence": {
+          "mae": 2.7591,
+          "mean_error": -1.2983,
+          "rmse": 3.4674
+        },
+        "rank_mae_in_shared_cohort": {
+          "freeman": 0.9565,
+          "persistence": 1.8261
+        }
+      },
+      "matches_added": 124,
+      "matches_removed": 0,
+      "matches_revised": 0,
+      "subgroups": {
+        "both_records_match": {
+          "freeman": {
+            "mae": 1.8083,
+            "mean_error": -0.8314,
+            "rmse": 2.3699
+          },
+          "freeman_improved": 21,
+          "material_changes": 22,
+          "material_directions_correct": 20,
+          "n": 23,
+          "persistence": {
+            "mae": 2.7591,
+            "mean_error": -1.2983,
+            "rmse": 3.4674
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0.9565,
+            "persistence": 1.8261
+          }
+        },
+        "no_own_rated_game_edits": {
+          "freeman": {
+            "mae": 0.7996,
+            "mean_error": -0.7996,
+            "rmse": 0.8536
+          },
+          "freeman_improved": 5,
+          "material_changes": 5,
+          "material_directions_correct": 5,
+          "n": 5,
+          "persistence": {
+            "mae": 1.404,
+            "mean_error": -1.404,
+            "rmse": 1.4881
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0,
+            "persistence": 0.2
+          }
+        },
+        "with_own_shootout_edit": {
+          "freeman": {
+            "mae": 2.1132,
+            "mean_error": -0.5553,
+            "rmse": 2.6063
+          },
+          "freeman_improved": 3,
+          "material_changes": 3,
+          "material_directions_correct": 2,
+          "n": 4,
+          "persistence": {
+            "mae": 2.58,
+            "mean_error": -0.595,
+            "rmse": 2.9801
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 1.5,
+            "persistence": 3
+          }
+        }
+      },
+      "teams": [
+        {
+          "freeman_change": 3.31613,
+          "observed_change": 9.35,
+          "observed_end_rank": 1,
+          "observed_end_rating": 24.23,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -9.35,
+          "predicted_end_rank": 2,
+          "predicted_end_rating": 18.19613,
+          "rating_error": -6.03387,
+          "record_matches_both_releases": true,
+          "start_rank": 4,
+          "start_rating": 14.88,
+          "team": "Brighton",
+          "team_id": "d7o70ttTskORC2J1WRlTuQ"
+        },
+        {
+          "freeman_change": 2.25364,
+          "observed_change": 7.38,
+          "observed_end_rank": 2,
+          "observed_end_rating": 23.22,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -7.38,
+          "predicted_end_rank": 3,
+          "predicted_end_rating": 18.09364,
+          "rating_error": -5.12636,
+          "record_matches_both_releases": true,
+          "start_rank": 3,
+          "start_rating": 15.84,
+          "team": "Olympus",
+          "team_id": "7HjpjwfzpU6GkdCeGFVh_Q"
+        },
+        {
+          "freeman_change": 0.73943,
+          "observed_change": 4.4,
+          "observed_end_rank": 3,
+          "observed_end_rating": 22.86,
+          "own_rated_game_edits": 4,
+          "own_shootout_edits": 0,
+          "persistence_error": -4.4,
+          "predicted_end_rank": 1,
+          "predicted_end_rating": 19.19943,
+          "rating_error": -3.66057,
+          "record_matches_both_releases": true,
+          "start_rank": 1,
+          "start_rating": 18.46,
+          "team": "Bountiful",
+          "team_id": "gp9RBPuTDkCfuM7BEb_IzQ"
+        },
+        {
+          "freeman_change": -0.46408,
+          "observed_change": 3.51,
+          "observed_end_rank": 4,
+          "observed_end_rating": 20.1,
+          "own_rated_game_edits": 4,
+          "own_shootout_edits": 1,
+          "persistence_error": -3.51,
+          "predicted_end_rank": 4,
+          "predicted_end_rating": 16.12592,
+          "rating_error": -3.97408,
+          "record_matches_both_releases": true,
+          "start_rank": 2,
+          "start_rating": 16.59,
+          "team": "Maple Mountain",
+          "team_id": "7LyIC7MdBE2-cpDIW2ubAg"
+        },
+        {
+          "freeman_change": 0.82576,
+          "observed_change": 1.6,
+          "observed_end_rank": 5,
+          "observed_end_rating": 11.97,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.6,
+          "predicted_end_rank": 6,
+          "predicted_end_rating": 11.19576,
+          "rating_error": -0.77424,
+          "record_matches_both_releases": true,
+          "start_rank": 7,
+          "start_rating": 10.37,
+          "team": "Bonneville",
+          "team_id": "A5FbmWmy1kCQbK_104f4xw"
+        },
+        {
+          "freeman_change": -0.04971,
+          "observed_change": -0.08,
+          "observed_end_rank": 6,
+          "observed_end_rating": 11.55,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 1,
+          "persistence_error": 0.08,
+          "predicted_end_rank": 5,
+          "predicted_end_rating": 11.58029,
+          "rating_error": 0.03029,
+          "record_matches_both_releases": true,
+          "start_rank": 5,
+          "start_rating": 11.63,
+          "team": "Box Elder",
+          "team_id": "0SBsTFySgU21WIhalXEU5g"
+        },
+        {
+          "freeman_change": 1.38679,
+          "observed_change": 3.43,
+          "observed_end_rank": 7,
+          "observed_end_rating": 10.91,
+          "own_rated_game_edits": 3,
+          "own_shootout_edits": 0,
+          "persistence_error": -3.43,
+          "predicted_end_rank": 9,
+          "predicted_end_rating": 8.86679,
+          "rating_error": -2.04321,
+          "record_matches_both_releases": true,
+          "start_rank": 11,
+          "start_rating": 7.48,
+          "team": "Viewmont",
+          "team_id": "Jn4kRvAczUe3Gk02GjwtCQ"
+        },
+        {
+          "freeman_change": 1.47708,
+          "observed_change": 2.84,
+          "observed_end_rank": 8,
+          "observed_end_rating": 9.33,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 1,
+          "persistence_error": -2.84,
+          "predicted_end_rank": 10,
+          "predicted_end_rating": 7.96708,
+          "rating_error": -1.36292,
+          "record_matches_both_releases": true,
+          "start_rank": 12,
+          "start_rating": 6.49,
+          "team": "West Field",
+          "team_id": "J4BV14XsU0mbm_lDh2kzHw"
+        },
+        {
+          "freeman_change": -0.78267,
+          "observed_change": -2.7,
+          "observed_end_rank": 9,
+          "observed_end_rating": 7.66,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": 2.7,
+          "predicted_end_rank": 8,
+          "predicted_end_rating": 9.57733,
+          "rating_error": 1.91733,
+          "record_matches_both_releases": true,
+          "start_rank": 8,
+          "start_rating": 10.36,
+          "team": "Timpview",
+          "team_id": "szh6QyUMT0y47k3WDJY0kA"
+        },
+        {
+          "freeman_change": -1.45129,
+          "observed_change": -3.57,
+          "observed_end_rank": 10,
+          "observed_end_rating": 7.59,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 3.57,
+          "predicted_end_rank": 7,
+          "predicted_end_rating": 9.70871,
+          "rating_error": 2.11871,
+          "record_matches_both_releases": true,
+          "start_rank": 6,
+          "start_rating": 11.16,
+          "team": "Pleasant Grove",
+          "team_id": "oFlF5I7CckK4gEE8o0M-qQ"
+        },
+        {
+          "freeman_change": 1.85133,
+          "observed_change": 3.07,
+          "observed_end_rank": 11,
+          "observed_end_rating": 6.08,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": -3.07,
+          "predicted_end_rank": 13,
+          "predicted_end_rating": 4.86133,
+          "rating_error": -1.21867,
+          "record_matches_both_releases": true,
+          "start_rank": 15,
+          "start_rating": 3.01,
+          "team": "Skyline",
+          "team_id": "dHHlIoYsbEmZybAkuFfL4A"
+        },
+        {
+          "freeman_change": -0.19316,
+          "observed_change": -1.85,
+          "observed_end_rank": 12,
+          "observed_end_rating": 5.65,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.85,
+          "predicted_end_rank": 12,
+          "predicted_end_rating": 7.30684,
+          "rating_error": 1.65684,
+          "record_matches_both_releases": true,
+          "start_rank": 10,
+          "start_rating": 7.5,
+          "team": "Springville",
+          "team_id": "fjvhFKFTk0C2RT-vLhBjFQ"
+        },
+        {
+          "freeman_change": -0.20492,
+          "observed_change": 0.31,
+          "observed_end_rank": 13,
+          "observed_end_rating": 4.56,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.31,
+          "predicted_end_rank": 14,
+          "predicted_end_rating": 4.04508,
+          "rating_error": -0.51492,
+          "record_matches_both_releases": true,
+          "start_rank": 14,
+          "start_rating": 4.25,
+          "team": "Alta",
+          "team_id": "nJDp5m789UihkixEDnDCOQ"
+        },
+        {
+          "freeman_change": -0.80467,
+          "observed_change": -3.89,
+          "observed_end_rank": 14,
+          "observed_end_rating": 4.37,
+          "own_rated_game_edits": 3,
+          "own_shootout_edits": 1,
+          "persistence_error": 3.89,
+          "predicted_end_rank": 11,
+          "predicted_end_rating": 7.45533,
+          "rating_error": 3.08533,
+          "record_matches_both_releases": true,
+          "start_rank": 9,
+          "start_rating": 8.26,
+          "team": "Salem Hills",
+          "team_id": "0qGZxmqQ9EebK3P_H5Hnhg"
+        },
+        {
+          "freeman_change": 1.48948,
+          "observed_change": 2.58,
+          "observed_end_rank": 15,
+          "observed_end_rating": 3.14,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": -2.58,
+          "predicted_end_rank": 16,
+          "predicted_end_rating": 2.04948,
+          "rating_error": -1.09052,
+          "record_matches_both_releases": true,
+          "start_rank": 16,
+          "start_rating": 0.56,
+          "team": "Woods Cross",
+          "team_id": "AP9OOlVsw0SpBYPbGVqDgQ"
+        },
+        {
+          "freeman_change": -1.75935,
+          "observed_change": -3.42,
+          "observed_end_rank": 16,
+          "observed_end_rating": 2.06,
+          "own_rated_game_edits": 2,
+          "own_shootout_edits": 0,
+          "persistence_error": 3.42,
+          "predicted_end_rank": 15,
+          "predicted_end_rating": 3.72065,
+          "rating_error": 1.66065,
+          "record_matches_both_releases": true,
+          "start_rank": 13,
+          "start_rating": 5.48,
+          "team": "Spanish Fork",
+          "team_id": "iDNn5k1wEkGUq8u994wbhg"
+        },
+        {
+          "freeman_change": 0.36146,
+          "observed_change": 0.71,
+          "observed_end_rank": 17,
+          "observed_end_rating": -0.04,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.71,
+          "predicted_end_rank": 17,
+          "predicted_end_rating": -0.38854,
+          "rating_error": -0.34854,
+          "record_matches_both_releases": true,
+          "start_rank": 17,
+          "start_rating": -0.75,
+          "team": "Hillcrest",
+          "team_id": "gtdtvRkPcE2cO8-2VCtkig"
+        },
+        {
+          "freeman_change": 0.40824,
+          "observed_change": 1.02,
+          "observed_end_rank": 18,
+          "observed_end_rating": -2.2,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.02,
+          "predicted_end_rank": 18,
+          "predicted_end_rating": -2.81176,
+          "rating_error": -0.61176,
+          "record_matches_both_releases": true,
+          "start_rank": 18,
+          "start_rating": -3.22,
+          "team": "Kearns",
+          "team_id": "tif4SSihfE-eTHeOjNgcqw"
+        },
+        {
+          "freeman_change": 0.77209,
+          "observed_change": 1.86,
+          "observed_end_rank": 19,
+          "observed_end_rating": -2.45,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.86,
+          "predicted_end_rank": 19,
+          "predicted_end_rating": -3.53791,
+          "rating_error": -1.08791,
+          "record_matches_both_releases": true,
+          "start_rank": 19,
+          "start_rating": -4.31,
+          "team": "Clearfield",
+          "team_id": "szv6Ia2yJ0GYwLahjBqswA"
+        },
+        {
+          "freeman_change": 0.86797,
+          "observed_change": 2.02,
+          "observed_end_rank": 20,
+          "observed_end_rating": -3.02,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -2.02,
+          "predicted_end_rank": 20,
+          "predicted_end_rating": -4.17203,
+          "rating_error": -1.15203,
+          "record_matches_both_releases": true,
+          "start_rank": 20,
+          "start_rating": -5.04,
+          "team": "Fremont",
+          "team_id": "VCdl3-YaU0W-8yHRuLj4bg"
+        },
+        {
+          "freeman_change": 0.60985,
+          "observed_change": 1.17,
+          "observed_end_rank": 21,
+          "observed_end_rating": -4.31,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.17,
+          "predicted_end_rank": 21,
+          "predicted_end_rating": -4.87015,
+          "rating_error": -0.56015,
+          "record_matches_both_releases": true,
+          "start_rank": 21,
+          "start_rating": -5.48,
+          "team": "Cyprus",
+          "team_id": "5kaVdvKpJkyz4KyhLAp2JQ"
+        },
+        {
+          "freeman_change": 0.61222,
+          "observed_change": 1.41,
+          "observed_end_rank": 22,
+          "observed_end_rating": -4.63,
+          "own_rated_game_edits": 0,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.41,
+          "predicted_end_rank": 22,
+          "predicted_end_rating": -5.42778,
+          "rating_error": -0.79778,
+          "record_matches_both_releases": true,
+          "start_rank": 23,
+          "start_rating": -6.04,
+          "team": "Northridge",
+          "team_id": "8aU3aN5kiEyMyiHI36acgQ"
+        },
+        {
+          "freeman_change": -0.52466,
+          "observed_change": -1.29,
+          "observed_end_rank": 23,
+          "observed_end_rating": -7.12,
+          "own_rated_game_edits": 1,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.29,
+          "predicted_end_rank": 23,
+          "predicted_end_rating": -6.35466,
+          "rating_error": 0.76534,
+          "record_matches_both_releases": true,
+          "start_rank": 22,
+          "start_rating": -5.83,
+          "team": "Payson",
+          "team_id": "HZOTMPfRb0yQ5UUkcXYQZw"
+        }
+      ]
+    },
+    "Sep-13_to_Oct-01": {
+      "all": {
+        "freeman": {
+          "mae": 0.2752,
+          "mean_error": -0.0258,
+          "rmse": 0.4951
+        },
+        "freeman_improved": 26,
+        "material_changes": 23,
+        "material_directions_correct": 22,
+        "n": 29,
+        "persistence": {
+          "mae": 1.379,
+          "mean_error": -0.5031,
+          "rmse": 1.9861
+        },
+        "rank_mae_in_shared_cohort": {
+          "freeman": 0.2759,
+          "persistence": 1.4483
+        }
+      },
+      "matches_added": 313,
+      "matches_removed": 1,
+      "matches_revised": 0,
+      "subgroups": {
+        "both_records_match": {
+          "freeman": {
+            "mae": 0.1354,
+            "mean_error": -0.0591,
+            "rmse": 0.1823
+          },
+          "freeman_improved": 24,
+          "material_changes": 20,
+          "material_directions_correct": 20,
+          "n": 25,
+          "persistence": {
+            "mae": 1.3376,
+            "mean_error": -0.6696,
+            "rmse": 1.9896
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0.16,
+            "persistence": 1.56
+          }
+        },
+        "with_own_shootout_edit": {
+          "freeman": {
+            "mae": 0.3768,
+            "mean_error": 0.1227,
+            "rmse": 0.6702
+          },
+          "freeman_improved": 6,
+          "material_changes": 7,
+          "material_directions_correct": 6,
+          "n": 9,
+          "persistence": {
+            "mae": 1.5167,
+            "mean_error": -0.5544,
+            "rmse": 2.4379
+          },
+          "rank_mae_in_shared_cohort": {
+            "freeman": 0.3333,
+            "persistence": 1.5556
+          }
+        }
+      },
+      "teams": [
+        {
+          "freeman_change": 3.08682,
+          "observed_change": 3.09,
+          "observed_end_rank": 1,
+          "observed_end_rating": 17.07,
+          "own_rated_game_edits": 4,
+          "own_shootout_edits": 0,
+          "persistence_error": -3.09,
+          "predicted_end_rank": 1,
+          "predicted_end_rating": 17.06682,
+          "rating_error": -0.00318,
+          "record_matches_both_releases": true,
+          "start_rank": 4,
+          "start_rating": 13.98,
+          "team": "Bountiful",
+          "team_id": "gp9RBPuTDkCfuM7BEb_IzQ"
+        },
+        {
+          "freeman_change": 0.49597,
+          "observed_change": 0.57,
+          "observed_end_rank": 2,
+          "observed_end_rating": 16.84,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 1,
+          "persistence_error": -0.57,
+          "predicted_end_rank": 2,
+          "predicted_end_rating": 16.76597,
+          "rating_error": -0.07403,
+          "record_matches_both_releases": true,
+          "start_rank": 1,
+          "start_rating": 16.27,
+          "team": "Olympus",
+          "team_id": "7HjpjwfzpU6GkdCeGFVh_Q"
+        },
+        {
+          "freeman_change": 1.16792,
+          "observed_change": 1.0,
+          "observed_end_rank": 3,
+          "observed_end_rating": 15.74,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.0,
+          "predicted_end_rank": 3,
+          "predicted_end_rating": 15.90792,
+          "rating_error": 0.16792,
+          "record_matches_both_releases": true,
+          "start_rank": 2,
+          "start_rating": 14.74,
+          "team": "Maple Mountain",
+          "team_id": "7LyIC7MdBE2-cpDIW2ubAg"
+        },
+        {
+          "freeman_change": 0.03644,
+          "observed_change": 0.03,
+          "observed_end_rank": 4,
+          "observed_end_rating": 14.58,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.03,
+          "predicted_end_rank": 4,
+          "predicted_end_rating": 14.58644,
+          "rating_error": 0.00644,
+          "record_matches_both_releases": true,
+          "start_rank": 3,
+          "start_rating": 14.55,
+          "team": "Brighton",
+          "team_id": "d7o70ttTskORC2J1WRlTuQ"
+        },
+        {
+          "freeman_change": 0.46767,
+          "observed_change": 0.89,
+          "observed_end_rank": 5,
+          "observed_end_rating": 12.86,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.89,
+          "predicted_end_rank": 5,
+          "predicted_end_rating": 12.43767,
+          "rating_error": -0.42233,
+          "record_matches_both_releases": true,
+          "start_rank": 5,
+          "start_rating": 11.97,
+          "team": "Box Elder",
+          "team_id": "0SBsTFySgU21WIhalXEU5g"
+        },
+        {
+          "freeman_change": -0.29805,
+          "observed_change": -0.29,
+          "observed_end_rank": 6,
+          "observed_end_rating": 11.41,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.29,
+          "predicted_end_rank": 6,
+          "predicted_end_rating": 11.40195,
+          "rating_error": -0.00805,
+          "record_matches_both_releases": true,
+          "start_rank": 6,
+          "start_rating": 11.7,
+          "team": "Pleasant Grove",
+          "team_id": "oFlF5I7CckK4gEE8o0M-qQ"
+        },
+        {
+          "freeman_change": 3.69515,
+          "observed_change": 3.73,
+          "observed_end_rank": 7,
+          "observed_end_rating": 11.15,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -3.73,
+          "predicted_end_rank": 7,
+          "predicted_end_rating": 11.11515,
+          "rating_error": -0.03485,
+          "record_matches_both_releases": true,
+          "start_rank": 10,
+          "start_rating": 7.42,
+          "team": "Timpview",
+          "team_id": "szh6QyUMT0y47k3WDJY0kA"
+        },
+        {
+          "freeman_change": 0.79156,
+          "observed_change": 1.11,
+          "observed_end_rank": 8,
+          "observed_end_rating": 10.36,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -1.11,
+          "predicted_end_rank": 8,
+          "predicted_end_rating": 10.04156,
+          "rating_error": -0.31844,
+          "record_matches_both_releases": true,
+          "start_rank": 7,
+          "start_rating": 9.25,
+          "team": "Bonneville",
+          "team_id": "A5FbmWmy1kCQbK_104f4xw"
+        },
+        {
+          "freeman_change": 0.27395,
+          "observed_change": 0.17,
+          "observed_end_rank": 9,
+          "observed_end_rating": 7.83,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.17,
+          "predicted_end_rank": 9,
+          "predicted_end_rating": 7.93395,
+          "rating_error": 0.10395,
+          "record_matches_both_releases": true,
+          "start_rank": 9,
+          "start_rating": 7.66,
+          "team": "Salem Hills",
+          "team_id": "0qGZxmqQ9EebK3P_H5Hnhg"
+        },
+        {
+          "freeman_change": -0.6162,
+          "observed_change": -0.36,
+          "observed_end_rank": 10,
+          "observed_end_rating": 7.74,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 1,
+          "persistence_error": 0.36,
+          "predicted_end_rank": 10,
+          "predicted_end_rating": 7.4838,
+          "rating_error": -0.2562,
+          "record_matches_both_releases": true,
+          "start_rank": 8,
+          "start_rating": 8.1,
+          "team": "Viewmont",
+          "team_id": "Jn4kRvAczUe3Gk02GjwtCQ"
+        },
+        {
+          "freeman_change": 2.15861,
+          "observed_change": 2.06,
+          "observed_end_rank": 11,
+          "observed_end_rating": 6.23,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 1,
+          "persistence_error": -2.06,
+          "predicted_end_rank": 11,
+          "predicted_end_rating": 6.32861,
+          "rating_error": 0.09861,
+          "record_matches_both_releases": true,
+          "start_rank": 14,
+          "start_rating": 4.17,
+          "team": "Springville",
+          "team_id": "fjvhFKFTk0C2RT-vLhBjFQ"
+        },
+        {
+          "freeman_change": 0.03401,
+          "observed_change": 0.12,
+          "observed_end_rank": 12,
+          "observed_end_rating": 5.42,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.12,
+          "predicted_end_rank": 12,
+          "predicted_end_rating": 5.33401,
+          "rating_error": -0.08599,
+          "record_matches_both_releases": true,
+          "start_rank": 12,
+          "start_rating": 5.3,
+          "team": "West Field",
+          "team_id": "J4BV14XsU0mbm_lDh2kzHw"
+        },
+        {
+          "freeman_change": -0.59262,
+          "observed_change": -0.56,
+          "observed_end_rank": 13,
+          "observed_end_rating": 5.36,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 1,
+          "persistence_error": 0.56,
+          "predicted_end_rank": 13,
+          "predicted_end_rating": 5.32738,
+          "rating_error": -0.03262,
+          "record_matches_both_releases": true,
+          "start_rank": 11,
+          "start_rating": 5.92,
+          "team": "Spanish Fork",
+          "team_id": "iDNn5k1wEkGUq8u994wbhg"
+        },
+        {
+          "freeman_change": 6.47947,
+          "observed_change": 6.5,
+          "observed_end_rank": 14,
+          "observed_end_rating": 3.54,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 1,
+          "persistence_error": -6.5,
+          "predicted_end_rank": 14,
+          "predicted_end_rating": 3.51947,
+          "rating_error": -0.02053,
+          "record_matches_both_releases": true,
+          "start_rank": 17,
+          "start_rating": -2.96,
+          "team": "Alta",
+          "team_id": "nJDp5m789UihkixEDnDCOQ"
+        },
+        {
+          "freeman_change": -1.74978,
+          "observed_change": -1.43,
+          "observed_end_rank": 15,
+          "observed_end_rating": 3.42,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.43,
+          "predicted_end_rank": 15,
+          "predicted_end_rating": 3.10022,
+          "rating_error": -0.31978,
+          "record_matches_both_releases": true,
+          "start_rank": 13,
+          "start_rating": 4.85,
+          "team": "Skyline",
+          "team_id": "dHHlIoYsbEmZybAkuFfL4A"
+        },
+        {
+          "freeman_change": -2.31912,
+          "observed_change": -2.15,
+          "observed_end_rank": 16,
+          "observed_end_rating": 1.41,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 1,
+          "persistence_error": 2.15,
+          "predicted_end_rank": 16,
+          "predicted_end_rating": 1.24088,
+          "rating_error": -0.16912,
+          "record_matches_both_releases": true,
+          "start_rank": 15,
+          "start_rating": 3.56,
+          "team": "Woods Cross",
+          "team_id": "AP9OOlVsw0SpBYPbGVqDgQ"
+        },
+        {
+          "freeman_change": 0.38094,
+          "observed_change": 0.38,
+          "observed_end_rank": 17,
+          "observed_end_rating": -1.47,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.38,
+          "predicted_end_rank": 17,
+          "predicted_end_rating": -1.46906,
+          "rating_error": 0.00094,
+          "record_matches_both_releases": true,
+          "start_rank": 16,
+          "start_rating": -1.85,
+          "team": "Hillcrest",
+          "team_id": "gtdtvRkPcE2cO8-2VCtkig"
+        },
+        {
+          "freeman_change": 3.05842,
+          "observed_change": 3.02,
+          "observed_end_rank": 18,
+          "observed_end_rating": -2.74,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -3.02,
+          "predicted_end_rank": 18,
+          "predicted_end_rating": -2.70158,
+          "rating_error": 0.03842,
+          "record_matches_both_releases": true,
+          "start_rank": 21,
+          "start_rating": -5.76,
+          "team": "Kearns",
+          "team_id": "tif4SSihfE-eTHeOjNgcqw"
+        },
+        {
+          "freeman_change": -0.58307,
+          "observed_change": -0.42,
+          "observed_end_rank": 19,
+          "observed_end_rating": -4.02,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.42,
+          "predicted_end_rank": 19,
+          "predicted_end_rating": -4.18307,
+          "rating_error": -0.16307,
+          "record_matches_both_releases": true,
+          "start_rank": 18,
+          "start_rating": -3.6,
+          "team": "Clearfield",
+          "team_id": "szv6Ia2yJ0GYwLahjBqswA"
+        },
+        {
+          "freeman_change": 1.99351,
+          "observed_change": 2.24,
+          "observed_end_rank": 20,
+          "observed_end_rating": -5.35,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -2.24,
+          "predicted_end_rank": 20,
+          "predicted_end_rating": -5.59649,
+          "rating_error": -0.24649,
+          "record_matches_both_releases": true,
+          "start_rank": 23,
+          "start_rating": -7.59,
+          "team": "Fremont",
+          "team_id": "VCdl3-YaU0W-8yHRuLj4bg"
+        },
+        {
+          "freeman_change": -0.46091,
+          "observed_change": 0.13,
+          "observed_end_rank": 21,
+          "observed_end_rating": -5.88,
+          "own_rated_game_edits": 7,
+          "own_shootout_edits": 1,
+          "persistence_error": -0.13,
+          "predicted_end_rank": 23,
+          "predicted_end_rating": -6.47091,
+          "rating_error": -0.59091,
+          "record_matches_both_releases": false,
+          "start_rank": 22,
+          "start_rating": -6.01,
+          "team": "Cyprus",
+          "team_id": "5kaVdvKpJkyz4KyhLAp2JQ"
+        },
+        {
+          "freeman_change": -0.59805,
+          "observed_change": -0.57,
+          "observed_end_rank": 22,
+          "observed_end_rating": -5.89,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.57,
+          "predicted_end_rank": 21,
+          "predicted_end_rating": -5.91805,
+          "rating_error": -0.02805,
+          "record_matches_both_releases": true,
+          "start_rank": 20,
+          "start_rating": -5.32,
+          "team": "Payson",
+          "team_id": "HZOTMPfRb0yQ5UUkcXYQZw"
+        },
+        {
+          "freeman_change": -1.12427,
+          "observed_change": -0.89,
+          "observed_end_rank": 23,
+          "observed_end_rating": -6.08,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": 0.89,
+          "predicted_end_rank": 22,
+          "predicted_end_rating": -6.31427,
+          "rating_error": -0.23427,
+          "record_matches_both_releases": true,
+          "start_rank": 19,
+          "start_rating": -5.19,
+          "team": "Northridge",
+          "team_id": "8aU3aN5kiEyMyiHI36acgQ"
+        },
+        {
+          "freeman_change": 0.6125,
+          "observed_change": -1.26,
+          "observed_end_rank": 24,
+          "observed_end_rating": -12.45,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 2,
+          "persistence_error": 1.26,
+          "predicted_end_rank": 24,
+          "predicted_end_rating": -10.5775,
+          "rating_error": 1.8725,
+          "record_matches_both_releases": false,
+          "start_rank": 24,
+          "start_rating": -11.19,
+          "team": "Granger",
+          "team_id": "7ItcFlSYIkapzWDQ83q5lA"
+        },
+        {
+          "freeman_change": 0.72769,
+          "observed_change": 2.07,
+          "observed_end_rank": 25,
+          "observed_end_rating": -14.01,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": -2.07,
+          "predicted_end_rank": 27,
+          "predicted_end_rating": -15.35231,
+          "rating_error": -1.34231,
+          "record_matches_both_releases": false,
+          "start_rank": 27,
+          "start_rating": -16.08,
+          "team": "West",
+          "team_id": "z1E1xxuyd0G6i3NJAqCoIQ"
+        },
+        {
+          "freeman_change": 0.10585,
+          "observed_change": 0.12,
+          "observed_end_rank": 26,
+          "observed_end_rating": -14.87,
+          "own_rated_game_edits": 5,
+          "own_shootout_edits": 0,
+          "persistence_error": -0.12,
+          "predicted_end_rank": 25,
+          "predicted_end_rating": -14.88415,
+          "rating_error": -0.01415,
+          "record_matches_both_releases": true,
+          "start_rank": 25,
+          "start_rating": -14.99,
+          "team": "Roy",
+          "team_id": "Ug41sf7tgEGqZrYBNaaKzA"
+        },
+        {
+          "freeman_change": 0.33664,
+          "observed_change": 0.06,
+          "observed_end_rank": 27,
+          "observed_end_rating": -15.22,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 1,
+          "persistence_error": -0.06,
+          "predicted_end_rank": 26,
+          "predicted_end_rating": -14.94336,
+          "rating_error": 0.27664,
+          "record_matches_both_releases": true,
+          "start_rank": 26,
+          "start_rating": -15.28,
+          "team": "Taylorsville",
+          "team_id": "F_Mxeo3mH0CvCCVRj4PJPA"
+        },
+        {
+          "freeman_change": -2.30134,
+          "observed_change": -3.09,
+          "observed_end_rank": 28,
+          "observed_end_rating": -19.96,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": 3.09,
+          "predicted_end_rank": 28,
+          "predicted_end_rating": -19.17134,
+          "rating_error": 0.78866,
+          "record_matches_both_releases": false,
+          "start_rank": 28,
+          "start_rating": -16.87,
+          "team": "West Jordan",
+          "team_id": "JPzEnvfpC0ytQInOd7nuLQ"
+        },
+        {
+          "freeman_change": -1.41824,
+          "observed_change": -1.68,
+          "observed_end_rank": 29,
+          "observed_end_rating": -25.32,
+          "own_rated_game_edits": 6,
+          "own_shootout_edits": 0,
+          "persistence_error": 1.68,
+          "predicted_end_rank": 29,
+          "predicted_end_rating": -25.05824,
+          "rating_error": 0.26176,
+          "record_matches_both_releases": true,
+          "start_rank": 29,
+          "start_rating": -23.64,
+          "team": "Hunter",
+          "team_id": "wbAV7pAD4UiLfonNnDT19w"
+        }
+      ]
+    }
+  },
+  "run": "E01-2026-12-10-frozen-freeman-v1",
+  "scorer": {
+    "params": {
+      "cap": 4.0,
+      "home_adv": 0.0,
+      "pk_margin": 1.0,
+      "result_bonus": 10.0,
+      "ridge": 1.0
+    },
+    "scale": [
+      1.366,
+      0.238
+    ],
+    "source": "51254fd"
+  }
+}

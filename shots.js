@@ -1903,6 +1903,9 @@
         const qs = compactParams(p).toString();
         return `shots-prep?${qs}`;
       }
+      if (st.prep.tab === "quadrants") {
+        return "shots-prep?tab=quadrants";
+      }
       if (st.prep.lockedGameId) {
         const g = gamePool().find((x) => x.id === st.prep.lockedGameId);
         p.set("game", g ? shareGameRef(g) : st.prep.lockedGameId);
@@ -1994,7 +1997,9 @@
             ? "explore"
             : tabParam === "scenarios"
               ? "scenarios"
-              : "opponent";
+              : tabParam === "quadrants"
+                ? "quadrants"
+                : "opponent";
         st.prep.tab = tab;
         const gameRefParam = params.get("game") || "";
         if (gameRefParam && tab === "opponent") {
@@ -9527,7 +9532,13 @@
     const { params } = prepHashParams();
     const tabParam = params.get("tab") || "";
     st.prep.tab =
-      tabParam === "explore" ? "explore" : tabParam === "scenarios" ? "scenarios" : "opponent";
+      tabParam === "explore"
+        ? "explore"
+        : tabParam === "scenarios"
+          ? "scenarios"
+          : tabParam === "quadrants"
+            ? "quadrants"
+            : "opponent";
     if (st.prep.tab !== "opponent") return;
     const gameId = params.get("game") || "";
     if (gameId) {
@@ -9552,6 +9563,7 @@
   }
 
   function prepTabsMarkup(active) {
+    const showQuadrants = !window.TeamModules || window.TeamModules.planningEnabled() !== false;
     return `
       <div class="prep-tabs" role="tablist" aria-label="Prep">
         <a class="prep-tab ${active === "opponent" ? "is-on" : ""}" href="#shots-prep" role="tab" aria-selected="${
@@ -9562,7 +9574,14 @@
         }">Scenarios</a>
         <a class="prep-tab ${active === "explore" ? "is-on" : ""}" href="#shots-prep?tab=explore" role="tab" aria-selected="${
           active === "explore" ? "true" : "false"
-        }">Explore</a>
+        }">Explore</a>${
+          showQuadrants
+            ? `
+        <a class="prep-tab ${active === "quadrants" ? "is-on" : ""}" href="#shots-prep?tab=quadrants" role="tab" aria-selected="${
+          active === "quadrants" ? "true" : "false"
+        }">Quadrants</a>`
+            : ""
+        }
       </div>`;
   }
 
@@ -10409,6 +10428,14 @@
     if (st.prep.tab === "scenarios") {
       closePrepConfig();
       renderScenarios();
+      return;
+    }
+    if (st.prep.tab === "quadrants") {
+      closePrepConfig();
+      const root = $("#app-root");
+      if (window.QuadrantsView && root) {
+        window.QuadrantsView.render(root, prepTabsMarkup("quadrants"));
+      }
       return;
     }
     renderOpponentPrep();
