@@ -11,7 +11,62 @@
     search: "",
     sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "name"
     selected: "West Field",
+    faqSearch: "",
+    faqOpenAll: false,
   };
+
+  const FAQ_ITEMS = [
+    {
+      q: "What do the 4 Quadrants mean?",
+      tags: "quadrants leaders high-var steady dev avoid colors",
+      a: "The chart plots Expected 2027 Rating Return (X-axis, cutoff +0.15 pts) against 2023–2026 Program Stability (Y-axis, cutoff 6.0 YoY RMS). Top-Right (Green · Leaders): high rating lift AND dependable program — primary outreach targets. Bottom-Right (Amber · High-Var): strong projected return, but wide year-to-year swings. Top-Left (Blue · Steady Dev): safe 97–99% wins with near-zero rating lift — good for 1–2 early confidence games. Bottom-Left (Red · Avoid): rating drag (e.g. Cyprus) or high-downside stretch risks.",
+    },
+    {
+      q: "How do I read the 5-Character Code (e.g. 1BAB4)?",
+      tags: "code shorthand tier big win downside class",
+      a: "Char 1 (1–9): Overall fit tier (1 Preferred, 2 Aggressive Sweet Spot, 3 Confidence & Dev, 4 Productive Test, 5 Rating-Neutral Dev, 6 Challenging Test, 7 Elite Stretch, 8 Moderate Sacrifice, 9 Avoid). Char 2 (A–F): Big-win (+4 goal cap) rating lift. Char 3 (A–F): Calibrated win probability (A ≥ 95%, B ≥ 85%, C ≥ 70%, D ≥ 55%, E ≥ 40%, F < 40%). Char 4 (A–F): Downside loss protection (A = lowest risk). Char 5 (6–2): 2027 Draft Classification — zero weight in the score, purely a filter tag to avoid 6A playoff opponents.",
+    },
+    {
+      q: "What is E[Δr] (Expected Rating Return)?",
+      tags: "ev delta r rating return points seeding",
+      a: "The probability-weighted change in Brighton's regular-season MaxPreps/Freeman rating from booking this single opponent, combining the upside of a big win (+3/+4), a narrow win (+1/+2), and the downside of an upset loss. Positive numbers (+0.25 to +0.39) actively lift Brighton's 6A seed; negative numbers (like Cyprus at -0.29) drag Brighton's rating down even when Brighton wins 8–0.",
+    },
+    {
+      q: "What is Stability (A–F) and YoY RMS?",
+      tags: "stability volatility rms consistency",
+      a: "Year-over-year Root Mean Square (RMS) measures how much a school's rating bounced up and down across 2023–2026 (in rating points). Lower RMS = steadier program = higher on the chart. Grade A (≤ 2.2 RMS, 3+ yrs) is rock-solid; Grade F (> 7.5 RMS) is a roller-coaster. Note: historical stability modestly improves forecast reliability (r = +0.12), though graduation swings (±4.5–6.0 pts) can still happen in high school soccer.",
+    },
+    {
+      q: "What do the marker shapes mean on the chart?",
+      tags: "shapes triangle square circle diamond icon legend 6a 5a 4a region 5",
+      a: "▲ Triangle = 2027 Draft 6A (likely playoff pool). ■ Square = 2027 Draft 5A. ● Circle = 2027 Draft 4A (and 3A/2A). ◇ Hollow Diamond (no fill) = Already in Brighton's Draft Region 5 (Alta, Hillcrest, Olympus, Park City, Skyline — 2 mandatory games each).",
+    },
+    {
+      q: "What is 2027 Fcst and how was it built (Methodology)?",
+      tags: "methodology forecast shrinkage backtest freeman maxpreps",
+      a: "We archived 2023–2026 Utah statewide MaxPreps rankings (112 UHSAA schools joined by exact school UUID) and aligned prior final ratings onto the pre-playoff UHSAA selection scale (stripping post-playoff inflation). Each team's 2027 forecast is a recency-weighted multi-year blend (50/25/15/10%) shrunk toward the statewide mean. In out-of-sample backtests, this beat 1-year persistence on every holdout (2026 pre-playoff selection MAE 4.38 vs 5.27). Ratings are scored with the frozen October Freeman ridge-1 engine, which reproduced 18/18 exact 2026 6A selection seeds (0.078 MAE).",
+    },
+    {
+      q: "What is Robust (e.g. 4/4)?",
+      tags: "robust stress test brighton 9-1 8-2 7-3 6-4",
+      a: "How many of 4 Brighton season-strength scenarios (9–1 breakout, 8–2 expected, 7–3 modest regression, 6–4 tough year) the opponent stays a Tier 1–3 target. A 4/4 school is a great booking whether Brighton reloads or takes a step back.",
+    },
+    {
+      q: "How is Top 30 ranked?",
+      tags: "top 30 ranking recommended",
+      a: "Ranks all non-6A, non-Region-5 schools by combining fit tier (Tiers 1–4 prioritized), expected rating return E[Δr], 4-year stability (penalizing high RMS volatility), and Brighton stress-test robustness.",
+    },
+    {
+      q: "Why 17 games (10 Region + 7 Non-Region) instead of 18?",
+      tags: "17 18 games rest idaho portfolio",
+      a: "Across 5,000 simulated 2027 seasons, once Brighton has 7 solid non-region games, adding an 8th game yields only +0.03 to +0.05 rating points even against a Tier 1 Leader or solid Idaho team, while adding a weak 8th game like Cyprus drops rating by -0.43 pts (-4.4% Top-4 6A odds). Keeping 17 games protects rest unless a late Idaho game serves team experience.",
+    },
+    {
+      q: "Are 2027 classifications final?",
+      tags: "uhsaa dec 17 realignment draft 6a 5a 4a",
+      a: "Classifications and regions come from the official UHSAA Dec. 9 BOT Second-Consideration alignment (112/112 soccer schools matched; Brighton, Olympus, Skyline, and Maple Mountain move up to a 21-team 6A). Re-check after UHSAA's Dec. 17 finalization.",
+    },
+  ];
 
   function esc(s) {
     return String(s ?? "")
@@ -138,14 +193,35 @@
         const cx = sx(r.ev);
         const cy = sy(r.rms);
         const isSel = r.t === st.selected;
-        const rad = isSel ? 7 : r.top30 > 0 && r.top30 <= 12 ? 5.2 : 4.2;
+        const sz = isSel ? 6.8 : r.top30 > 0 && r.top30 <= 12 ? 5.0 : 4.2;
         const col = quadColor(r.q);
+        const strokeCol = isSel ? "#0b1f33" : "#ffffff";
+        const strokeW = isSel ? 2.2 : 1.1;
+        const op = isSel ? 1 : 0.85;
+        let shape = "";
+        if (r.r5) {
+          // In our region (Region 5): hollow diamond
+          const d = sz + 1.2;
+          shape = `<polygon points="${cx.toFixed(1)},${(cy - d).toFixed(1)} ${(cx + d).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + d).toFixed(1)} ${(cx - d).toFixed(1)},${cy.toFixed(1)}" fill="none" stroke="${isSel ? "#0b1f33" : col}" stroke-width="${isSel ? 2.4 : 1.8}"/>`;
+        } else if (r.c27 === "6A") {
+          // 6A: triangle
+          const h = sz * 1.25;
+          const w = sz * 1.15;
+          shape = `<polygon points="${cx.toFixed(1)},${(cy - h).toFixed(1)} ${(cx + w).toFixed(1)},${(cy + h * 0.8).toFixed(1)} ${(cx - w).toFixed(1)},${(cy + h * 0.8).toFixed(1)}" fill="${col}" fill-opacity="${op}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+        } else if (r.c27 === "5A") {
+          // 5A: square
+          const s = sz * 1.65;
+          shape = `<rect x="${(cx - s / 2).toFixed(1)}" y="${(cy - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="1" fill="${col}" fill-opacity="${op}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+        } else {
+          // 4A (and 3A/2A/1A): circle
+          shape = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${sz}" fill="${col}" fill-opacity="${op}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+        }
         const showLabel = isSel || (st.zoomTR && plotRows.length <= 14);
         const anchor = cx > W - 95 ? "end" : "start";
         const lx = anchor === "end" ? cx - 8 : cx + 8;
         return `
           <g class="q-dot-g" data-q-pick="${esc(r.t)}" tabindex="0" role="button" aria-label="${esc(r.t)} ${esc(r.code)}">
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${col}" fill-opacity="${isSel ? 1 : 0.82}" stroke="${isSel ? "#0b1f33" : "#ffffff"}" stroke-width="${isSel ? 2.2 : 1.1}"/>
+            ${shape}
             ${
               showLabel
                 ? `<text x="${lx.toFixed(1)}" y="${(cy + 3).toFixed(1)}" text-anchor="${anchor}" font-size="${isSel ? 9.5 : 8.2}" font-weight="${isSel ? 700 : 600}" fill="#0b1f33" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" pointer-events="none">${esc(r.t)}</text>`
@@ -181,7 +257,7 @@
             </p>
           </div>
           <div class="q-detail-badges">
-            <code class="q-code">${esc(team.code)}</code>
+            <code class="q-code ${quadBadgeClass(team.q)}">${esc(team.code)}</code>
             <span class="q-badge ${quadBadgeClass(team.q)}">${esc(quadShort(team.q))}</span>
           </div>
         </div>
@@ -189,7 +265,7 @@
           <div><span>2027 Fcst</span><strong>${team.fc.toFixed(1)}</strong></div>
           <div><span>Win %</span><strong>${team.pw}%</strong></div>
           <div><span>E[Δr]</span><strong class="${team.ev >= 0 ? "is-pos" : "is-neg"}">${team.ev >= 0 ? "+" : ""}${team.ev.toFixed(3)}</strong></div>
-          <div><span>Stab</span><strong>${esc(team.stab)} (${team.rms.toFixed(1)})</strong></div>
+          <div><span>Stability</span><strong>${esc(team.stab)} (${team.rms.toFixed(1)})</strong></div>
         </div>
         <p class="q-detail-why">${esc(team.why)}</p>
         <p class="q-detail-hist">23–26 ratings: ${esc(team.hist)} · Robust: ${team.rob}/4</p>
@@ -246,7 +322,7 @@
               <div class="q-td-team">${r.top30 ? `<span class="q-rank">#${r.top30}</span> ` : ""}${esc(r.t)}</div>
               <div class="q-td-sub">${esc(r.c27)} · ${esc(r.r27)}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
             </td>
-            <td><code class="q-code-sm">${esc(r.code)}</code></td>
+            <td><code class="q-code-sm ${quadBadgeClass(r.q)}">${esc(r.code)}</code></td>
             <td class="q-num">${r.pw}%</td>
             <td class="q-num ${r.ev >= 0 ? "is-pos" : "is-neg"}">${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(2)}</td>
             <td class="q-num">${esc(r.stab)}<span class="q-td-sub"> ${r.rms.toFixed(1)}</span></td>
@@ -286,7 +362,7 @@
 
         <div class="q-plot-card">
           ${buildPlotSvg(rows, data)}
-          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} shown · tap any dot or row to inspect</p>
+          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5</p>
         </div>
 
         ${renderDetailCard(selObj)}
@@ -299,7 +375,7 @@
                 <th>Code</th>
                 <th class="q-num">Win</th>
                 <th class="q-num">E[Δr]</th>
-                <th class="q-num">Stab</th>
+                <th class="q-num">Stability</th>
               </tr>
             </thead>
             <tbody>
@@ -307,6 +383,34 @@
             </tbody>
           </table>
         </div>
+
+        <section class="q-faq" aria-label="Definitions and methodology">
+          <div class="q-faq-head">
+            <h3>Definitions &amp; Methodology</h3>
+            <button type="button" class="q-chip" id="q-faq-toggle-all">${st.faqOpenAll ? "Collapse all" : "Expand all"}</button>
+          </div>
+          <input type="search" id="q-faq-search" class="q-search q-faq-search" placeholder="Search definitions, codes, methodology…" value="${esc(st.faqSearch)}" aria-label="Search definitions and methodology" />
+          <div class="q-faq-list">
+            ${(() => {
+              const fq = st.faqSearch.trim().toLowerCase();
+              const items = FAQ_ITEMS.filter(
+                (it) => !fq || `${it.q} ${it.a} ${it.tags}`.toLowerCase().includes(fq)
+              );
+              if (!items.length) {
+                return `<p class="muted" style="font-size:0.82rem;padding:0.5rem 0;">No matching definitions.</p>`;
+              }
+              return items
+                .map(
+                  (it) => `
+                <details class="q-faq-item" ${st.faqOpenAll || fq ? "open" : ""}>
+                  <summary>${esc(it.q)}</summary>
+                  <p>${esc(it.a)}</p>
+                </details>`
+                )
+                .join("");
+            })()}
+          </div>
+        </section>
       </div>`;
 
     // Bind events
@@ -356,6 +460,19 @@
         st.selected = el.getAttribute("data-q-pick") || st.selected;
         render(rootEl, tabsHtml);
       });
+    });
+    rootEl.querySelector("#q-faq-search")?.addEventListener("input", (e) => {
+      st.faqSearch = e.target.value || "";
+      render(rootEl, tabsHtml);
+      const inp = rootEl.querySelector("#q-faq-search");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    });
+    rootEl.querySelector("#q-faq-toggle-all")?.addEventListener("click", () => {
+      st.faqOpenAll = !st.faqOpenAll;
+      render(rootEl, tabsHtml);
     });
   }
 
