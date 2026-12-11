@@ -1,0 +1,8 @@
+game_id,date,action,home_score,away_score,forfeit_winner,replacement_id,evidence,reason
+51d2c3d5-53ff-4ea3-99d9-fa65b21c5ee8,2026-08-06,record_forfeit,0,0,away,,https://www.maxpreps.com/ut/lehi/utah-military-academy-camp-williams-marauders/soccer/girls/26-27/schedule/,Camp Williams lists a 0–0 forfeit loss to South Sevier
+88a92167-0beb-4ea8-8c36-a34a3d176bbf,2026-08-13,exclude,,,,c733568e-a1b8-44ea-8c30-893a8b79ab1e,https://www.maxpreps.com/ut/salt-lake-city/brighton-bengals/soccer/girls/26-27/schedule/,Unsourced duplicate of the one Brighton 8–0 win on the public schedule
+ec702e85-8c26-4527-bc7f-402a14958868,2026-08-25,record_forfeit,1,0,home,,https://www.maxpreps.com/ut/salt-lake-city/rowland-hall-winged-lions/soccer/girls/26-27/schedule/,Rowland Hall lists a 1–0 forfeit win over St. Joseph
+6ca5ed31-93c8-4e4b-a954-aa76b8acb52e,2026-09-17,record_forfeit,1,0,home,,https://www.maxpreps.com/ut/sandy/waterford-ravens/soccer/girls/26-27/schedule/,Waterford lists a 1–0 forfeit win over American Prep WV
+a24680c1-2413-41b8-bc77-08dc68e00359,2026-09-17,exclude,,,,,https://www.maxpreps.com/ut/payson/payson-lions/soccer/girls/26-27/schedule/,Source marked deleted; public schedule shows the separately recorded Sept. 18 loss and no Sept. 17 draw
+b3ea1a07-82c2-4b25-ad54-07165a713d37,2026-09-25,record_forfeit,8,0,home,,https://www.maxpreps.com/ut/sandy/jordan-beetdiggers/soccer/girls/26-27/schedule/,Both team schedules mark the 8–0 a forfeit; the automated recap omits that label
+0c5e9b8c-222b-41da-be51-6ef0c89143b3,2026-10-24,exclude,,,,54b1a362-d330-4a56-90f3-d152034cee00,https://www.deseret.com/sports/2026/10/24/high-school-girls-soccer-2a-state-championship/,Conflicting duplicate reverses the confirmed 1–0 Waterford title win

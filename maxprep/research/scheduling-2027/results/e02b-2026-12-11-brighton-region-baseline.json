@@ -1,0 +1,276 @@
+{
+  "run": "E02b-2026-12-11-brighton-region-baseline-v1",
+  "scorer": {
+    "source": "51254fd",
+    "params": {
+      "cap": 4.0,
+      "ridge": 1.0,
+      "result_bonus": 10.0,
+      "pk_margin": 1.0,
+      "home_adv": 0.0
+    },
+    "scale": [
+      1.366,
+      0.238
+    ]
+  },
+  "inputs_sha256": {
+    "research/scheduling-2027/data/e02b_brighton_region_inputs.json": "dff8136522ccd0210bb8f8448738f5766ade6ac2cac46a4b624c8f81c680f952",
+    "research/scheduling-2027/data/e01_2026_matches.csv": "bef314c24a51656fa6f83b23911105e856b37eca4c745e7ca2f4705caf1bda94",
+    "research/scheduling-2027/data/e01_2026_teams.csv": "ebbde05dd2999ba57d9789817dab83b0c3dcefd4e88a14ac1c76313a2bae5d1e",
+    "research/scheduling-2027/data/e01_2026_graph_manifest.json": "ee8060a18ef6bbd274ad51122a222ab0f5b3dd43b64ec5c96abf2a78f691996c",
+    "research/scheduling-2027/data/uhsaa_2026_gsoccer_selection.csv": "b067315bedb718e85c37d060d5f40449dcf6ad6e315c2210e0f77640c476a3b2",
+    "deClaude/mp_rating.py": "44380dd38b9e7ba9992fab554bab29cc8e5b92d91e17146f772168be4fe1175b"
+  },
+  "actual_2026_brighton_reference": {
+    "brighton_games": 17,
+    "brighton_record": "13-4-0",
+    "region_games": 12,
+    "region_record": "8-4-0",
+    "brighton_rating": 14.8853,
+    "mean_overall_opp_rating": 6.1849,
+    "mean_region_opp_rating": 8.3491
+  },
+  "venue_slot_controls": {
+    "latest-departing-region-slots": {
+      "removed_for_capacity": [
+        {
+          "date": "2026-09-29",
+          "home": "Hillcrest",
+          "away": "Cyprus",
+          "home_score": 6,
+          "away_score": 0
+        },
+        {
+          "date": "2026-10-05",
+          "home": "Park City",
+          "away": "Jordan",
+          "home_score": 8,
+          "away_score": 0
+        },
+        {
+          "date": "2026-10-01",
+          "home": "Highland",
+          "away": "Park City",
+          "home_score": 1,
+          "away_score": 4
+        }
+      ],
+      "scenarios": {
+        "win_margin_+1": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.1738,
+            "mean_overall_opp_rating": 6.3177,
+            "mean_region_opp_rating": 7.8078
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.1625,
+            "mean_overall_opp_rating": 5.9798,
+            "mean_region_opp_rating": 7.6632
+          },
+          "draft_minus_old_rating": -1.0113,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.0431,
+            "mean_overall_opp_rating": 5.8519,
+            "mean_region_opp_rating": 7.479
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1194
+        },
+        "win_margin_+2": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.3214,
+            "mean_overall_opp_rating": 6.3039,
+            "mean_region_opp_rating": 7.7862
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.5164,
+            "mean_overall_opp_rating": 5.9688,
+            "mean_region_opp_rating": 7.6401
+          },
+          "draft_minus_old_rating": -0.805,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.3917,
+            "mean_overall_opp_rating": 5.8351,
+            "mean_region_opp_rating": 7.4476
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1247
+        },
+        "win_margin_+4": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.6167,
+            "mean_overall_opp_rating": 6.2762,
+            "mean_region_opp_rating": 7.7429
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 18.2244,
+            "mean_overall_opp_rating": 5.9467,
+            "mean_region_opp_rating": 7.594
+          },
+          "draft_minus_old_rating": -0.3923,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 18.0888,
+            "mean_overall_opp_rating": 5.8014,
+            "mean_region_opp_rating": 7.3847
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1356
+        }
+      }
+    },
+    "earliest-departing-region-slots": {
+      "removed_for_capacity": [
+        {
+          "date": "2026-08-20",
+          "home": "Hillcrest",
+          "away": "Taylorsville",
+          "home_score": 4,
+          "away_score": 1
+        },
+        {
+          "date": "2026-08-20",
+          "home": "Park City",
+          "away": "Highland",
+          "home_score": 8,
+          "away_score": 0
+        },
+        {
+          "date": "2026-08-17",
+          "home": "Jordan",
+          "away": "Park City",
+          "home_score": 0,
+          "away_score": 7
+        }
+      ],
+      "scenarios": {
+        "win_margin_+1": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.1017,
+            "mean_overall_opp_rating": 6.2411,
+            "mean_region_opp_rating": 7.7693
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.1686,
+            "mean_overall_opp_rating": 5.9864,
+            "mean_region_opp_rating": 7.7485
+          },
+          "draft_minus_old_rating": -0.9331,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.0489,
+            "mean_overall_opp_rating": 5.8581,
+            "mean_region_opp_rating": 7.5635
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1197
+        },
+        "win_margin_+2": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.2493,
+            "mean_overall_opp_rating": 6.2272,
+            "mean_region_opp_rating": 7.7477
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.5226,
+            "mean_overall_opp_rating": 5.9753,
+            "mean_region_opp_rating": 7.7256
+          },
+          "draft_minus_old_rating": -0.7267,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 17.3974,
+            "mean_overall_opp_rating": 5.8412,
+            "mean_region_opp_rating": 7.5323
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1252
+        },
+        "win_margin_+4": {
+          "old_region_6_10_2_oly_alta_losses": {
+            "brighton_games": 16,
+            "brighton_record": "14-2-0",
+            "region_games": 12,
+            "region_record": "10-2-0",
+            "brighton_rating": 18.5445,
+            "mean_overall_opp_rating": 6.1994,
+            "mean_region_opp_rating": 7.7044
+          },
+          "draft_region_5_8_2_oly_alta_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 18.2304,
+            "mean_overall_opp_rating": 5.9531,
+            "mean_region_opp_rating": 7.6799
+          },
+          "draft_minus_old_rating": -0.3141,
+          "draft_region_5_8_2_oly_pc_losses": {
+            "brighton_games": 14,
+            "brighton_record": "12-2-0",
+            "region_games": 10,
+            "region_record": "8-2-0",
+            "brighton_rating": 18.0943,
+            "mean_overall_opp_rating": 5.8074,
+            "mean_region_opp_rating": 7.4697
+          },
+          "draft_oly_pc_minus_oly_alta": -0.1361
+        }
+      }
+    }
+  }
+}

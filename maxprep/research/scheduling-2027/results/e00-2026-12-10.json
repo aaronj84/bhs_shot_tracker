@@ -1,0 +1,1079 @@
+{
+  "brighton_sept_cut_score_sensitivity_not_a_forecast": {
+    "bethel_balanced_schedule_win_pct": {
+      "baseline_brighton_rank_in_matched_pool": 12,
+      "baseline_brighton_rating": 0.83093,
+      "baseline_hillcrest_rating": 0.39432,
+      "deltas_vs_observed_graph": {
+        "admit_cyprus_4_0_once": {
+          "brighton_rank_places_gained": -1,
+          "brighton_rating": -0.00368
+        },
+        "admit_cyprus_8_0_once": {
+          "brighton_rank_places_gained": -1,
+          "brighton_rating": -0.00368
+        },
+        "remove_hillcrest_win": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": 0.00306
+        },
+        "replace_with_1_2_lone_peak_loss": {
+          "brighton_rank_places_gained": -1,
+          "brighton_rating": -0.00753
+        },
+        "replace_with_4_0_hillcrest_win": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": 0.0
+        },
+        "replace_with_5_0_hillcrest_win": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": 0.0
+        }
+      }
+    },
+    "freeman_rtg": {
+      "baseline_brighton_rank_in_matched_pool": 9,
+      "baseline_brighton_rating": 14.40257,
+      "baseline_hillcrest_rating": -1.91237,
+      "deltas_vs_observed_graph": {
+        "admit_cyprus_4_0_once": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": -0.05015
+        },
+        "admit_cyprus_8_0_once": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": -0.05015
+        },
+        "remove_hillcrest_win": {
+          "brighton_rank_places_gained": -1,
+          "brighton_rating": -0.32137
+        },
+        "replace_with_1_2_lone_peak_loss": {
+          "brighton_rank_places_gained": -2,
+          "brighton_rating": -1.39185
+        },
+        "replace_with_4_0_hillcrest_win": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": 0.0
+        },
+        "replace_with_5_0_hillcrest_win": {
+          "brighton_rank_places_gained": 0,
+          "brighton_rating": 0.0
+        }
+      }
+    }
+  },
+  "coverage": {
+    "deleted_flag": 1,
+    "duplicate_contest_ids": 0,
+    "duplicate_day_and_team_id_pairs": 0,
+    "first_listed": "2026-08-03",
+    "forfeit_flag": 0,
+    "ids_absent_from_team_metadata": [],
+    "ids_with_multiple_display_names": [],
+    "last_listed": "2026-10-03",
+    "last_rated": "2026-10-03",
+    "level_without_pk": [
+      "2026-08-12: Galena\u2013Stansbury"
+    ],
+    "listed": 908,
+    "missing_classification": [
+      "Bishop Manogue",
+      "Brighton",
+      "Galena",
+      "Meridian",
+      "Pine View",
+      "Pleasant Grove",
+      "Spanish Springs"
+    ],
+    "missing_either_score": 9,
+    "neutral_flag": 0,
+    "num_missing_region": 7,
+    "rated": 898,
+    "rated_graph_component_sizes": [
+      117
+    ],
+    "rows_missing_team_id": 0,
+    "shootouts_rated": 44,
+    "short_graph_histories": {
+      "Bishop Manogue": 1,
+      "Galena": 1,
+      "Meridian": 2,
+      "Spanish Springs": 1
+    },
+    "team_metadata_rows": 117
+  },
+  "csv_scored": 899,
+  "input_sha256": {
+    "data/ut_girls_rankings_2026-09-13.csv": "1aab31353fd0e5a7924d0931f7b92ea14e7517fe395daf8e2575af8c5521fb15",
+    "data/ut_girls_soccer_2026.csv": "b588b45e20e780fb641fe3994744d46cb78db02bb666ece7a6a2a0be757c5e46",
+    "data/ut_girls_soccer_2026_teams.csv": "1c32be0ee725584de783f64647ed3f83d8912fdd51d37402e0a29bd0131ea57c",
+    "deClaude/mp_bethel.py": "3445963e618de99a408e2743411fa93ec0e6e34aefea4cdfbaaa8338c429dcb1",
+    "deClaude/mp_rating.py": "44380dd38b9e7ba9992fab554bab29cc8e5b92d91e17146f772168be4fe1175b",
+    "research/scheduling-2027/data/mp_5a_2026-10-07_transcript.csv": "9122941ca7aa6a76e1c987f266a368aef65e26b857b1f563892361043181616e"
+  },
+  "oct7_5a_transcription": {
+    "fixed_freeman_brighton_model_minus_published": -0.1811,
+    "fixed_freeman_rmse": 0.1451,
+    "game_cutoff_inclusive": "2026-10-05",
+    "largest_fixed_freeman_residuals": {
+      "Alta": -0.336,
+      "Box Elder": -0.209,
+      "Payson": 0.234,
+      "Viewmont": -0.284,
+      "Woods Cross": -0.24
+    },
+    "models": {
+      "bethel_result_dominant_log_strength": {
+        "affine_refit_rmse_in_sample": 2.4564,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9664,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "bradley_terry_map": {
+        "affine_refit_rmse_in_sample": 2.693,
+        "brighton_rank_in_matched_pool": 6,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9644,
+        "top16_matched_overlap": 14,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Box Elder",
+          "Olympus"
+        ]
+      },
+      "freeman_bonus6_only": {
+        "affine_refit_rmse_in_sample": 0.2081,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9965,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "freeman_cap5_only": {
+        "affine_refit_rmse_in_sample": 0.0898,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9995,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "freeman_no_bonus": {
+        "affine_refit_rmse_in_sample": 1.1896,
+        "brighton_rank_in_matched_pool": 3,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9783,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Olympus",
+          "Brighton",
+          "Maple Mountain"
+        ]
+      },
+      "freeman_pk_mislabeled_as_draws": {
+        "affine_refit_rmse_in_sample": 0.8847,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9881,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "freeman_pk_win_zero_margin": {
+        "affine_refit_rmse_in_sample": 0.1691,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9995,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "freeman_shipped": {
+        "affine_refit_rmse_in_sample": 0.1415,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9995,
+        "top16_matched_overlap": 16,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Olympus",
+          "Brighton"
+        ]
+      },
+      "rpi_baseline_45_45_10": {
+        "affine_refit_rmse_in_sample": 3.6323,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.9026,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Bountiful",
+          "Maple Mountain",
+          "Box Elder",
+          "Brighton"
+        ]
+      },
+      "win_pct": {
+        "affine_refit_rmse_in_sample": 5.4181,
+        "brighton_rank_in_matched_pool": 4,
+        "matched": 23,
+        "spearman_rating_ties_averaged": 0.7475,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Box Elder",
+          "Bonneville",
+          "Bountiful",
+          "Brighton"
+        ]
+      }
+    },
+    "rated": 898,
+    "record_differences": {},
+    "record_match_count": 23,
+    "shootouts_rated": 44,
+    "target_rows": 23,
+    "unmatched_target_names": []
+  },
+  "parameters_freeman": {
+    "cap": 4.0,
+    "home_adv": 0.0,
+    "pk_margin": 1.0,
+    "result_bonus": 10.0,
+    "ridge": 1.0
+  },
+  "run": "E00-2026-12-10-recovery-v1",
+  "scale_freeman": [
+    1.366,
+    0.238
+  ],
+  "sept13_statewide": {
+    "fixed_freeman_brighton_model_minus_published": 0.247,
+    "fixed_freeman_rmse": 1.1837,
+    "game_cutoff_inclusive": "2026-09-12",
+    "largest_fixed_freeman_residuals": {
+      "Alta": 2.253,
+      "Copper Hills": 2.433,
+      "Granger": -3.015,
+      "Rowland Hall": -3.439,
+      "Stansbury": -2.614
+    },
+    "models": {
+      "bethel_result_dominant_log_strength": {
+        "affine_refit_rmse_in_sample": 4.2598,
+        "brighton_rank_in_matched_pool": 13,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9175,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Davis",
+          "Crimson Cliffs",
+          "Lone Peak"
+        ]
+      },
+      "bradley_terry_map": {
+        "affine_refit_rmse_in_sample": 3.013,
+        "brighton_rank_in_matched_pool": 13,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9582,
+        "top16_matched_overlap": 14,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Crimson Cliffs",
+          "Park City",
+          "Davis"
+        ]
+      },
+      "freeman_bonus6_only": {
+        "affine_refit_rmse_in_sample": 1.157,
+        "brighton_rank_in_matched_pool": 9,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9921,
+        "top16_matched_overlap": 14,
+        "top4_matched_order": [
+          "Davis",
+          "Crimson Cliffs",
+          "Lone Peak",
+          "Green Canyon"
+        ]
+      },
+      "freeman_cap5_only": {
+        "affine_refit_rmse_in_sample": 1.1335,
+        "brighton_rank_in_matched_pool": 10,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9921,
+        "top16_matched_overlap": 14,
+        "top4_matched_order": [
+          "Davis",
+          "Lone Peak",
+          "Crimson Cliffs",
+          "Green Canyon"
+        ]
+      },
+      "freeman_no_bonus": {
+        "affine_refit_rmse_in_sample": 2.1165,
+        "brighton_rank_in_matched_pool": 3,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.976,
+        "top16_matched_overlap": 12,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Olympus",
+          "Brighton",
+          "Davis"
+        ]
+      },
+      "freeman_pk_mislabeled_as_draws": {
+        "affine_refit_rmse_in_sample": 1.383,
+        "brighton_rank_in_matched_pool": 9,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9901,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Lone Peak"
+        ]
+      },
+      "freeman_pk_win_zero_margin": {
+        "affine_refit_rmse_in_sample": 1.1186,
+        "brighton_rank_in_matched_pool": 10,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.993,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Davis",
+          "Crimson Cliffs",
+          "Lone Peak",
+          "Green Canyon"
+        ]
+      },
+      "freeman_shipped": {
+        "affine_refit_rmse_in_sample": 1.1215,
+        "brighton_rank_in_matched_pool": 10,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9928,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Davis",
+          "Crimson Cliffs",
+          "Lone Peak",
+          "Green Canyon"
+        ]
+      },
+      "rpi_baseline_45_45_10": {
+        "affine_refit_rmse_in_sample": 3.2274,
+        "brighton_rank_in_matched_pool": 14,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9474,
+        "top16_matched_overlap": 12,
+        "top4_matched_order": [
+          "Lone Peak",
+          "Crimson Cliffs",
+          "Green Canyon",
+          "Park City"
+        ]
+      },
+      "win_pct": {
+        "affine_refit_rmse_in_sample": 5.3501,
+        "brighton_rank_in_matched_pool": 10,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.8531,
+        "top16_matched_overlap": 11,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Manti",
+          "Box Elder",
+          "Crimson Cliffs"
+        ]
+      }
+    },
+    "rated": 589,
+    "record_differences": {
+      "Alta": {
+        "graph": "3-8-0",
+        "published": "2-8-0"
+      },
+      "American Fork": {
+        "graph": "8-3-0",
+        "published": "8-2-0"
+      },
+      "American Heritage": {
+        "graph": "6-3-0",
+        "published": "5-3-0"
+      },
+      "American Leadership Academy": {
+        "graph": "7-2-0",
+        "published": "6-2-0"
+      },
+      "American Prep WV": {
+        "graph": "1-6-0",
+        "published": "1-5-0"
+      },
+      "Bear River": {
+        "graph": "2-9-0",
+        "published": "1-9-0"
+      },
+      "Beaver": {
+        "graph": "6-5-0",
+        "published": "5-5-0"
+      },
+      "Ben Lomond": {
+        "graph": "5-3-0",
+        "published": "5-2-0"
+      },
+      "Bingham": {
+        "graph": "7-3-0",
+        "published": "7-2-0"
+      },
+      "Bonneville": {
+        "graph": "9-3-0",
+        "published": "9-2-0"
+      },
+      "Bountiful": {
+        "graph": "8-3-0",
+        "published": "7-3-0"
+      },
+      "Box Elder": {
+        "graph": "11-1-0",
+        "published": "10-1-0"
+      },
+      "Brighton": {
+        "graph": "8-2-0",
+        "published": "9-2-0"
+      },
+      "Canyon View": {
+        "graph": "7-5-0",
+        "published": "6-5-0"
+      },
+      "Carbon": {
+        "graph": "7-4-0",
+        "published": "6-4-0"
+      },
+      "Cedar": {
+        "graph": "3-6-0",
+        "published": "3-5-0"
+      },
+      "Cedar Valley": {
+        "graph": "8-3-0",
+        "published": "7-3-0"
+      },
+      "Clearfield": {
+        "graph": "3-9-0",
+        "published": "3-8-0"
+      },
+      "Copper Hills": {
+        "graph": "5-6-0",
+        "published": "4-6-0"
+      },
+      "Corner Canyon": {
+        "graph": "6-5-0",
+        "published": "6-4-0"
+      },
+      "Cottonwood": {
+        "graph": "0-6-0",
+        "published": "0-5-0"
+      },
+      "Crimson Cliffs": {
+        "graph": "10-1-0",
+        "published": "9-1-0"
+      },
+      "Cyprus": {
+        "graph": "7-4-0",
+        "published": "5-5-0"
+      },
+      "Davis": {
+        "graph": "9-1-0",
+        "published": "8-1-0"
+      },
+      "Deer Creek": {
+        "graph": "2-9-0",
+        "published": "2-8-0"
+      },
+      "Delta": {
+        "graph": "5-6-0",
+        "published": "3-6-0"
+      },
+      "Deseret Peak": {
+        "graph": "0-10-0",
+        "published": "0-9-0"
+      },
+      "Desert Hills": {
+        "graph": "7-4-0",
+        "published": "6-4-0"
+      },
+      "Dixie": {
+        "graph": "6-4-0",
+        "published": "6-3-0"
+      },
+      "Draper APA": {
+        "graph": "2-5-0",
+        "published": "2-4-0"
+      },
+      "East": {
+        "graph": "9-2-0",
+        "published": "8-2-0"
+      },
+      "Enterprise": {
+        "graph": "7-4-0",
+        "published": "6-3-0"
+      },
+      "Farmington": {
+        "graph": "7-4-0",
+        "published": "6-4-0"
+      },
+      "Fremont": {
+        "graph": "3-9-0",
+        "published": "2-9-0"
+      },
+      "Grand County": {
+        "graph": "7-3-0",
+        "published": "6-3-0"
+      },
+      "Granger": {
+        "graph": "4-7-0",
+        "published": "4-5-0"
+      },
+      "Grantsville": {
+        "graph": "4-7-0",
+        "published": "4-6-0"
+      },
+      "Gunnison Valley": {
+        "graph": "2-7-0",
+        "published": "2-6-0"
+      },
+      "Herriman": {
+        "graph": "6-5-0",
+        "published": "5-5-0"
+      },
+      "Highland": {
+        "graph": "4-5-0",
+        "published": "3-5-0"
+      },
+      "Hillcrest": {
+        "graph": "8-4-0",
+        "published": "7-4-0"
+      },
+      "Hunter": {
+        "graph": "0-10-0",
+        "published": "0-9-0"
+      },
+      "Hurricane": {
+        "graph": "1-9-0",
+        "published": "1-8-0"
+      },
+      "Jordan": {
+        "graph": "3-6-0",
+        "published": "3-5-0"
+      },
+      "Juab": {
+        "graph": "4-7-0",
+        "published": "4-6-0"
+      },
+      "Juan Diego Catholic": {
+        "graph": "3-8-0",
+        "published": "3-7-0"
+      },
+      "Judge Memorial Catholic": {
+        "graph": "6-3-0",
+        "published": "5-3-0"
+      },
+      "Kearns": {
+        "graph": "7-5-0",
+        "published": "6-5-0"
+      },
+      "Layton": {
+        "graph": "5-6-0",
+        "published": "5-5-0"
+      },
+      "Lehi": {
+        "graph": "8-5-0",
+        "published": "7-5-0"
+      },
+      "Lone Peak": {
+        "graph": "9-3-0",
+        "published": "8-3-0"
+      },
+      "Maeser Prep Academy": {
+        "graph": "8-2-0",
+        "published": "7-2-0"
+      },
+      "Manti": {
+        "graph": "12-1-0",
+        "published": "11-1-0"
+      },
+      "Maple Mountain": {
+        "graph": "8-3-0",
+        "published": "7-3-0"
+      },
+      "Millard": {
+        "graph": "4-6-0",
+        "published": "3-4-0"
+      },
+      "Morgan": {
+        "graph": "4-5-0",
+        "published": "3-5-0"
+      },
+      "Mountain Crest": {
+        "graph": "7-4-0",
+        "published": "6-4-0"
+      },
+      "Mountain Ridge": {
+        "graph": "6-5-0",
+        "published": "5-5-0"
+      },
+      "Mountain View": {
+        "graph": "10-2-0",
+        "published": "9-2-0"
+      },
+      "Murray": {
+        "graph": "5-6-0",
+        "published": "5-5-0"
+      },
+      "North Sanpete": {
+        "graph": "2-5-0",
+        "published": "2-4-0"
+      },
+      "North Summit": {
+        "graph": "1-6-0",
+        "published": "1-5-0"
+      },
+      "Northridge": {
+        "graph": "3-9-0",
+        "published": "2-9-0"
+      },
+      "Ogden": {
+        "graph": "6-6-0",
+        "published": "5-6-0"
+      },
+      "Olympus": {
+        "graph": "8-2-0",
+        "published": "7-2-0"
+      },
+      "Orem": {
+        "graph": "5-7-0",
+        "published": "4-7-0"
+      },
+      "Park City": {
+        "graph": "10-1-0",
+        "published": "9-1-0"
+      },
+      "Parowan": {
+        "graph": "3-8-0",
+        "published": "3-7-0"
+      },
+      "Payson": {
+        "graph": "4-8-0",
+        "published": "4-7-0"
+      },
+      "Providence Hall": {
+        "graph": "2-4-0",
+        "published": "2-3-0"
+      },
+      "Provo": {
+        "graph": "5-7-0",
+        "published": "4-7-0"
+      },
+      "Richfield": {
+        "graph": "10-2-0",
+        "published": "9-2-0"
+      },
+      "Riverton": {
+        "graph": "6-5-0",
+        "published": "6-4-0"
+      },
+      "Rowland Hall": {
+        "graph": "2-3-0",
+        "published": "3-2-0"
+      },
+      "Roy": {
+        "graph": "2-11-0",
+        "published": "2-10-0"
+      },
+      "Salem Hills": {
+        "graph": "8-4-0",
+        "published": "8-3-0"
+      },
+      "Salt Lake Academy": {
+        "graph": "2-8-0",
+        "published": "2-7-0"
+      },
+      "San Juan": {
+        "graph": "5-6-0",
+        "published": "5-5-0"
+      },
+      "Sky View": {
+        "graph": "6-5-0",
+        "published": "6-4-0"
+      },
+      "Skyline": {
+        "graph": "4-6-0",
+        "published": "4-5-0"
+      },
+      "Snow Canyon": {
+        "graph": "7-3-0",
+        "published": "6-3-0"
+      },
+      "South Sevier": {
+        "graph": "2-7-0",
+        "published": "3-7-0"
+      },
+      "South Summit": {
+        "graph": "3-4-0",
+        "published": "2-4-0"
+      },
+      "Spanish Fork": {
+        "graph": "6-5-0",
+        "published": "5-5-0"
+      },
+      "Springville": {
+        "graph": "4-7-0",
+        "published": "4-6-0"
+      },
+      "Summit Academy": {
+        "graph": "1-10-0",
+        "published": "1-8-0"
+      },
+      "Syracuse": {
+        "graph": "7-5-0",
+        "published": "6-5-0"
+      },
+      "Taylorsville": {
+        "graph": "4-8-0",
+        "published": "3-8-0"
+      },
+      "Timpanogos": {
+        "graph": "8-3-0",
+        "published": "6-3-0"
+      },
+      "Timpview": {
+        "graph": "7-4-0",
+        "published": "6-4-0"
+      },
+      "Uintah": {
+        "graph": "7-4-0",
+        "published": "7-3-0"
+      },
+      "Union": {
+        "graph": "7-3-0",
+        "published": "7-2-0"
+      },
+      "Viewmont": {
+        "graph": "7-5-0",
+        "published": "7-4-0"
+      },
+      "Wasatch": {
+        "graph": "8-4-0",
+        "published": "8-3-0"
+      },
+      "Waterford": {
+        "graph": "5-4-0",
+        "published": "4-4-0"
+      },
+      "Weber": {
+        "graph": "6-6-0",
+        "published": "6-5-0"
+      },
+      "West": {
+        "graph": "4-8-0",
+        "published": "3-7-0"
+      },
+      "West Field": {
+        "graph": "6-6-0",
+        "published": "6-5-0"
+      },
+      "West Jordan": {
+        "graph": "2-7-0",
+        "published": "2-5-0"
+      },
+      "Westlake": {
+        "graph": "2-7-0",
+        "published": "2-6-0"
+      },
+      "Woods Cross": {
+        "graph": "4-5-0",
+        "published": "4-4-0"
+      }
+    },
+    "record_match_count": 10,
+    "shootouts_rated": 29,
+    "target_rows": 113,
+    "unmatched_target_names": [
+      "Utah Military Academy - Camp Williams",
+      "Utah Military Academy - Hill Field"
+    ]
+  },
+  "sept13_statewide_record_aligned": {
+    "fixed_freeman_brighton_model_minus_published": -0.1474,
+    "fixed_freeman_rmse": 0.4936,
+    "game_cutoff_inclusive": "2026-09-09",
+    "largest_fixed_freeman_residuals": {
+      "Delta": 1.262,
+      "Deseret Peak": -1.312,
+      "Granger": -1.552,
+      "Stansbury": -2.845,
+      "West": 1.49
+    },
+    "models": {
+      "bethel_result_dominant_log_strength": {
+        "affine_refit_rmse_in_sample": 4.1417,
+        "brighton_rank_in_matched_pool": 12,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9231,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Davis",
+          "Crimson Cliffs",
+          "Lone Peak"
+        ]
+      },
+      "bradley_terry_map": {
+        "affine_refit_rmse_in_sample": 3.139,
+        "brighton_rank_in_matched_pool": 11,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9566,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Crimson Cliffs",
+          "Park City",
+          "Davis"
+        ]
+      },
+      "freeman_bonus6_only": {
+        "affine_refit_rmse_in_sample": 0.506,
+        "brighton_rank_in_matched_pool": 8,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9986,
+        "top16_matched_overlap": 14,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Lone Peak"
+        ]
+      },
+      "freeman_cap5_only": {
+        "affine_refit_rmse_in_sample": 0.4452,
+        "brighton_rank_in_matched_pool": 8,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9989,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Park City"
+        ]
+      },
+      "freeman_no_bonus": {
+        "affine_refit_rmse_in_sample": 1.8405,
+        "brighton_rank_in_matched_pool": 5,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9839,
+        "top16_matched_overlap": 12,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Olympus",
+          "Davis",
+          "Crimson Cliffs"
+        ]
+      },
+      "freeman_pk_mislabeled_as_draws": {
+        "affine_refit_rmse_in_sample": 1.0136,
+        "brighton_rank_in_matched_pool": 7,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9942,
+        "top16_matched_overlap": 13,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Lone Peak"
+        ]
+      },
+      "freeman_pk_win_zero_margin": {
+        "affine_refit_rmse_in_sample": 0.4926,
+        "brighton_rank_in_matched_pool": 9,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9988,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Lone Peak"
+        ]
+      },
+      "freeman_shipped": {
+        "affine_refit_rmse_in_sample": 0.4874,
+        "brighton_rank_in_matched_pool": 9,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.9988,
+        "top16_matched_overlap": 15,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Davis",
+          "Green Canyon",
+          "Lone Peak"
+        ]
+      },
+      "rpi_baseline_45_45_10": {
+        "affine_refit_rmse_in_sample": 3.1712,
+        "brighton_rank_in_matched_pool": 12,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.95,
+        "top16_matched_overlap": 12,
+        "top4_matched_order": [
+          "Crimson Cliffs",
+          "Park City",
+          "Davis",
+          "Lone Peak"
+        ]
+      },
+      "win_pct": {
+        "affine_refit_rmse_in_sample": 5.4404,
+        "brighton_rank_in_matched_pool": 11,
+        "matched": 111,
+        "spearman_rating_ties_averaged": 0.85,
+        "top16_matched_overlap": 10,
+        "top4_matched_order": [
+          "Green Canyon",
+          "Manti",
+          "Box Elder",
+          "Crimson Cliffs"
+        ]
+      }
+    },
+    "rated": 539,
+    "record_differences": {
+      "Bear River": {
+        "graph": "2-9-0",
+        "published": "1-9-0"
+      },
+      "Brighton": {
+        "graph": "8-2-0",
+        "published": "9-2-0"
+      },
+      "Cyprus": {
+        "graph": "6-4-0",
+        "published": "5-5-0"
+      },
+      "Delta": {
+        "graph": "4-6-0",
+        "published": "3-6-0"
+      },
+      "Deseret Peak": {
+        "graph": "0-10-0",
+        "published": "0-9-0"
+      },
+      "Granger": {
+        "graph": "4-6-0",
+        "published": "4-5-0"
+      },
+      "Millard": {
+        "graph": "4-5-0",
+        "published": "3-4-0"
+      },
+      "Parowan": {
+        "graph": "3-8-0",
+        "published": "3-7-0"
+      },
+      "Rowland Hall": {
+        "graph": "2-2-0",
+        "published": "3-2-0"
+      },
+      "South Sevier": {
+        "graph": "2-7-0",
+        "published": "3-7-0"
+      },
+      "St. Joseph": {
+        "graph": "3-4-0",
+        "published": "3-5-0"
+      },
+      "Summit Academy": {
+        "graph": "1-9-0",
+        "published": "1-8-0"
+      },
+      "Timpanogos": {
+        "graph": "7-3-0",
+        "published": "6-3-0"
+      },
+      "West": {
+        "graph": "4-7-0",
+        "published": "3-7-0"
+      },
+      "West Jordan": {
+        "graph": "2-6-0",
+        "published": "2-5-0"
+      }
+    },
+    "record_match_count": 96,
+    "shootouts_rated": 27,
+    "target_rows": 113,
+    "unmatched_target_names": [
+      "Utah Military Academy - Camp Williams",
+      "Utah Military Academy - Hill Field"
+    ]
+  },
+  "sept_record_cutoff_sweep": {
+    "2026-09-07": {
+      "matched_names": 111,
+      "matching_records": 32
+    },
+    "2026-09-08": {
+      "matched_names": 111,
+      "matching_records": 94
+    },
+    "2026-09-09": {
+      "matched_names": 111,
+      "matching_records": 96
+    },
+    "2026-09-10": {
+      "matched_names": 111,
+      "matching_records": 13
+    },
+    "2026-09-11": {
+      "matched_names": 111,
+      "matching_records": 11
+    },
+    "2026-09-12": {
+      "matched_names": 111,
+      "matching_records": 10
+    },
+    "2026-09-13": {
+      "matched_names": 111,
+      "matching_records": 10
+    }
+  }
+}
