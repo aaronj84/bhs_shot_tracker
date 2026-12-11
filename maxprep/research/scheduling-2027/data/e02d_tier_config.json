@@ -1,0 +1,74 @@
+{
+  "version": "E02d-2026-12-11-fit-tiers-v1",
+  "description": "Configurable E02d opponent letter-grade cutoffs and provisional nine-tier overall fit rules.",
+  "letter_grade_cutoffs": {
+    "char2_big_win_delta_desc": [0.55, 0.30, 0.10, -0.05, -0.25],
+    "char3_p_win_desc": [0.95, 0.85, 0.70, 0.55, 0.40],
+    "char4_downside_risk_asc": [0.05, 0.15, 0.35, 0.65, 1.00]
+  },
+  "provisional_tiers": [
+    {
+      "tier": 1,
+      "name": "Preferred Scheduling Target",
+      "rule_text": "P >= 0.90 AND R >= 0.25 AND D <= 0.15",
+      "min_p": 0.90,
+      "min_r": 0.25,
+      "max_d": 0.15
+    },
+    {
+      "tier": 2,
+      "name": "Aggressive Sweet Spot",
+      "rule_text": "P >= 0.85 AND R >= 0.25 AND D <= 0.25",
+      "min_p": 0.85,
+      "min_r": 0.25,
+      "max_d": 0.25
+    },
+    {
+      "tier": 3,
+      "name": "Confidence & Development",
+      "rule_text": "P >= 0.95 AND R >= 0.10 AND D <= 0.05",
+      "min_p": 0.95,
+      "min_r": 0.10,
+      "max_d": 0.05
+    },
+    {
+      "tier": 4,
+      "name": "Productive Competitive Test",
+      "rule_text": "P >= 0.70 AND R >= 0.20 AND D <= 0.40",
+      "min_p": 0.70,
+      "min_r": 0.20,
+      "max_d": 0.40
+    },
+    {
+      "tier": 5,
+      "name": "Rating-Neutral Developmental",
+      "rule_text": "P >= 0.95 AND R >= 0.00",
+      "min_p": 0.95,
+      "min_r": 0.00
+    },
+    {
+      "tier": 6,
+      "name": "Challenging Competitive Test",
+      "rule_text": "P >= 0.40 AND R >= 0.00",
+      "min_p": 0.40,
+      "min_r": 0.00
+    },
+    {
+      "tier": 7,
+      "name": "Elite Stretch / Competitive Risk",
+      "rule_text": "P < 0.85",
+      "max_p_exclusive": 0.85
+    },
+    {
+      "tier": 8,
+      "name": "Moderate Rating Sacrifice",
+      "rule_text": "R >= -0.25",
+      "min_r": -0.25
+    },
+    {
+      "tier": 9,
+      "name": "Avoid Scheduling",
+      "rule_text": "All remaining opponents"
+    }
+  ]
+}
