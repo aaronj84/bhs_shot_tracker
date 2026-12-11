@@ -1,0 +1,105 @@
+{
+  "later_games_by_cutoff": {
+    "2026-09-09": {
+      "models": {
+        "early_margin_goal_scale": {
+          "brighton_rank_before_and_after": [
+            5,
+            4
+          ],
+          "brighton_rating_after": 4.22321,
+          "brighton_rating_before": 4.15742,
+          "brighton_rating_change": 0.06579,
+          "matched_teams": 111
+        },
+        "shipped_freeman_rating_points": {
+          "brighton_rank_before_and_after": [
+            9,
+            9
+          ],
+          "brighton_rating_after": 14.35242,
+          "brighton_rating_before": 14.40257,
+          "brighton_rating_change": -0.05015,
+          "matched_teams": 111
+        }
+      },
+      "rated_games_before_and_after": [
+        539,
+        540
+      ]
+    },
+    "2026-09-12": {
+      "models": {
+        "early_margin_goal_scale": {
+          "brighton_rank_before_and_after": [
+            4,
+            3
+          ],
+          "brighton_rating_after": 4.32325,
+          "brighton_rating_before": 4.27548,
+          "brighton_rating_change": 0.04777,
+          "matched_teams": 111
+        },
+        "shipped_freeman_rating_points": {
+          "brighton_rank_before_and_after": [
+            10,
+            10
+          ],
+          "brighton_rating_after": 14.72449,
+          "brighton_rating_before": 14.79703,
+          "brighton_rating_change": -0.07254,
+          "matched_teams": 111
+        }
+      },
+      "rated_games_before_and_after": [
+        589,
+        590
+      ]
+    }
+  },
+  "later_input_sha256": {
+    "data/ut_girls_rankings_2026-09-13.csv": "1aab31353fd0e5a7924d0931f7b92ea14e7517fe395daf8e2575af8c5521fb15",
+    "data/ut_girls_soccer_2026.csv": "b588b45e20e780fb641fe3994744d46cb78db02bb666ece7a6a2a0be757c5e46",
+    "deClaude/mp_bethel.py": "3445963e618de99a408e2743411fa93ec0e6e34aefea4cdfbaaa8338c429dcb1",
+    "deClaude/mp_rating.py": "44380dd38b9e7ba9992fab554bab29cc8e5b92d91e17146f772168be4fe1175b"
+  },
+  "legacy_games_git_ref": "11721aa008f1763f993b7ca059c0b4c39e5cd5a6:maxprep/data/ut_girls_soccer_2026.csv",
+  "legacy_games_sha256": "e04d1ee3e5ce222e592c94dc35cc8d395c72f2338307fc48aa3676c08b00f153",
+  "legacy_margin_settings": {
+    "cap": 5,
+    "home_advantage": "estimated",
+    "max_iter": 200,
+    "pk_winner": "ignored",
+    "result_bonus": 1,
+    "ridge": 1
+  },
+  "original_games_through_2026-09-12": {
+    "models": {
+      "bethel_balanced_schedule_win_pct": {
+        "brighton_rank_before_and_after": [
+          14,
+          14
+        ],
+        "brighton_rating_after": 0.8226,
+        "brighton_rating_before": 0.82589,
+        "brighton_rating_change": -0.00329,
+        "matched_teams": 111
+      },
+      "early_margin_goal_scale": {
+        "brighton_rank_before_and_after": [
+          5,
+          3
+        ],
+        "brighton_rating_after": 4.31554,
+        "brighton_rating_before": 4.267,
+        "brighton_rating_change": 0.04854,
+        "matched_teams": 111
+      }
+    },
+    "rated_games_before_and_after": [
+      584,
+      585
+    ]
+  },
+  "run": "E00a-2026-12-10-september-lineage-v1"
+}

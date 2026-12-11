@@ -1,0 +1,33 @@
+{
+  "version": "E02a-2026-12-10-local-region-swap-v1",
+  "cutoff_inclusive": "2026-10-09",
+  "utah_contest_cap_scenario": 18,
+  "sources": {
+    "draft": "https://uhsaa.org/realignment/202729/202729AlignDraftAll2nd.pdf",
+    "Cyprus": "https://www.maxpreps.com/ut/magna/cyprus-pirates/soccer/girls/26-27/schedule/",
+    "Brighton": "https://www.maxpreps.com/ut/salt-lake-city/brighton-bengals/soccer/girls/26-27/schedule/",
+    "Stansbury": "https://www.maxpreps.com/ut/stansbury-park/stansbury-stallions/soccer/girls/26-27/schedule/",
+    "Tooele": "https://www.maxpreps.com/ut/tooele/tooele-buffaloes/soccer/girls/26-27/schedule/"
+  },
+  "cyprus": {
+    "old_region": "5A Region 4",
+    "old_opponents": ["Granger", "Hillcrest", "Hunter", "Kearns", "Taylorsville", "West", "West Jordan"],
+    "observed_old_region_record": "10-4-0",
+    "draft_region": "Region 9",
+    "draft_opponents": ["Granger", "Hunter", "Kearns", "Stansbury", "Tooele"]
+  },
+  "brighton": {
+    "old_region": "5A Region 6",
+    "old_opponents": ["Alta", "Bountiful", "Olympus", "Skyline", "Viewmont", "Woods Cross"],
+    "observed_old_region_record": "8-4-0",
+    "draft_region": "Region 5",
+    "draft_opponents": ["Alta", "Hillcrest", "Olympus", "Park City", "Skyline"]
+  },
+  "incoming_old_region": "4A Region 11",
+  "departing_incoming_region_opponents": ["Bear River", "Deseret Peak", "Green Canyon", "Mountain Crest", "Ridgeline", "Sky View"],
+  "tooele_existing_match": {"date": "2026-08-11", "cyprus_score": 5, "tooele_score": 3},
+  "brighton_existing_match": {"date": "2026-08-13", "brighton_score": 8, "cyprus_score": 0},
+  "reserve_controls": ["latest-departing-region-slots", "earliest-departing-region-slots"],
+  "illustrative_draft_margins_for_cyprus": {"home_stansbury": -1, "away_stansbury": -1, "home_tooele": 2},
+  "focal_brighton_goal_margins": [8, 4, 3, 2, 1, -1]
+}

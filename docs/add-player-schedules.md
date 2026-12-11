@@ -1,5 +1,7 @@
 # Adding Player Club Schedules
 
+**Status:** Do not run the script or the SQL seed yet. First update the Google Sheet `BHS - 2027 - Club - Player Assignments` (see [`club-google-sheets-setup.md`](club-google-sheets-setup.md) and [`club-returning-players.md`](club-returning-players.md)). Return here after that sheet has the club info.
+
 This document describes how to add club schedules for Brighton players to the shot tracker.
 
 ## Players with known club schedules

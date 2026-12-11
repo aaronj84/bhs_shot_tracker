@@ -1,5 +1,7 @@
 # Brighton Club Assignment Tracking List (2027)
 
+**Status:** Hold the database seed. First fill the Google Sheet `BHS - 2027 - Club - Player Assignments` with club info for this list. Come back to `supabase/seed_ari_sam_club_schedules.sql` and the schedule script after that sheet is updated. The cloud-agent notes name the file and columns; they do not include a live Sheet URL.
+
 Players to track in `BHS - 2027 - Club - Player Assignments`.
 
 **Source:** [2026 Team Rosters](https://docs.google.com/document/d/1cRHroHnaY4Vl9zUahX8Ny5pQXv6qOzmSLXGUGjrXIn4/edit?usp=drivesdk) (JV & Varsity, Fresh/Soph Blue, Fresh/Soph Orange).
