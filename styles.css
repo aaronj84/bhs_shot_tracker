@@ -7184,22 +7184,30 @@ body.club-view .app-main {
   white-space: nowrap;
 }
 
-.q-badge-lead {
+.q-badge-lead,
+.q-code.q-badge-lead,
+.q-code-sm.q-badge-lead {
   background: #d1fae5;
   color: #065f46;
 }
 
-.q-badge-hv {
+.q-badge-hv,
+.q-code.q-badge-hv,
+.q-code-sm.q-badge-hv {
   background: #fef3c7;
   color: #92400e;
 }
 
-.q-badge-dev {
+.q-badge-dev,
+.q-code.q-badge-dev,
+.q-code-sm.q-badge-dev {
   background: #dbeafe;
   color: #1e40af;
 }
 
-.q-badge-avoid {
+.q-badge-avoid,
+.q-code.q-badge-avoid,
+.q-code-sm.q-badge-avoid {
   background: #fee2e2;
   color: #991b1b;
 }
@@ -7270,11 +7278,11 @@ body.club-view .app-main {
   border-bottom: 1px solid var(--border);
 }
 
-.q-table th:nth-child(1) { width: 41%; }
-.q-table th:nth-child(2) { width: 17%; }
-.q-table th:nth-child(3) { width: 12%; }
+.q-table th:nth-child(1) { width: 36%; }
+.q-table th:nth-child(2) { width: 16%; }
+.q-table th:nth-child(3) { width: 11%; }
 .q-table th:nth-child(4) { width: 15%; }
-.q-table th:nth-child(5) { width: 15%; }
+.q-table th:nth-child(5) { width: 22%; }
 
 .q-table td {
   padding: 0.48rem 0.35rem;
@@ -7325,5 +7333,77 @@ body.club-view .app-main {
 .is-neg {
   color: var(--incorrect);
   font-weight: 700;
+}
+
+.q-faq {
+  margin-top: 1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+.q-faq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.q-faq-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.q-faq-search {
+  width: 100%;
+  margin-bottom: 0.55rem;
+}
+
+.q-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.q-faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 0.45rem 0.6rem;
+}
+
+.q-faq-item summary {
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.q-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.q-faq-item summary::after {
+  content: "+";
+  font-weight: 800;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.q-faq-item[open] summary::after {
+  content: "−";
+}
+
+.q-faq-item p {
+  margin: 0.45rem 0 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
