@@ -9,11 +9,73 @@
     hideR5: true,
     zoomTR: false,
     search: "",
-    sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "name"
+    sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "mi" | "name"
     selected: "West Field",
+    compare: [],        // up to 4 school names
     faqSearch: "",
     faqOpenAll: false,
   };
+
+  const TIER_NAMES = {
+    1: "Preferred Scheduling Target",
+    2: "Aggressive Sweet Spot",
+    3: "Confidence & Development",
+    4: "Productive Competitive Test",
+    5: "Rating-Neutral Developmental",
+    6: "Challenging Competitive Test",
+    7: "Elite Stretch / Competitive Risk",
+    8: "Moderate Rating Sacrifice",
+    9: "Avoid Scheduling",
+  };
+
+  const CODE_KEY_HTML = `
+    <p>Example: <strong>1BAB5</strong> = tier 1, big-win lift B, winnability A, downside B, draft class 5.</p>
+    <div class="q-key-wrap">
+      <table class="q-key-table">
+        <thead><tr><th>Pos</th><th>What it measures</th><th>Grades (A best → F worst)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Fit tier</strong>: overall fit for our schedule (1 = best, 9 = avoid).</td>
+            <td>1 Preferred Scheduling Target · 2 Aggressive Sweet Spot · 3 Confidence &amp; Development · 4 Productive Competitive Test · 5 Rating-Neutral Developmental · 6 Challenging Competitive Test · 7 Elite Stretch / Competitive Risk · 8 Moderate Rating Sacrifice · 9 Avoid Scheduling</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>Big-win lift</strong>: the rating gain we'd get from a 4-goal win (margin capped at 4).</td>
+            <td>A ≥ +0.55 · B ≥ +0.30 · C ≥ +0.10 · D ≥ −0.05 · E ≥ −0.25 · F below −0.25</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>Winnability</strong>: our calibrated chance to win.</td>
+            <td>A ≥ 95% · B ≥ 85% · C ≥ 70% · D ≥ 55% · E ≥ 40% · F below 40%</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>Downside</strong>: chance of losing × rating points lost in that loss. Lower is safer.</td>
+            <td>A ≤ 0.05 · B ≤ 0.15 · C ≤ 0.35 · D ≤ 0.65 · E ≤ 1.00 · F above 1.00</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>Draft class</strong>: the school's 2027 class digit (6 = 6A, 5 = 5A, 4 = 4A …). A filter tag only; it has no weight in the score.</td>
+            <td>Not graded</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`;
+
+  const TIER_RULES_HTML = `
+    <p>Tiers are checked from 1 to 9 and the first rule that fits wins. W = win odds, R = expected rating gain (E[Δr]), D = downside.</p>
+    <ul class="q-faq-list-plain">
+      <li><strong>1 Preferred:</strong> W ≥ 90%, R ≥ 0.25, D ≤ 0.15</li>
+      <li><strong>2 Aggressive Sweet Spot:</strong> W ≥ 85%, R ≥ 0.25, D ≤ 0.25</li>
+      <li><strong>3 Confidence &amp; Development:</strong> W ≥ 95%, R ≥ 0.10, D ≤ 0.05</li>
+      <li><strong>4 Productive Test:</strong> W ≥ 70%, R ≥ 0.20, D ≤ 0.40</li>
+      <li><strong>5 Rating-Neutral Developmental:</strong> W ≥ 95%, R ≥ 0</li>
+      <li><strong>6 Challenging Test:</strong> W ≥ 40%, R ≥ 0</li>
+      <li><strong>7 Elite Stretch / Competitive Risk:</strong> win odds under 85% that didn't fit 1–6</li>
+      <li><strong>8 Moderate Rating Sacrifice:</strong> R ≥ −0.25</li>
+      <li><strong>9 Avoid:</strong> everything else</li>
+    </ul>`;
 
   const FAQ_ITEMS = [
     {
@@ -22,9 +84,14 @@
       a: "The chart plots Expected 2027 Rating Return (X-axis, cutoff +0.15 pts) against 2023–2026 Program Stability (Y-axis, cutoff 6.0 YoY RMS). Top-Right (Green · Leaders): high rating lift AND dependable program — primary outreach targets. Bottom-Right (Amber · High-Var): strong projected return, but wide year-to-year swings. Top-Left (Blue · Steady Dev): safe 97–99% wins with near-zero rating lift — good for 1–2 early confidence games. Bottom-Left (Red · Avoid): rating drag (e.g. Cyprus) or high-downside stretch risks.",
     },
     {
-      q: "How do I read the 5-Character Code (e.g. 1BAB4)?",
-      tags: "code shorthand tier big win downside class",
-      a: "Char 1 (1–9): Overall fit tier (1 Preferred, 2 Aggressive Sweet Spot, 3 Confidence & Dev, 4 Productive Test, 5 Rating-Neutral Dev, 6 Challenging Test, 7 Elite Stretch, 8 Moderate Sacrifice, 9 Avoid). Char 2 (A–F): Big-win (+4 goal cap) rating lift. Char 3 (A–F): Calibrated win probability (A ≥ 95%, B ≥ 85%, C ≥ 70%, D ≥ 55%, E ≥ 40%, F < 40%). Char 4 (A–F): Downside loss protection (A = lowest risk). Char 5 (6–2): 2027 Draft Classification — zero weight in the score, purely a filter tag to avoid 6A playoff opponents.",
+      q: "How do I read the 5-Character Code (e.g. 1BAB5)?",
+      tags: "code shorthand tier big win downside class winnability key breakdown",
+      html: CODE_KEY_HTML,
+    },
+    {
+      q: "How are the fit tiers (1–9) assigned?",
+      tags: "tier tiers rule rules win odds rating gain downside 1 2 3 4 5 6 7 8 9",
+      html: TIER_RULES_HTML,
     },
     {
       q: "What is E[Δr] (Expected Rating Return)?",
@@ -40,6 +107,23 @@
       q: "What do the marker shapes mean on the chart?",
       tags: "shapes triangle square circle diamond icon legend 6a 5a 4a region 5",
       a: "▲ Triangle = 2027 Draft 6A (likely playoff pool). ■ Square = 2027 Draft 5A. ● Circle = 2027 Draft 4A (and 3A/2A). ◇ Hollow Diamond (no fill) = Already in Brighton's Draft Region 5 (Alta, Hillcrest, Olympus, Park City, Skyline — 2 mandatory games each).",
+    },
+    {
+      q: "How far is each school from Brighton?",
+      tags: "distance miles travel drive straight line brighton high school location map",
+      a: [
+        "Distance is the straight-line (great-circle) distance in miles from Brighton High School in Cottonwood Heights to each school's location.",
+        "School locations come from OpenStreetMap through the Photon geocoder. A ≈ means we couldn't find the school's own record, so the distance uses the town center (typically within a few miles). 'n/a' means no reliable location yet.",
+        "Drive distances are longer than straight-line miles, sometimes a lot longer through the mountains. Check drive times before you book a long trip.",
+      ],
+    },
+    {
+      q: "How do I compare schools?",
+      tags: "compare comparison side by side select checkbox",
+      a: [
+        "Tick the checkbox on any row in the table, or use + Compare on a school's card. Up to 4 schools show side by side in the Compare panel.",
+        "In each row, the best value is highlighted: highest win odds, E[Δr], big-win lift, forecast, and robustness; lowest downside, RMS (steadiest), and distance (closest). Top 30 rank: lower is better.",
+      ],
     },
     {
       q: "What is 2027 Fcst and how was it built (Methodology)?",
@@ -76,6 +160,20 @@
       .replace(/"/g, "&quot;");
   }
 
+  function faqText(it) {
+    return Array.isArray(it.a) ? it.a.join(" ") : it.a || "";
+  }
+
+  function faqBody(it) {
+    if (it.html) return it.html;
+    return (Array.isArray(it.a) ? it.a : [it.a]).map((p) => `<p>${esc(p)}</p>`).join("");
+  }
+
+  function miLabel(t) {
+    if (t.mi == null) return "distance n/a";
+    return `${t.loc === "approx" ? "≈ " : ""}${Math.round(t.mi)} mi`;
+  }
+
   function filteredTeams(all) {
     const q = st.search.trim().toLowerCase();
     const out = all.filter((x) => {
@@ -106,6 +204,7 @@
       if (st.sort === "rms") return a.rms - b.rms;
       if (st.sort === "pw") return b.pw - a.pw;
       if (st.sort === "fc") return b.fc - a.fc;
+      if (st.sort === "mi") return (a.mi ?? 1e9) - (b.mi ?? 1e9);
       return a.t.localeCompare(b.t);
     });
     return out;
@@ -193,6 +292,7 @@
         const cx = sx(r.ev);
         const cy = sy(r.rms);
         const isSel = r.t === st.selected;
+        const inCmp = st.compare.includes(r.t);
         const sz = isSel ? 6.8 : r.top30 > 0 && r.top30 <= 12 ? 5.0 : 4.2;
         const col = quadColor(r.q);
         const strokeCol = isSel ? "#0b1f33" : "#ffffff";
@@ -216,11 +316,15 @@
           // 4A (and 3A/2A/1A): circle
           shape = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${sz}" fill="${col}" fill-opacity="${op}" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
         }
-        const showLabel = isSel || (st.zoomTR && plotRows.length <= 14);
+        const ring = inCmp && !isSel
+          ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(sz + 3.2).toFixed(1)}" fill="none" stroke="#0b1f33" stroke-width="1.2" stroke-dasharray="2 2"/>`
+          : "";
+        const showLabel = isSel || inCmp || (st.zoomTR && plotRows.length <= 14);
         const anchor = cx > W - 95 ? "end" : "start";
         const lx = anchor === "end" ? cx - 8 : cx + 8;
         return `
           <g class="q-dot-g" data-q-pick="${esc(r.t)}" tabindex="0" role="button" aria-label="${esc(r.t)} ${esc(r.code)}">
+            ${ring}
             ${shape}
             ${
               showLabel
@@ -243,8 +347,35 @@
       </svg>`;
   }
 
+  function codeTiles(team) {
+    const [c1, c2, c3, c4, c5] = String(team.code || "").split("");
+    const tierName = TIER_NAMES[Number(c1)] || "";
+    const bw = team.bw == null ? "" : `${team.bw >= 0 ? "+" : ""}${Number(team.bw).toFixed(2)} if we win by 4`;
+    return `
+      <div class="q-code-tiles" aria-label="How to read ${esc(team.code)}">
+        <div class="q-tile"><b>${esc(c1)}</b><span>Fit tier</span><small>${esc(tierName)}</small></div>
+        <div class="q-tile"><b>${esc(c2)}</b><span>Big-win lift</span><small>${esc(bw)}</small></div>
+        <div class="q-tile"><b>${esc(c3)}</b><span>Winnability</span><small>${team.pw}% win odds</small></div>
+        <div class="q-tile"><b>${esc(c4)}</b><span>Downside</span><small>${Number(team.dn).toFixed(2)} expected loss</small></div>
+        <div class="q-tile"><b>${esc(c5)}</b><span>Draft class</span><small>filter only</small></div>
+      </div>
+      <p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>`;
+  }
+
+  function toggleCompare(name) {
+    const i = st.compare.indexOf(name);
+    if (i >= 0) {
+      st.compare.splice(i, 1);
+    } else {
+      st.compare.push(name);
+      if (st.compare.length > 4) st.compare.shift();
+    }
+  }
+
   function renderDetailCard(team) {
     if (!team) return "";
+    const inCmp = st.compare.includes(team.t);
+    const miText = team.mi == null ? "distance n/a" : `${team.loc === "approx" ? "≈ " : ""}${Math.round(team.mi)} mi from Brighton`;
     return `
       <section class="q-detail" aria-label="Selected opponent">
         <div class="q-detail-top">
@@ -253,6 +384,7 @@
             <p class="q-detail-meta">
               ${esc(team.c27)} (${esc(team.r27)})${team.c26 !== team.c27 ? ` · was ${esc(team.c26)}` : ""}
               ${team.top30 ? ` · <strong>Top #${team.top30}</strong>` : ""}
+              · ${esc(miText)}
               ${team.tag ? ` · <span class="q-tag-pill">${esc(team.tag)}</span>` : ""}
             </p>
           </div>
@@ -267,8 +399,85 @@
           <div><span>E[Δr]</span><strong class="${team.ev >= 0 ? "is-pos" : "is-neg"}">${team.ev >= 0 ? "+" : ""}${team.ev.toFixed(3)}</strong></div>
           <div><span>Stability</span><strong>${esc(team.stab)} (${team.rms.toFixed(1)})</strong></div>
         </div>
+        ${codeTiles(team)}
         <p class="q-detail-why">${esc(team.why)}</p>
         <p class="q-detail-hist">23–26 ratings: ${esc(team.hist)} · Robust: ${team.rob}/4</p>
+        <div class="q-detail-actions">
+          <button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ In compare" : "+ Compare"}</button>
+        </div>
+      </section>`;
+  }
+
+  function renderCompare(all) {
+    const picks = st.compare.map((n) => all.find((x) => x.t === n)).filter(Boolean);
+    if (!picks.length) return "";
+
+    // [label, cell renderer, best-value key (or null), direction]
+    const defs = [
+      ["Class · Region", (t) => `${esc(t.c27)} · ${esc(t.r27)}`, null],
+      ["Distance from Brighton", (t) => (t.mi == null ? "n/a" : `${t.loc === "approx" ? "≈ " : ""}${Math.round(t.mi)} mi`), "mi", "low"],
+      ["Code", (t) => `<code class="q-code-sm ${quadBadgeClass(t.q)}">${esc(t.code)}</code>`, null],
+      ["Quadrant", (t) => esc(quadShort(t.q)), null],
+      ["2027 Forecast", (t) => t.fc.toFixed(1), "fc", "high"],
+      ["Win odds", (t) => `${t.pw}%`, "pw", "high"],
+      ["E[Δr] (rating gain)", (t) => `${t.ev >= 0 ? "+" : ""}${t.ev.toFixed(3)}`, "ev", "high"],
+      ["Big-win lift", (t) => (t.bw == null ? "n/a" : `${t.bw >= 0 ? "+" : ""}${Number(t.bw).toFixed(2)}`), "bw", "high"],
+      ["Downside (lower = safer)", (t) => Number(t.dn).toFixed(3), "dn", "low"],
+      ["Stability (grade · RMS)", (t) => `${esc(t.stab)} · ${t.rms.toFixed(1)}`, "rms", "low"],
+      ["Robust (of 4)", (t) => `${t.rob}/4`, "rob", "high"],
+      ["Top 30 rank", (t) => (t.top30 ? `#${t.top30}` : "—"), "top30", "low"],
+      ["Ratings 23–26", (t) => esc(t.hist), null],
+    ];
+
+    const bestFor = (key, dir) => {
+      const vals = picks
+        .map((t) => (key === "top30" && !t[key] ? null : t[key]))
+        .filter((v) => typeof v === "number");
+      if (vals.length < 2) return null;
+      const best = dir === "high" ? Math.max(...vals) : Math.min(...vals);
+      if (vals.every((v) => v === best)) return null;
+      return best;
+    };
+
+    const headers = picks
+      .map(
+        (t) => `<th scope="col"><span>${esc(t.t)}</span>
+          <button type="button" class="q-cmp-remove" data-q-cmp-remove="${esc(t.t)}" aria-label="Remove ${esc(t.t)} from compare">×</button></th>`
+      )
+      .join("");
+
+    const body = defs
+      .map(([label, render, key, dir]) => {
+        const best = key ? bestFor(key, dir) : null;
+        const cells = picks
+          .map((t) => {
+            const raw = key === "top30" && !t[key] ? null : t[key];
+            const isBest = best !== null && raw === best;
+            return `<td class="${isBest ? "is-best" : ""}">${render(t)}</td>`;
+          })
+          .join("");
+        return `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
+      })
+      .join("");
+
+    const hint =
+      picks.length < 2
+        ? `<p class="muted q-compare-note">Pick at least one more school (use the checkboxes in the table) to compare side by side.</p>`
+        : `<p class="muted q-compare-note">Best value per row is highlighted. Distance is straight-line from Brighton High School (≈ = approximate location).</p>`;
+
+    return `
+      <section class="q-compare" aria-label="Compare schools">
+        <div class="q-compare-head">
+          <h3>Compare (${picks.length} of 4)</h3>
+          <button type="button" class="q-chip" data-q-cmp-clear>Clear</button>
+        </div>
+        <div class="q-compare-wrap">
+          <table class="q-compare-table">
+            <thead><tr><th scope="col"></th>${headers}</tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        </div>
+        ${hint}
       </section>`;
   }
 
@@ -315,19 +524,21 @@
       .join("");
 
     const tableRows = rows
-      .map(
-        (r) => `
+      .map((r) => {
+        const inCmp = st.compare.includes(r.t);
+        return `
           <tr class="q-row ${r.t === st.selected ? "is-selected" : ""}" data-q-pick="${esc(r.t)}">
+            <td class="q-cmp-cell"><input type="checkbox" class="q-cmp-box" data-q-cmp="${esc(r.t)}" ${inCmp ? "checked" : ""} aria-label="Compare ${esc(r.t)}" /></td>
             <td>
               <div class="q-td-team">${r.top30 ? `<span class="q-rank">#${r.top30}</span> ` : ""}${esc(r.t)}</div>
-              <div class="q-td-sub">${esc(r.c27)} · ${esc(r.r27)}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
+              <div class="q-td-sub">${esc(r.c27)} · ${esc(r.r27)} · ${esc(miLabel(r))}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
             </td>
             <td><code class="q-code-sm ${quadBadgeClass(r.q)}">${esc(r.code)}</code></td>
             <td class="q-num">${r.pw}%</td>
             <td class="q-num ${r.ev >= 0 ? "is-pos" : "is-neg"}">${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(2)}</td>
             <td class="q-num">${esc(r.stab)}<span class="q-td-sub"> ${r.rms.toFixed(1)}</span></td>
-          </tr>`
-      )
+          </tr>`;
+      })
       .join("");
 
     rootEl.innerHTML = `
@@ -355,6 +566,7 @@
               <option value="rms" ${st.sort === "rms" ? "selected" : ""}>Sort: Stability</option>
               <option value="pw" ${st.sort === "pw" ? "selected" : ""}>Sort: Win %</option>
               <option value="fc" ${st.sort === "fc" ? "selected" : ""}>Sort: 2027 Fcst</option>
+              <option value="mi" ${st.sort === "mi" ? "selected" : ""}>Sort: Distance (closest)</option>
               <option value="name" ${st.sort === "name" ? "selected" : ""}>Sort: A–Z</option>
             </select>
           </div>
@@ -362,15 +574,17 @@
 
         <div class="q-plot-card">
           ${buildPlotSvg(rows, data)}
-          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5</p>
+          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5 · dashed ring = in compare</p>
         </div>
 
         ${renderDetailCard(selObj)}
+        ${renderCompare(data.teams)}
 
         <div class="q-table-wrap">
           <table class="q-table">
             <thead>
               <tr>
+                <th class="q-cmp-head"><span class="sr-only">Compare</span></th>
                 <th>School</th>
                 <th>Code</th>
                 <th class="q-num">Win</th>
@@ -379,7 +593,7 @@
               </tr>
             </thead>
             <tbody>
-              ${tableRows || `<tr><td colspan="5" class="muted" style="text-align:center;padding:1rem;">No schools match these filters.</td></tr>`}
+              ${tableRows || `<tr><td colspan="6" class="muted" style="text-align:center;padding:1rem;">No schools match these filters.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -394,7 +608,7 @@
             ${(() => {
               const fq = st.faqSearch.trim().toLowerCase();
               const items = FAQ_ITEMS.filter(
-                (it) => !fq || `${it.q} ${it.a} ${it.tags}`.toLowerCase().includes(fq)
+                (it) => !fq || `${it.q} ${faqText(it)} ${it.tags}`.toLowerCase().includes(fq)
               );
               if (!items.length) {
                 return `<p class="muted" style="font-size:0.82rem;padding:0.5rem 0;">No matching definitions.</p>`;
@@ -404,7 +618,7 @@
                   (it) => `
                 <details class="q-faq-item" ${st.faqOpenAll || fq ? "open" : ""}>
                   <summary>${esc(it.q)}</summary>
-                  <p>${esc(it.a)}</p>
+                  <div class="q-faq-body">${faqBody(it)}</div>
                 </details>`
                 )
                 .join("");
@@ -453,6 +667,31 @@
     });
     rootEl.querySelector("#q-sort")?.addEventListener("change", (e) => {
       st.sort = e.target.value || "top30";
+      render(rootEl, tabsHtml);
+    });
+    // Compare checkboxes: stop the click from also selecting the row.
+    rootEl.querySelectorAll("[data-q-cmp]").forEach((box) => {
+      box.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCompare(box.getAttribute("data-q-cmp"));
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-cmp-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleCompare(btn.getAttribute("data-q-cmp-add"));
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-cmp-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.getAttribute("data-q-cmp-remove");
+        st.compare = st.compare.filter((n) => n !== name);
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelector("[data-q-cmp-clear]")?.addEventListener("click", () => {
+      st.compare = [];
       render(rootEl, tabsHtml);
     });
     rootEl.querySelectorAll("[data-q-pick]").forEach((el) => {

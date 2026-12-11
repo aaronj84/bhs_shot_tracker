@@ -7407,3 +7407,198 @@ body.club-view .app-main {
   color: var(--text-muted);
 }
 
+/* ---- Code reader (detail card) ---- */
+.q-code-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+}
+
+.q-tile {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.35rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.q-tile b {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #0b1f33;
+}
+
+.q-tile span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.q-tile small {
+  font-size: 0.6rem;
+  line-height: 1.25;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.q-code-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.q-detail-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.q-key-wrap {
+  overflow-x: auto;
+  margin-top: 0.4rem;
+}
+
+.q-key-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.q-key-table th,
+.q-key-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.3rem 0.35rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.q-key-table th {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-dim);
+}
+
+.q-faq-list-plain {
+  margin: 0.35rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.q-faq-body p + p {
+  margin-top: 0.4rem;
+}
+
+.q-faq-body p {
+  margin: 0.45rem 0 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* ---- Compare panel ---- */
+.q-compare {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.6rem 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.q-compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.q-compare-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.q-compare-wrap {
+  overflow-x: auto;
+  margin-top: 0.45rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-compare-table {
+  width: 100%;
+  min-width: 300px;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  line-height: 1.3;
+}
+
+.q-compare-table th,
+.q-compare-table td {
+  padding: 0.3rem 0.3rem;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.q-compare-table thead th {
+  font-size: 0.72rem;
+  color: var(--text);
+  white-space: normal;
+}
+
+.q-compare-table tbody th[scope="row"] {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  width: 34%;
+}
+
+.q-compare-table .is-best {
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.q-cmp-remove {
+  display: block;
+  margin: 0.2rem auto 0;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  border-radius: 999px;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.q-compare-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+}
+
+/* ---- Table: compare checkbox column ---- */
+.q-cmp-head,
+.q-cmp-cell {
+  width: 2.1rem;
+  text-align: center;
+  padding-left: 0.3rem;
+  padding-right: 0;
+}
+
+.q-cmp-box {
+  width: 1.05rem;
+  height: 1.05rem;
+  cursor: pointer;
+  accent-color: #0b1f33;
+}
+

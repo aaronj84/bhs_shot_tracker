@@ -50,45 +50,172 @@ def quadrant_of(o: dict) -> str:
     return "Avoid / Volatile"
 
 
-CUSTOM_WHY = {
-    "West Field": "Flagship 5A Leader: ultra-consistent 4-yr profile (Stab A, RMS 1.23), 95% win, +0.332 EV, 4/4 Brighton stress-test robust.",
-    "East": "Local SLC 4A Leader: high rating lift (+0.370 EV) with 90% win odds and strong 4-yr stability (Stab B, RMS 2.68).",
-    "Uintah": "Rock-solid 4A Leader (Stab A, RMS 1.99): 96% win, +0.320 EV, 4/4 robust. Best as a Brighton home game to avoid Vernal drive.",
-    "Mountain View": "Nearby Utah County 4A power (Stab B, RMS 2.22): top-tier +0.388 EV with 87% win odds; sharpens prep without 6A exposure.",
-    "Wasatch": "Nearby Heber 4A Leader (Stab B, RMS 2.84): +0.386 EV, 87% win odds, consistent program with easy Wasatch Back access.",
-    "Sky View": "Cache Valley 4A Leader (Stab A, RMS 2.03): 97% win floor, +0.274 EV, 4/4 stress-test robust.",
-    "Cedar": "Ryan's Southern Utah anchor (Stab B, RMS 2.58): 96% win, +0.274 EV, 4/4 robust — ideal centerpiece for a 2-game Cedar City trip.",
-    "Timpanogos": "Nearby 5A (up from 4A) Tier 1 target: +0.359 EV, 94% win, 3/4 robust, moderate stability (Stab D).",
-    "Timpview": "Forgiving 5A backup (Region 6): stays Tier 1-3 (+0.21 to +0.38 EV, 84-98% win) even if Ryan's downside scenario hits (-6 pts).",
-    "Salem Hills": "Steady Utah County 5A Tier 1 (Stab C, RMS 4.34): 97% win floor, +0.250 EV, 4/4 robust across all Brighton scenarios.",
-    "Bonneville": "Northern 4A Tier 1 (drops from 5A): +0.337 EV, 95% win, 4/4 robust; moderate volatility (Stab D, RMS 4.99).",
-    "Stansbury": "4A Tier 1 (Region 9): +0.317 EV, 96% win, 4/4 robust; manageable Tooele Valley drive, moderate stability (Stab D).",
-    "Ridgeline": "Utah's steadiest 5A test (Stab A, RMS 1.01, up from 4A): +0.340 EV, 77% win — clean postseason-prep rep with zero 6A overlap.",
-    "Crimson Cliffs": "Ryan's early-season lead (5A, up from 4A): already +0.347 EV (79% win) at baseline, and jumps to Tier 1-2 if they regress 3-6 pts.",
-    "Viewmont": "Former Region 6 neighbor (5A, Stab C, RMS 3.37): 97% win floor, +0.233 EV, 4/4 robust — easy Davis County developmental win.",
-    "Box Elder": "High-EV 5A Tier 1 (+0.359 EV, 94% win, 4/4 robust), but higher year-to-year swing (Stab E, RMS 6.33).",
-    "Pleasant Grove": "Nearby Utah County 5A Tier 1 (+0.371 EV, 93% win, 4/4 robust), though program fluctuates (Stab E, RMS 6.32).",
-    "Springville": "Utah County 5A Tier 1 (+0.379 EV, 92% win), strong upside but volatile 4-yr curve (Stab E, RMS 7.14).",
-    "Spanish Fork": "Utah County 5A Tier 1 (+0.310 EV, 96% win, 4/4 robust), sits in High-Variance Bets due to wide YoY swings (Stab F, RMS 8.03).",
-    "Desert Hills": "Top Cedar-trip St. George partner (5A, up from 4A): +0.389 EV, 89% win; high-variance program (Stab F, RMS 8.02).",
-    "Snow Canyon": "Tougher St. George trip alternate (4A): +0.341 EV, 78% win — strong test if Desert Hills isn't available, volatile (Stab F).",
-    "Mountain Crest": "Huge rating EV (+0.395, 87% win) in 4A, but Utah's wildest YoY roller coaster (Stab F, RMS 11.58: +25.4 in '24 to +6.4 in '26).",
-    "Manti": "Top 3A powerhouse (+0.375 EV, 94% win, 3/4 robust), though 3A classification & Sanpete travel make it a lower practical priority.",
-    "Judge Memorial Catholic": "Local SLC 3A (drops from 4A) Tier 1 (+0.321 EV, 95% win, 4/4 robust) — convenient local option despite Stab E volatility.",
-    "Carbon": "3A Tier 1 (+0.285 EV, 97% win, 4/4 robust), moderate stability (Stab D); Price travel limits practicality unless neutral/home.",
-    "Ogden": "Strong 3A Tier 2 (+0.387 EV, 88% win), very volatile YoY (Stab F, RMS 10.68).",
-    "Canyon View": "Cedar City 3A confidence win (98% win, +0.208 EV, 4/4 robust) — easy secondary option if pairing a second Cedar City game.",
-    "Morgan": "4A (up from 3A) confidence builder (97% win, +0.243 EV, 4/4 robust), familiar 2026 opponent; high historical swing (Stab F).",
-    "Waterford": "Local Sandy 2A Tier 3 (98% win, +0.239 EV, 4/4 robust) — ultra-local confidence game, high YoY variance (Stab F).",
-    "Maeser Prep Academy": "Utah County 3A (up from 2A) steady confidence win (Stab C, 99% win, +0.139 EV).",
+# ---------------------------------------------------------------------------
+# Coach-facing rationale copy (no statistics jargon). Numbers live in the stat strip.
+# ---------------------------------------------------------------------------
+CONTEXT_NOTE = {
+    "West Field": "Our most dependable 5A pick: a steady program that gives us a clean, winnable game while still adding rating.",
+    "East": "Salt Lake 4A with real rating upside and a program we can count on. An easy trip for our families.",
+    "Uintah": "A strong, steady 4A program. The Vernal drive makes this one far more attractive as a Brighton home game.",
+    "Mountain View": "Nearby Utah County 4A power. A good way to sharpen our attack without facing 6A competition.",
+    "Wasatch": "Heber 4A that has been consistently good for four years. A manageable trip for a non-region game.",
+    "Sky View": "Cache Valley 4A with a consistently strong program. A high-return game with very little downside.",
+    "Cedar": "Our Southern Utah anchor. Pairing this with Cedar City's other opponents makes a strong two-game trip.",
+    "Timpanogos": "Nearby 5A (moved up from 4A) and a strong test. Expect a team that has been reliable across four years.",
+    "Timpview": "Forgiving 5A option in Provo. It stays playable even in our tougher coaching downside scenario, so it's a good fallback.",
+    "Salem Hills": "Steady Utah County 5A. A dependable, winnable game that still counts toward our rating.",
+    "Bonneville": "Northern 4A (moved down from 5A). A strong, winnable test with a fairly steady program.",
+    "Stansbury": "Tooele Valley 4A. A winnable game with a manageable drive and a program that's held steady.",
+    "Ridgeline": "Steady 5A (moved up from 4A) with an excellent consistency record. A challenging but predictable game with no 6A overlap.",
+    "Crimson Cliffs": "Our early-season lead. A strong Washington County test now that could become a top-tier target if they slip a little.",
+    "Viewmont": "Davis County 5A. Very winnable and a good developmental game.",
+    "Box Elder": "A strong 5A with a lot of rating upside. Their results have swung widely, so expect a different team than last year.",
+    "Pleasant Grove": "Utah County 5A with strong upside. Their program bounces around from year to year, so scout the current roster.",
+    "Springville": "Utah County 5A with real upside, but their results have been up and down for four years.",
+    "Spanish Fork": "A good Utah County 5A win with a high chance of a lopsided result. Their program has big year-to-year swings.",
+    "Desert Hills": "Our top St. George partner for the Cedar trip (5A, moved up from 4A). Big rating upside, but a volatile program.",
+    "Snow Canyon": "Alternate St. George trip partner. A strong test, but their results have swung a lot.",
+    "Mountain Crest": "Big rating upside in 4A, but their results have been the most erratic on our list: a breakout 2024, then a much quieter 2026.",
+    "Manti": "A top 3A program with real rating upside. The Sanpete drive makes it a lower practical priority.",
+    "Judge Memorial Catholic": "Salt Lake 3A (moved down from 4A). Convenient and a strong rating return, though their results have been uneven.",
+    "Carbon": "A strong 3A program with a near-certain win. The trip to Price makes it most practical as a home or neutral-site game.",
+    "Ogden": "Strong 3A with rating upside, but their results have been very erratic from one year to the next.",
+    "Canyon View": "Cedar City 3A and a near-certain win. An easy second game if we're already building a Cedar City trip.",
+    "Morgan": "4A (moved up from 3A) and a confidence builder. A familiar 2026 opponent, but their results have swung a lot.",
+    "Waterford": "Local Sandy 2A. A close-to-home confidence game, though their results have been erratic.",
+    "Maeser Prep Academy": "Utah County 3A (moved up from 2A). A steady, confidence-building win.",
+    "Cyprus": "Not recommended. Cyprus has been a rating drag: even a win does little for our rating, and a loss would hurt it.",
+    "Highland": "Local Salt Lake 4A. A near-certain win and a good confidence game, but it won't add much to our rating.",
+    "Park City": "Region 5 game (two meetings). It counts toward our in-region schedule, not the non-region slots.",
+    "Olympus": "Region 5 6A game (two meetings). Doubles as a postseason preview, so treat it as in-region prep.",
+    "Hillcrest": "Region 5 game. It counts toward our in-region schedule.",
+    "Alta": "Region 5 game. It counts toward our in-region schedule.",
+    "Skyline": "Region 5 game. It counts toward our in-region schedule.",
+    "Bountiful": "Only worth booking if you're confident they've slipped. If they're still strong, the rating math works against us.",
+    "Lone Peak": "A top-ranked 6A program in the state. Avoid unless we want a playoff-level rehearsal.",
+}
+
+QUAD_SUMMARY = {
+    "Leaders": "A priority booking: good rating upside and a program we can count on.",
+    "High-Variance Bets": "A high-upside option, but hard to predict, so it could be a great game or a rough one.",
+    "Steady Dev / Low Lift": "A predictable, low-risk game that suits confidence and development, though it won't move our rating much.",
+    "Avoid / Volatile": "Usually a skip: the rating math works against us, and/or the program is unpredictable.",
 }
 
 
+def _win_words(pw: float) -> str:
+    if pw >= 97:
+        return "almost a sure win"
+    if pw >= 90:
+        return "a heavy favorite"
+    if pw >= 80:
+        return "a clear favorite"
+    if pw >= 65:
+        return "a likely win, but not a lock"
+    if pw >= 50:
+        return "a real test with a fair chance to lose"
+    return "more likely to beat us"
+
+
+def _growth_words(ev: float) -> str:
+    if ev >= 0.30:
+        return "winning would meaningfully lift our rating"
+    if ev >= 0.15:
+        return "winning would solidly lift our rating"
+    if ev >= 0.05:
+        return "winning would give our rating a small boost"
+    if ev >= -0.05:
+        return "the rating impact is roughly neutral"
+    return "even a win could cost us rating"
+
+
+def _program_words(grade: str) -> str:
+    return {
+        "A": "steady, about the same level from year to year",
+        "B": "steady, with only small changes from year to year",
+        "C": "fairly steady, with occasional dips",
+        "D": "up and down some from year to year",
+        "E": "volatile, so their 2027 team could look quite different from 2026",
+        "F": "very volatile, with big swings from one season to the next",
+    }.get(grade, "hard to predict")
+
+
+def _robust_words(rob: int) -> str:
+    if rob >= 4:
+        return "hold up as a good opponent in all four of our 2027 scenarios, so this is a safe booking whether we improve or slip"
+    if rob == 3:
+        return "hold up as a good opponent in most of our 2027 scenarios"
+    if rob == 2:
+        return "are a good fit mainly if we play near our expected level"
+    return "could become a much harder game than planned if we slip"
+
+
+def travel_sentence(o: dict) -> str:
+    mi = o.get("miles")
+    if mi is None:
+        return "We don't have a reliable location for this school yet, so travel isn't estimated."
+    basis = o.get("loc_status")
+    approx = " (approximate location)" if basis == "approx" else ""
+    return f"It's about {mi:.0f} miles from Brighton in a straight line{approx}."
+
+
 def why_for(o: dict) -> str:
-    if o["team"] in CUSTOM_WHY:
-        return CUSTOM_WHY[o["team"]]
-    q = quadrant_of(o)
-    return f"{o['draft_class_2027']} {q}: {o['p_win']*100:.0f}% win, {o['ev_delta']:+.3f} EV, Stab {o['stability_grade']} (RMS {o['yoy_rms']:.2f})."
+    team = o["team"]
+    if o.get("in_draft_region_5"):
+        opener = ""  # the Region 5 context note already explains the slot
+    else:
+        opener = QUAD_SUMMARY.get(quadrant_of(o), "")
+    if o.get("is_2027_6a") and not o.get("in_draft_region_5"):
+        opener += " They're a 6A team, so a game here doubles as a look at a possible playoff opponent."
+    s2 = (f"On paper, they're {_win_words(o['p_win'] * 100)}, and {_growth_words(o['ev_delta'])}.")
+    s3 = (f"Their program has been {_program_words(o['stability_grade'])}, and they "
+          f"{_robust_words(o['robust_top3_count'])}.")
+    parts = [opener]
+    if team in CONTEXT_NOTE:
+        parts.append(CONTEXT_NOTE[team])
+    parts.append(s2)
+    parts.append(s3)
+    if not o.get("in_draft_region_5"):
+        parts.append(travel_sentence(o))
+    return " ".join(p for p in parts if p)
+
+
+LOC_PATH = RES / "data" / "school_locations.csv"
+BRIGHTON_LATLON = None  # filled from the locations file (Brighton anchor row)
+
+
+def load_locations() -> dict:
+    import csv
+
+    out = {}
+    with LOC_PATH.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            lat = float(row["lat"]) if row["lat"] else None
+            lon = float(row["lon"]) if row["lon"] else None
+            out[row["team"]] = {"lat": lat, "lon": lon, "status": row["status"], "city": row["city"]}
+    return out
+
+
+def haversine_mi(a: tuple, b: tuple) -> float:
+    import math
+
+    lat1, lon1 = map(math.radians, a)
+    lat2, lon2 = map(math.radians, b)
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 3958.8 * 2 * math.asin(math.sqrt(h))
+
+
+def attach_distances(opps: list[dict]) -> None:
+    locs = load_locations()
+    anchor = locs["Brighton"]
+    brighton = (anchor["lat"], anchor["lon"])
+    for o in opps:
+        loc = locs.get(o["team"], {})
+        o["loc_status"] = loc.get("status", "missing")
+        if loc.get("lat") is not None:
+            o["miles"] = haversine_mi(brighton, (loc["lat"], loc["lon"]))
+        else:
+            o["miles"] = None
 
 
 def fmt_hist(h: dict) -> str:
@@ -223,6 +350,7 @@ def main() -> None:
     e04 = json.loads(E04_PATH.read_text())
     opps = e04["opponents_with_2027_draft"]
     by_name = {o["team"]: o for o in opps}
+    attach_distances(opps)
 
     elig = [o for o in opps if not o["is_2027_6a"] and not o["in_draft_region_5"]]
     top30 = sorted(elig, key=rec_score, reverse=True)[:30]
@@ -279,11 +407,13 @@ def main() -> None:
     md.append("- **Honest Note on Program Stability:** 3-year YoY RMS volatility modestly correlates with next-year error (`r = +0.12`, low-vol MAE `4.34` vs. high-vol `4.43`). Stability is a genuine booking-confidence differentiator, not a guarantee against graduation swings (`±4.5–6.0` rating pts remains realistic in high school soccer).")
     md.append("- **2027 Draft Classifications (E04):** Parsed directly from the official UHSAA Dec. 9 BOT Second-Consideration alignment PDF (`112/112` soccer teams matched; pending Dec. 17 finalization). **21 teams in 2027 Draft 6A** — Brighton, Olympus, Skyline (Region 5), and **Maple Mountain** (Region 3) move UP from 5A to 6A; Salt Lake Academy drops 6A to 2A. Crimson Cliffs, Desert Hills, Green Canyon, Park City, Ridgeline, and Timpanogos move UP 4A to 5A.")
     md.append("- **5-Character Opponent Shorthand Code (`[Tier][Big-Win][Win%][Downside][Class]`):**")
-    md.append("  - Char 1 (`1–9`): Overall fit tier (`1` Preferred, `2` Aggressive Sweet Spot, `3` Confidence & Dev, `4` Productive Test, `5` Rating-Neutral Dev, `6` Challenging Test, `7` Elite Stretch, `8` Moderate Sacrifice, `9` Avoid).")
-    md.append("  - Char 2 (`A–F`): Big-win (`+4` cap) rating delta.")
-    md.append("  - Char 3 (`A–F`): Calibrated 2027 win probability (`A >= 95%`, `B >= 85%`, `C >= 70%`, `D >= 55%`, `E >= 40%`, `F < 40%`).")
-    md.append("  - Char 4 (`A–F`): Downside loss risk `P(loss) × |Δr_loss|` (`A <= 0.05` safest).")
-    md.append("  - Char 5 (`6–1`): **2027 Draft Classification** (zero weight in score; pure filter tag to avoid 6A playoff opponents).")
+    md.append("  - **Example:** `1BAB5` = tier 1 (Preferred), big-win lift `B`, winnability `A`, downside `B`, draft class 5.")
+    md.append("  - **Position 1 - Fit tier (1-9):** 1 Preferred Scheduling Target; 2 Aggressive Sweet Spot; 3 Confidence & Development; 4 Productive Competitive Test; 5 Rating-Neutral Developmental; 6 Challenging Competitive Test; 7 Elite Stretch / Competitive Risk; 8 Moderate Rating Sacrifice; 9 Avoid Scheduling.")
+    md.append("  - **Position 2 - Big-win lift:** rating gain from a 4-goal win (margin capped at 4). `A >= +0.55`, `B >= +0.30`, `C >= +0.10`, `D >= -0.05`, `E >= -0.25`, `F` below.")
+    md.append("  - **Position 3 - Winnability:** calibrated chance to win. `A >= 95%`, `B >= 85%`, `C >= 70%`, `D >= 55%`, `E >= 40%`, `F` below 40%.")
+    md.append("  - **Position 4 - Downside:** chance of losing x rating points lost in that loss. Lower is safer. `A <= 0.05`, `B <= 0.15`, `C <= 0.35`, `D <= 0.65`, `E <= 1.00`, `F` above 1.00.")
+    md.append("  - **Position 5 - Draft class:** 2027 class digit (`6` = 6A, `5` = 5A, ...). Filter tag only; zero weight in the score.")
+    md.append("  - **Tier rules** (W = win odds, R = expected rating gain, D = downside; first match wins): 1 `W>=90%, R>=0.25, D<=0.15`; 2 `W>=85%, R>=0.25, D<=0.25`; 3 `W>=95%, R>=0.10, D<=0.05`; 4 `W>=70%, R>=0.20, D<=0.40`; 5 `W>=95%, R>=0`; 6 `W>=40%, R>=0`; 7 win odds under 85% not caught above; 8 `R>=-0.25`; 9 everything else.")
     md.append("- **Full-Schedule Portfolio Simulation (`N = 5,000` frozen-Freeman seasons, Common Random Numbers):** Portfolios A & B (`Highland, Cedar, Crimson Cliffs, Desert Hills` + 3 steady Leaders) tie at **`18.18–18.21` rating, `#3.43–#3.44` expected 6A seed, `76.8%` Top-4 QF Home odds, `14.3–14.5` wins, zero non-region 6A opponents** — beating the Cyprus/Trap control by **`+1.01` pts (`+11.1%` Top-4 odds)** and beating the heavy battle-tested slate (`Bountiful + Green Canyon + Riverton`) on **both** wins (`+0.53`) and seeding (`+0.27` pts). Adding an 8th game yields only `+0.03 to +0.05` pts even for a Tier 1/Idaho opponent while Cyprus costs `−0.43` pts (`−4.4%` Top-4 odds), proving Ryan's **17-game rest target is optimal**.")
     md.append("")
     md.append("## 2. Conceptual 2D Quadrants (Magic Quadrant Framework)")
@@ -510,7 +640,15 @@ def main() -> None:
 <h2>1. Methodology Summarized</h2>
 <p><strong>Priorities (Ryan's Confirmed Order):</strong> (1) <em>Development &amp; winning culture</em> (winnable games, attacking reps, meaningful minutes), (2) <em>Regular-season 6A seeding</em> at the UHSAA cutoff (no state playoff games enter the calculation), and (3) <em>Postseason preparation</em> across the full season (counting Olympus &times;2 and Park City &times;2 in Region 5; preferring to avoid likely 6A playoff opponents in non-region).</p>
 <p><strong>Rating Engine &amp; 4-Year Backtest:</strong> We use the frozen October Freeman scorer (validated against the official 2026 UHSAA selection tables: <code>0.078</code> MAE and <strong>18/18 exact 6A seed order</strong>). To project 2027, we archived 2023–2026 statewide MaxPreps rankings (112 UHSAA schools joined by UUID), aligned prior years to the pre-playoff selection scale, and applied recency-weighted shrinkage — beating 1-year persistence on every holdout (2026 selection MAE <code>4.38</code> vs <code>5.27</code>). Classifications come from the official UHSAA Dec. 9 Second-Consideration alignment (Brighton, Olympus, Skyline, and Maple Mountain move up to 6A; 21 teams total).</p>
-<p><strong>5-Character Code <code>[Tier][Big-Win][Win%][Downside][Class]</code>:</strong> Char 1 (<code>1–9</code>) = overall fit tier; Char 2 (<code>A–F</code>) = capped win lift; Char 3 (<code>A–F</code>) = win probability; Char 4 (<code>A–F</code>) = downside loss protection (<code>A</code> safest); Char 5 (<code>6–2</code>) = 2027 draft class filter tag (zero weight in score).</p>
+<p><strong>5-Character Code</strong> (example <code>1BAB5</code> = tier 1, big-win B, winnability A, downside B, draft class 5). Fit tiers are assigned top-down; the first rule that fits wins.</p>
+<table class="key">
+<tr><th>Pos</th><th>Measures</th><th>Grades (A best, F worst)</th></tr>
+<tr><td>1</td><td><strong>Fit tier</strong> 1-9: 1 Preferred Target, 2 Aggressive Sweet Spot, 3 Confidence &amp; Development, 4 Productive Competitive Test, 5 Rating-Neutral Developmental, 6 Challenging Competitive Test, 7 Elite Stretch, 8 Moderate Rating Sacrifice, 9 Avoid</td><td>Tier 1 needs win odds &ge; 90%, rating gain &ge; 0.25, downside &le; 0.15</td></tr>
+<tr><td>2</td><td><strong>Big-win lift</strong>: rating gain from a 4-goal win (capped at 4)</td><td>A &ge; +0.55 &middot; B &ge; +0.30 &middot; C &ge; +0.10 &middot; D &ge; &minus;0.05 &middot; E &ge; &minus;0.25 &middot; F below</td></tr>
+<tr><td>3</td><td><strong>Winnability</strong>: calibrated chance to win</td><td>A &ge; 95% &middot; B &ge; 85% &middot; C &ge; 70% &middot; D &ge; 55% &middot; E &ge; 40% &middot; F below 40%</td></tr>
+<tr><td>4</td><td><strong>Downside</strong>: chance of losing &times; rating points lost in that loss (lower is safer)</td><td>A &le; 0.05 &middot; B &le; 0.15 &middot; C &le; 0.35 &middot; D &le; 0.65 &middot; E &le; 1.00 &middot; F above 1.00</td></tr>
+<tr><td>5</td><td><strong>Draft class</strong> (6 = 6A, 5 = 5A, ...): filter tag only, no weight in the score</td><td>Not graded</td></tr>
+</table>
 
 <h2>2. Conceptual 2D Quadrants (Expected Return vs. Program Stability)</h2>
 {svg_conceptual_quadrant()}
@@ -634,6 +772,9 @@ def main() -> None:
                 "top30": top30_rank.get(o["team"], 0),
                 "tag": ryan_tags.get(o["team"], ""),
                 "hist": fmt_hist(o["history_sel_scale"]),
+                "mi": round(o["miles"], 1) if o["miles"] is not None else None,
+                "loc": o["loc_status"],
+                "bw": round(o["delta_big_win"], 3),
                 "why": why_for(o),
             }
         )
