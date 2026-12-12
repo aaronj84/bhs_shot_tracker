@@ -463,6 +463,81 @@
     st.slateError = "";
   }
 
+  function slateHeadline(r) {
+    const d = r.rating_delta;
+    const lift =
+      d >= 1.5 ? "Big rating lift" : d >= 0.5 ? "Solid rating lift" : d >= 0.1 ? "Small rating lift" : d > -0.1 ? "Basically flat" : d > -0.5 ? "Small rating hit" : "Rating hit";
+    let seed;
+    if (r.rank_delta > 0) seed = `moves Brighton up ${r.rank_delta} seed${r.rank_delta === 1 ? "" : "s"} to #${r.rank_after}`;
+    else if (r.rank_delta < 0) seed = `drops Brighton ${Math.abs(r.rank_delta)} seed${Math.abs(r.rank_delta) === 1 ? "" : "s"} to #${r.rank_after}`;
+    else seed = `keeps Brighton at #${r.rank_after}`;
+    const cls = r.classification ? ` in ${r.classification}` : "";
+    return `${lift} (${d >= 0 ? "+" : ""}${d.toFixed(2)}) — ${seed}${cls}.`;
+  }
+
+  function slateNeighborLine(r) {
+    const after = Array.isArray(r.standings_after) ? r.standings_after : [];
+    const me = after.find((row) => row.team === "Brighton") || after.find((row) => row.rank === r.rank_after);
+    if (!me) return "";
+    const above = after.find((row) => row.rank === me.rank - 1);
+    const below = after.find((row) => row.rank === me.rank + 1);
+    const parts = [];
+    if (above) {
+      const gap = (above.rating ?? 0) - (me.rating ?? 0);
+      parts.push(`#${above.rank} ${above.team} is ${gap.toFixed(2)} pts ahead`);
+    }
+    if (below) {
+      const gap = (me.rating ?? 0) - (below.rating ?? 0);
+      parts.push(`#${below.rank} ${below.team} is ${gap.toFixed(2)} pts behind`);
+    }
+    return parts.length ? parts.join(" · ") : "";
+  }
+
+  function renderSlateImpact(r) {
+    const dClass = r.rating_delta > 0.05 ? "is-pos" : r.rating_delta < -0.05 ? "is-neg" : "";
+    const wins = r.record?.wins ?? (r.games || []).filter((g) => g.margin > 0 || String(g.score || "").includes("won on PKs")).length;
+    const losses = r.record?.losses ?? Math.max(0, (r.games || []).length - wins);
+    const cappedN = r.record?.capped_margins ?? (r.games || []).filter((g) => Math.abs(g.margin) > 4).length;
+    const neighbor = slateNeighborLine(r);
+    const gameRows = (r.games || [])
+      .map((g, i) => {
+        const m = Number(g.margin);
+        const mLabel = Number.isFinite(m) ? (m > 0 ? `+${m}` : String(m)) : "—";
+        const mClass = m > 0 ? "is-pos" : m < 0 ? "is-neg" : "";
+        const capped = Number.isFinite(m) && Math.abs(m) > 4;
+        return `
+          <tr>
+            <td class="q-slate-n">${i + 1}</td>
+            <td>
+              <div class="q-td-team">${esc(g.opponent)}</div>
+              <div class="q-td-sub">${esc(g.score || "")}${g.opp_rating != null ? ` · opp ${Number(g.opp_rating).toFixed(1)}` : ""}${capped ? " · capped at 4" : ""}</div>
+            </td>
+            <td class="q-num ${mClass}">${esc(mLabel)}</td>
+          </tr>`;
+      })
+      .join("");
+
+    return `
+      <div class="q-slate-result" aria-live="polite">
+        <p class="q-slate-headline">${esc(slateHeadline(r))}</p>
+        <div class="q-stat-strip">
+          <div><span>Slate W–L</span><strong>${wins}–${losses}</strong></div>
+          <div><span>Rating</span><strong>${r.rating_before.toFixed(2)} → ${r.rating_after.toFixed(2)}</strong></div>
+          <div><span>Δ Rating</span><strong class="${dClass}">${r.rating_delta >= 0 ? "+" : ""}${r.rating_delta.toFixed(2)}</strong></div>
+          <div><span>Class seed</span><strong>#${r.rank_before} → #${r.rank_after}</strong></div>
+        </div>
+        ${neighbor ? `<p class="q-slate-neighbors">${esc(neighbor)}</p>` : ""}
+        <h4 class="q-slate-breakdown-h">Game-by-game</h4>
+        <div class="q-slate-wrap">
+          <table class="q-slate-table q-slate-breakdown">
+            <thead><tr><th>#</th><th>Result</th><th class="q-num">Marg</th></tr></thead>
+            <tbody>${gameRows}</tbody>
+          </table>
+        </div>
+        <p class="muted q-slate-note">Added onto the live MaxPreps graph${r.as_of ? ` (as of ${esc(r.as_of)})` : ""}${r.classification ? ` · ${esc(r.classification)} pool` : ""}. Scorer caps margin at 4 goals${cappedN ? ` (${cappedN} of your margins were above the cap)` : ""}. Not a full 2027 forecast.</p>
+      </div>`;
+  }
+
   function renderSlate(all) {
     ensureSlate();
     const names = all
@@ -500,20 +575,7 @@
     } else if (st.slateError) {
       resultHtml = `<p class="q-slate-error">${esc(st.slateError)}</p>`;
     } else if (st.slateResult) {
-      const r = st.slateResult;
-      const dClass = r.rating_delta > 0.05 ? "is-pos" : r.rating_delta < -0.05 ? "is-neg" : "";
-      const seedWord =
-        r.rank_delta > 0 ? `up ${r.rank_delta} seed` : r.rank_delta < 0 ? `down ${Math.abs(r.rank_delta)} seed` : "same seed";
-      resultHtml = `
-        <div class="q-slate-result" aria-live="polite">
-          <div class="q-stat-strip">
-            <div><span>Rating</span><strong>${r.rating_before.toFixed(2)} → ${r.rating_after.toFixed(2)}</strong></div>
-            <div><span>Δ Rating</span><strong class="${dClass}">${r.rating_delta >= 0 ? "+" : ""}${r.rating_delta.toFixed(3)}</strong></div>
-            <div><span>Class seed</span><strong>#${r.rank_before} → #${r.rank_after}</strong></div>
-            <div><span>Δ Seed</span><strong class="${r.rank_delta > 0 ? "is-pos" : r.rank_delta < 0 ? "is-neg" : ""}">${esc(seedWord)}</strong></div>
-          </div>
-          <p class="muted q-slate-note">Added to the live MaxPreps graph${r.as_of ? ` (as of ${esc(r.as_of)})` : ""}. Margin capped at 4 by the scorer. Not a full 2027 forecast.</p>
-        </div>`;
+      resultHtml = renderSlateImpact(st.slateResult);
     }
 
     return `
@@ -925,6 +987,7 @@
         } else {
           const body = res.data || {};
           const r = body.result || {};
+          const baseline = body.baseline || {};
           st.slateResult = {
             rating_before: Number(r.rating_before) || 0,
             rating_after: Number(r.rating_after) || 0,
@@ -933,7 +996,11 @@
             rank_after: Number(r.rank_after) || 0,
             rank_delta: Number(r.rank_delta) || 0,
             as_of: body.as_of || null,
+            classification: baseline.classification || null,
+            record: r.record || null,
             games: r.games || [],
+            standings_before: r.standings_before || baseline.standings || [],
+            standings_after: r.standings_after || [],
           };
         }
       } catch (err) {

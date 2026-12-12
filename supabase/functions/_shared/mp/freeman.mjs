@@ -386,16 +386,22 @@ export function whatIfMany(games, team, results, opts = {}) {
 
   const newR = marginPowerRating(graph, ratingOpts);
   const newRank = rankInPool(team, newR, pool);
+  const wins = gamesOut.filter((g) => g.margin > 0 || g.score.includes("won on PKs")).length;
+  const losses = gamesOut.length - wins;
+  const capped = gamesOut.filter((g) => Math.abs(g.margin) > 4).length;
 
   return {
     model: "freeman",
     games: gamesOut,
+    record: { wins, losses, capped_margins: capped },
     rating_before: round4(baseR[team] ?? 0),
     rating_after: round4(newR[team] ?? 0),
     rating_delta: round4((newR[team] ?? 0) - (baseR[team] ?? 0)),
     rank_before: baseRank,
     rank_after: newRank,
     rank_delta: baseRank - newRank,
+    standings_before: standings(baseR, pool, 8),
+    standings_after: standings(newR, pool, 8),
   };
 }
 
