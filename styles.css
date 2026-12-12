@@ -7604,6 +7604,69 @@ body.club-view .app-main {
   border: 1px dashed var(--border-strong);
 }
 
+/* ---- Code dials (Tier · Big · Win · Down · Class) ---- */
+.q-dial-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.1rem;
+}
+
+.q-dial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  flex: 1 1 0;
+  min-width: 3.1rem;
+}
+
+.q-dial span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.q-dial select {
+  width: 100%;
+  text-align: center;
+  text-align-last: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.35rem 0.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.q-dial.is-on select {
+  background: #0b1f33;
+  color: #fff;
+  border-color: #0b1f33;
+}
+
+.q-dial-clear {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin-bottom: 0;
+}
+
+.q-dial-clear.is-disabled,
+.q-dial-clear:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 /* ---- 7-game slate ---- */
 .q-slate {
   background: var(--bg-panel);

@@ -10,6 +10,8 @@
     zoomTR: false,
     search: "",
     sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "mi" | "name"
+    // Five code dials ("" = any): [tier, big-win, winnability, downside, class]
+    codeDial: ["", "", "", "", ""],
     selected: "West Field",
     compareOn: false,   // toggle: show checkboxes to pick teams for compare
     compare: [],        // up to 4 school names
@@ -22,6 +24,13 @@
   };
 
   const SLATE_N = 7;
+  const CODE_DIALS = [
+    { key: "tier", label: "Tier", opts: ["1", "2", "3", "4", "5", "6", "7", "8", "9"] },
+    { key: "big", label: "Rating Impact", opts: ["A", "B", "C", "D", "E", "F"] },
+    { key: "win", label: "Winnability", opts: ["A", "B", "C", "D", "E", "F"] },
+    { key: "down", label: "Risk", opts: ["A", "B", "C", "D", "E", "F"] },
+    { key: "cls", label: "Class", opts: ["6", "5", "4", "3", "2", "1"] },
+  ];
 
   const TIER_NAMES = {
     1: "Preferred Scheduling Target",
@@ -92,8 +101,13 @@
     },
     {
       q: "How do I read the 5-Character Code (e.g. 1BAB5)?",
-      tags: "code shorthand tier big win downside class winnability key breakdown",
+      tags: "code shorthand tier big win downside class winnability key breakdown dial filter",
       html: CODE_KEY_HTML,
+    },
+    {
+      q: "How do the code dials work?",
+      tags: "dial filter code tier win big downside class",
+      a: "The five dials under the filters match the five characters of the code: Tier · Rating Impact · Winnability · Risk · Class. Leave a dial on · to allow any grade. Set Winnability to A for ≥95% win odds, Tier to 1–3 for preferred targets, etc. Chart and table both respect the dials. Tap Clear to reset.",
     },
     {
       q: "How are the fit tiers (1–9) assigned?",
@@ -189,6 +203,39 @@
     return `${t.loc === "approx" ? "≈ " : ""}${Math.round(t.mi)} mi`;
   }
 
+  function codeDialActive() {
+    return (st.codeDial || []).some((c) => c);
+  }
+
+  function matchesCodeDial(code) {
+    const dial = st.codeDial || [];
+    const chars = String(code || "");
+    for (let i = 0; i < 5; i++) {
+      if (dial[i] && chars[i] !== dial[i]) return false;
+    }
+    return true;
+  }
+
+  function renderCodeDials() {
+    const dials = CODE_DIALS.map((d, i) => {
+      const cur = (st.codeDial && st.codeDial[i]) || "";
+      const opts = [
+        `<option value="">·</option>`,
+        ...d.opts.map((o) => `<option value="${o}" ${cur === o ? "selected" : ""}>${o}</option>`),
+      ].join("");
+      return `
+        <label class="q-dial ${cur ? "is-on" : ""}">
+          <span>${esc(d.label)}</span>
+          <select data-q-dial="${i}" aria-label="Filter code ${esc(d.label)}">${opts}</select>
+        </label>`;
+    }).join("");
+    return `
+      <div class="q-dial-row" role="group" aria-label="Filter by code">
+        ${dials}
+        <button type="button" class="q-chip q-dial-clear ${codeDialActive() ? "" : "is-disabled"}" data-q-dial-clear ${codeDialActive() ? "" : "disabled"}>Clear</button>
+      </div>`;
+  }
+
   function filteredTeams(all) {
     const q = st.search.trim().toLowerCase();
     const out = all.filter((x) => {
@@ -201,6 +248,7 @@
       if (st.quad !== "all" && x.q !== st.quad) return false;
       if (st.preset === "top30" && !x.top30) return false;
       if (st.preset === "leads" && !x.tag) return false;
+      if (!matchesCodeDial(x.code)) return false;
       if (q) {
         const hay = `${x.t} ${x.code} ${x.c27} ${x.r27} ${x.q} ${x.tag}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -368,11 +416,11 @@
     const bw = team.bw == null ? "" : `${team.bw >= 0 ? "+" : ""}${Number(team.bw).toFixed(2)} if we win by 4`;
     return `
       <div class="q-code-tiles" aria-label="How to read ${esc(team.code)}">
-        <div class="q-tile"><b>${esc(c1)}</b><span>Fit tier</span><small>${esc(tierName)}</small></div>
-        <div class="q-tile"><b>${esc(c2)}</b><span>Big-win lift</span><small>${esc(bw)}</small></div>
+        <div class="q-tile"><b>${esc(c1)}</b><span>Tier</span><small>${esc(tierName)}</small></div>
+        <div class="q-tile"><b>${esc(c2)}</b><span>Rating Impact</span><small>${esc(bw)}</small></div>
         <div class="q-tile"><b>${esc(c3)}</b><span>Winnability</span><small>${team.pw}% win odds</small></div>
-        <div class="q-tile"><b>${esc(c4)}</b><span>Downside</span><small>${Number(team.dn).toFixed(2)} expected loss</small></div>
-        <div class="q-tile"><b>${esc(c5)}</b><span>Draft class</span><small>filter only</small></div>
+        <div class="q-tile"><b>${esc(c4)}</b><span>Risk</span><small>${Number(team.dn).toFixed(2)} expected loss</small></div>
+        <div class="q-tile"><b>${esc(c5)}</b><span>Class</span><small>filter only</small></div>
       </div>
       <p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>`;
   }
@@ -614,8 +662,8 @@
       ["2027 Forecast", (t) => t.fc.toFixed(1), "fc", "high"],
       ["Win odds", (t) => `${t.pw}%`, "pw", "high"],
       ["E[Δr] (rating gain)", (t) => `${t.ev >= 0 ? "+" : ""}${t.ev.toFixed(3)}`, "ev", "high"],
-      ["Big-win lift", (t) => (t.bw == null ? "n/a" : `${t.bw >= 0 ? "+" : ""}${Number(t.bw).toFixed(2)}`), "bw", "high"],
-      ["Downside (lower = safer)", (t) => Number(t.dn).toFixed(3), "dn", "low"],
+      ["Rating Impact", (t) => (t.bw == null ? "n/a" : `${t.bw >= 0 ? "+" : ""}${Number(t.bw).toFixed(2)}`), "bw", "high"],
+      ["Risk (lower = safer)", (t) => Number(t.dn).toFixed(3), "dn", "low"],
       ["Stability (grade · RMS)", (t) => `${esc(t.stab)} · ${t.rms.toFixed(1)}`, "rms", "low"],
       ["Robust (of 4)", (t) => `${t.rob}/4`, "rob", "high"],
       ["Top 30 rank", (t) => (t.top30 ? `#${t.top30}` : "—"), "top30", "low"],
@@ -769,6 +817,7 @@
               <option value="name" ${st.sort === "name" ? "selected" : ""}>Sort: A–Z</option>
             </select>
           </div>
+          ${renderCodeDials()}
         </div>
 
         <div class="q-plot-card">
@@ -873,6 +922,21 @@
     });
     rootEl.querySelector("#q-sort")?.addEventListener("change", (e) => {
       st.sort = e.target.value || "top30";
+      render(rootEl, tabsHtml);
+    });
+    rootEl.querySelectorAll("[data-q-dial]").forEach((sel) => {
+      sel.addEventListener("change", (e) => {
+        const i = Number(sel.getAttribute("data-q-dial"));
+        if (!Array.isArray(st.codeDial) || st.codeDial.length !== 5) {
+          st.codeDial = ["", "", "", "", ""];
+        }
+        if (!Number.isFinite(i) || i < 0 || i > 4) return;
+        st.codeDial[i] = e.target.value || "";
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelector("[data-q-dial-clear]")?.addEventListener("click", () => {
+      st.codeDial = ["", "", "", "", ""];
       render(rootEl, tabsHtml);
     });
     // Compare checkboxes: stop the click from also selecting the row.
