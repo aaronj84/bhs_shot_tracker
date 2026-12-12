@@ -7904,6 +7904,35 @@ body.club-view .app-main {
   font-size: 0.82rem;
 }
 
+.q-slate-game td {
+  vertical-align: top;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.q-slate-breakdown .q-code-tiles {
+  margin: 0.4rem 0 0;
+  gap: 0.28rem;
+}
+
+.q-slate-breakdown .q-tile {
+  padding: 0.28rem 0.22rem;
+}
+
+.q-slate-breakdown .q-tile b {
+  font-size: 0.95rem;
+}
+
+.q-slate-breakdown .q-tile span {
+  font-size: 0.55rem;
+}
+
+.q-slate-breakdown .q-tile small,
+.q-slate-breakdown .q-tile-impact small {
+  font-size: 0.52rem;
+  line-height: 1.3;
+}
+
 .q-slate-note,
 .q-slate-status {
   margin: 0.45rem 0 0;

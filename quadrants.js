@@ -520,7 +520,9 @@
     return "class";
   }
 
-  function codeTiles(team) {
+  function codeTiles(team, opts) {
+    if (!team) return "";
+    const showHint = !opts || opts.hint !== false;
     const [c1, c2, c3, c4, c5] = String(team.code || "").split("");
     const tierName = TIER_NAMES[Number(c1)] || "";
     const impactLines =
@@ -536,7 +538,7 @@
         <div class="q-tile"><b>${esc(c4)}</b><span>Risk</span><small>${esc(riskLine)}</small></div>
         <div class="q-tile"><b>${esc(c5)}</b><span>Class</span><small>${esc(classLabel(team, c5))}</small></div>
       </div>
-      <p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>`;
+      ${showHint ? `<p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>` : ""}`;
   }
 
   function toggleCompare(name) {
@@ -661,18 +663,22 @@
     const losses = r.record?.losses ?? Math.max(0, (r.games || []).length - wins);
     const cappedN = r.record?.capped_margins ?? (r.games || []).filter((g) => Math.abs(g.margin) > 4).length;
     const neighbor = slateNeighborLine(r);
+    const byName = new Map(((root.QUADRANTS_DATA && root.QUADRANTS_DATA.teams) || []).map((t) => [t.t, t]));
     const gameRows = (r.games || [])
       .map((g, i) => {
         const m = Number(g.margin);
         const mLabel = Number.isFinite(m) ? (m > 0 ? `+${m}` : String(m)) : "—";
         const mClass = m > 0 ? "is-pos" : m < 0 ? "is-neg" : "";
         const capped = Number.isFinite(m) && Math.abs(m) > 4;
+        const team = byName.get(g.opponent);
+        const tiles = team ? codeTiles(team, { hint: false }) : "";
         return `
-          <tr>
+          <tr class="q-slate-game">
             <td class="q-slate-n">${i + 1}</td>
             <td>
-              <div class="q-td-team">${esc(g.opponent)}</div>
+              <div class="q-td-team">${esc(g.opponent)}${team?.code ? ` <code class="q-code-sm">${esc(team.code)}</code>` : ""}</div>
               <div class="q-td-sub">${esc(g.score || "")}${g.opp_rating != null ? ` · opp ${Number(g.opp_rating).toFixed(1)}` : ""}${capped ? " · capped at 4" : ""}</div>
+              ${tiles}
             </td>
             <td class="q-num ${mClass}">${esc(mLabel)}</td>
           </tr>`;
