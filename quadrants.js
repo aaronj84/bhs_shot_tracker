@@ -13,9 +13,15 @@
     selected: "West Field",
     compareOn: false,   // toggle: show checkboxes to pick teams for compare
     compare: [],        // up to 4 school names
+    slate: Array.from({ length: 7 }, () => ({ opp: "", margin: 2 })),
+    slateBusy: false,
+    slateError: "",
+    slateResult: null,  // last Calc Impact payload
     faqSearch: "",
     faqOpenAll: false,
   };
+
+  const SLATE_N = 7;
 
   const TIER_NAMES = {
     1: "Preferred Scheduling Target",
@@ -124,6 +130,14 @@
       a: [
         "Tap the Compare chip to turn compare mode on. Checkboxes appear on each row — pick up to 4 schools (or use + Compare on a school's card). Turn Compare off to hide the boxes; your picks stay until you Clear.",
         "In each row, the best value is highlighted: highest win odds, E[Δr], big-win lift, forecast, and robustness; lowest downside, RMS (steadiest), and distance (closest). Top 30 rank: lower is better.",
+      ],
+    },
+    {
+      q: "What is the 7-Game Slate / Calc Impact?",
+      tags: "slate preseason non-region margin calc impact score rating seed",
+      a: [
+        "Fill all 7 non-region slots with an opponent and a predicted margin of victory (+2 = we win by 2, −2 = we lose by 2; default +2). Tap Calc Impact to score the whole slate against the live MaxPreps season graph.",
+        "Impact is the change in Brighton's rating and class seed after adding those 7 results. The Freeman scorer caps margin at 4 goals, so 8–0 and 4–0 look almost the same. This does not replace our region games — it adds the slate on top of the current season data.",
       ],
     },
     {
@@ -403,13 +417,125 @@
         ${codeTiles(team)}
         <p class="q-detail-why">${esc(team.why)}</p>
         <p class="q-detail-hist">23–26 ratings: ${esc(team.hist)} · Robust: ${team.rob}/4</p>
-        ${
-          st.compareOn
-            ? `<div class="q-detail-actions">
-          <button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ In compare" : "+ Compare"}</button>
-        </div>`
-            : ""
-        }
+        <div class="q-detail-actions">
+          ${
+            st.compareOn
+              ? `<button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ In compare" : "+ Compare"}</button>`
+              : ""
+          }
+          <button type="button" class="q-chip" data-q-slate-add="${esc(team.t)}">+ Slate</button>
+        </div>
+      </section>`;
+  }
+
+  function emptySlateSlot() {
+    return { opp: "", margin: 2 };
+  }
+
+  function ensureSlate() {
+    if (!Array.isArray(st.slate) || st.slate.length !== SLATE_N) {
+      st.slate = Array.from({ length: SLATE_N }, emptySlateSlot);
+    }
+  }
+
+  function addToSlate(name) {
+    ensureSlate();
+    if (st.slate.some((s) => s.opp === name)) return false;
+    const i = st.slate.findIndex((s) => !s.opp);
+    if (i < 0) return false;
+    st.slate[i] = { opp: name, margin: st.slate[i].margin ?? 2 };
+    st.slateResult = null;
+    st.slateError = "";
+    return true;
+  }
+
+  function fillSlateFromTop30(all) {
+    ensureSlate();
+    const tops = all
+      .filter((t) => t.top30 > 0 && !t.is6a && !t.r5)
+      .sort((a, b) => a.top30 - b.top30)
+      .slice(0, SLATE_N);
+    st.slate = Array.from({ length: SLATE_N }, (_, i) => ({
+      opp: tops[i] ? tops[i].t : "",
+      margin: 2,
+    }));
+    st.slateResult = null;
+    st.slateError = "";
+  }
+
+  function renderSlate(all) {
+    ensureSlate();
+    const names = all
+      .slice()
+      .sort((a, b) => a.t.localeCompare(b.t))
+      .map((t) => t.t);
+    const filled = st.slate.filter((s) => s.opp).length;
+    const rows = st.slate
+      .map((slot, i) => {
+        const opts = [
+          `<option value="">— pick school —</option>`,
+          ...names.map(
+            (n) =>
+              `<option value="${esc(n)}" ${slot.opp === n ? "selected" : ""}>${esc(n)}</option>`
+          ),
+        ].join("");
+        return `
+          <tr>
+            <td class="q-slate-n">${i + 1}</td>
+            <td>
+              <select class="q-slate-opp" data-q-slate-opp="${i}" aria-label="Slate opponent ${i + 1}">
+                ${opts}
+              </select>
+            </td>
+            <td>
+              <input type="number" class="q-slate-margin" data-q-slate-margin="${i}" value="${Number(slot.margin)}" step="1" inputmode="numeric" aria-label="Margin vs opponent ${i + 1}" />
+            </td>
+          </tr>`;
+      })
+      .join("");
+
+    let resultHtml = "";
+    if (st.slateBusy) {
+      resultHtml = `<p class="muted q-slate-status">Calculating impact…</p>`;
+    } else if (st.slateError) {
+      resultHtml = `<p class="q-slate-error">${esc(st.slateError)}</p>`;
+    } else if (st.slateResult) {
+      const r = st.slateResult;
+      const dClass = r.rating_delta > 0.05 ? "is-pos" : r.rating_delta < -0.05 ? "is-neg" : "";
+      const seedWord =
+        r.rank_delta > 0 ? `up ${r.rank_delta} seed` : r.rank_delta < 0 ? `down ${Math.abs(r.rank_delta)} seed` : "same seed";
+      resultHtml = `
+        <div class="q-slate-result" aria-live="polite">
+          <div class="q-stat-strip">
+            <div><span>Rating</span><strong>${r.rating_before.toFixed(2)} → ${r.rating_after.toFixed(2)}</strong></div>
+            <div><span>Δ Rating</span><strong class="${dClass}">${r.rating_delta >= 0 ? "+" : ""}${r.rating_delta.toFixed(3)}</strong></div>
+            <div><span>Class seed</span><strong>#${r.rank_before} → #${r.rank_after}</strong></div>
+            <div><span>Δ Seed</span><strong class="${r.rank_delta > 0 ? "is-pos" : r.rank_delta < 0 ? "is-neg" : ""}">${esc(seedWord)}</strong></div>
+          </div>
+          <p class="muted q-slate-note">Added to the live MaxPreps graph${r.as_of ? ` (as of ${esc(r.as_of)})` : ""}. Margin capped at 4 by the scorer. Not a full 2027 forecast.</p>
+        </div>`;
+    }
+
+    return `
+      <section class="q-slate" aria-label="7-game non-region slate">
+        <div class="q-slate-head">
+          <h3>7-Game Slate <span class="q-slate-count">${filled}/${SLATE_N}</span></h3>
+          <div class="q-slate-head-actions">
+            <button type="button" class="q-chip" data-q-slate-fill-top>Fill Top 7</button>
+            <button type="button" class="q-chip" data-q-slate-clear>Clear</button>
+          </div>
+        </div>
+        <p class="muted q-slate-lead">Predicted margin only (+2 = win by 2, −2 = lose by 2). Then tap Calc Impact.</p>
+        <div class="q-slate-wrap">
+          <table class="q-slate-table">
+            <thead><tr><th>#</th><th>Opponent</th><th>Margin</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="q-slate-actions">
+          <button type="button" class="btn btn-primary q-slate-calc" data-q-slate-calc ${st.slateBusy || filled < SLATE_N ? "disabled" : ""}>${st.slateBusy ? "Calculating…" : "Calc Impact"}</button>
+        </div>
+        ${resultHtml}
       </section>`;
   }
 
@@ -595,6 +721,7 @@
             ? `<p class="muted q-compare-hint">Compare is on — tick schools in the table (up to 4).</p>`
             : ""
         }
+        ${renderSlate(data.teams)}
 
         <div class="q-table-wrap">
           <table class="q-table ${st.compareOn ? "q-table-cmp" : ""}">
@@ -710,6 +837,111 @@
     rootEl.querySelector("[data-q-cmp-clear]")?.addEventListener("click", () => {
       st.compare = [];
       render(rootEl, tabsHtml);
+    });
+
+    // 7-game slate
+    rootEl.querySelectorAll("[data-q-slate-opp]").forEach((sel) => {
+      sel.addEventListener("change", (e) => {
+        const i = Number(sel.getAttribute("data-q-slate-opp"));
+        if (!Number.isFinite(i) || !st.slate[i]) return;
+        st.slate[i].opp = e.target.value || "";
+        st.slateResult = null;
+        st.slateError = "";
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-slate-margin]").forEach((inp) => {
+      inp.addEventListener("change", (e) => {
+        const i = Number(inp.getAttribute("data-q-slate-margin"));
+        if (!Number.isFinite(i) || !st.slate[i]) return;
+        const v = Number(e.target.value);
+        st.slate[i].margin = Number.isFinite(v) ? Math.round(v) : 2;
+        st.slateResult = null;
+        st.slateError = "";
+        // Don't re-render on every margin tweak — keeps focus; just clear stale result display
+        const status = rootEl.querySelector(".q-slate-result, .q-slate-error");
+        if (status) status.remove();
+        const calc = rootEl.querySelector("[data-q-slate-calc]");
+        const filled = st.slate.filter((s) => s.opp).length;
+        if (calc) calc.disabled = st.slateBusy || filled < SLATE_N;
+      });
+    });
+    rootEl.querySelectorAll("[data-q-slate-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.getAttribute("data-q-slate-add");
+        if (!addToSlate(name)) {
+          st.slateError = st.slate.some((s) => s.opp === name)
+            ? `${name} is already on the slate.`
+            : "Slate is full (7/7). Clear a slot first.";
+        }
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelector("[data-q-slate-fill-top]")?.addEventListener("click", () => {
+      fillSlateFromTop30(data.teams);
+      render(rootEl, tabsHtml);
+    });
+    rootEl.querySelector("[data-q-slate-clear]")?.addEventListener("click", () => {
+      st.slate = Array.from({ length: SLATE_N }, emptySlateSlot);
+      st.slateResult = null;
+      st.slateError = "";
+      render(rootEl, tabsHtml);
+    });
+    rootEl.querySelector("[data-q-slate-calc]")?.addEventListener("click", async () => {
+      ensureSlate();
+      // Pull latest margin values from the DOM (change events may not have flushed)
+      rootEl.querySelectorAll("[data-q-slate-margin]").forEach((inp) => {
+        const i = Number(inp.getAttribute("data-q-slate-margin"));
+        if (!Number.isFinite(i) || !st.slate[i]) return;
+        const v = Number(inp.value);
+        st.slate[i].margin = Number.isFinite(v) ? Math.round(v) : 2;
+      });
+      const games = st.slate.map((s) => ({ opponent: s.opp, margin: s.margin }));
+      if (games.some((g) => !g.opponent) || games.length !== SLATE_N) {
+        st.slateError = "Fill all 7 opponent slots before calculating.";
+        render(rootEl, tabsHtml);
+        return;
+      }
+      const uniq = new Set(games.map((g) => g.opponent));
+      if (uniq.size !== SLATE_N) {
+        st.slateError = "Each of the 7 opponents must be different.";
+        render(rootEl, tabsHtml);
+        return;
+      }
+      const api = root.ShotAPI;
+      if (!api || typeof api.mpWhatIf !== "function") {
+        st.slateError = "Scenarios API is not loaded. Sign in with the staff PIN and reload.";
+        render(rootEl, tabsHtml);
+        return;
+      }
+      st.slateBusy = true;
+      st.slateError = "";
+      st.slateResult = null;
+      render(rootEl, tabsHtml);
+      try {
+        const res = await api.mpWhatIf({ mode: "slate", games });
+        if (!res.ok) {
+          st.slateError = res.error || "Calc Impact failed.";
+        } else {
+          const body = res.data || {};
+          const r = body.result || {};
+          st.slateResult = {
+            rating_before: Number(r.rating_before) || 0,
+            rating_after: Number(r.rating_after) || 0,
+            rating_delta: Number(r.rating_delta) || 0,
+            rank_before: Number(r.rank_before) || 0,
+            rank_after: Number(r.rank_after) || 0,
+            rank_delta: Number(r.rank_delta) || 0,
+            as_of: body.as_of || null,
+            games: r.games || [],
+          };
+        }
+      } catch (err) {
+        st.slateError = err && err.message ? err.message : "Calc Impact failed.";
+      }
+      st.slateBusy = false;
+      render(rootEl, tabsHtml);
+      rootEl.querySelector(".q-slate")?.scrollIntoView({ block: "nearest" });
     });
     rootEl.querySelectorAll("[data-q-pick]").forEach((el) => {
       el.addEventListener("click", () => {

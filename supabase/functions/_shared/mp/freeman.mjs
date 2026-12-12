@@ -268,6 +268,22 @@ export function dropWinsVs(games, team, opponent) {
 }
 
 /**
+ * Convert a signed margin of victory (from `team`'s view) into goals + PK flag.
+ * +2 → 2-0 win; -2 → 0-2 loss; 0 → level score won on PKs (Utah has no ties).
+ * @param {number} margin
+ * @returns {{ goalsFor: number, goalsAgainst: number, pkWin: boolean|null }}
+ */
+export function marginToScore(margin) {
+  const m = Math.round(Number(margin));
+  if (!Number.isFinite(m)) {
+    throw new Error("margin must be a number");
+  }
+  if (m === 0) return { goalsFor: 0, goalsAgainst: 0, pkWin: true };
+  if (m > 0) return { goalsFor: m, goalsAgainst: 0, pkWin: null };
+  return { goalsFor: 0, goalsAgainst: Math.abs(m), pkWin: null };
+}
+
+/**
  * Effect of one hypothetical result on `team`'s rating and class seed.
  *
  * @param {Game[]} games
@@ -304,6 +320,76 @@ export function whatIf(games, team, opponent, goalsFor, goalsAgainst, opts = {})
     opponent,
     opp_rating: round4(baseR[opponent]),
     score: scoreLabel(goalsFor, goalsAgainst, pkWin),
+    rating_before: round4(baseR[team] ?? 0),
+    rating_after: round4(newR[team] ?? 0),
+    rating_delta: round4((newR[team] ?? 0) - (baseR[team] ?? 0)),
+    rank_before: baseRank,
+    rank_after: newRank,
+    rank_delta: baseRank - newRank,
+  };
+}
+
+/**
+ * Effect of adding several hypothetical results (one re-rate).
+ * Each entry: { opponent, margin } or { opponent, goalsFor, goalsAgainst, pkWin? }.
+ *
+ * @param {Game[]} games
+ * @param {string} team
+ * @param {Array<{ opponent: string, margin?: number, goalsFor?: number, goalsAgainst?: number, pkWin?: boolean|null }>} results
+ * @param {{ classes?: Record<string, string>|null, ratingOpts?: object, baseline?: { ratings: Record<string, number>, rank: number }|null }} [opts]
+ */
+export function whatIfMany(games, team, results, opts = {}) {
+  const classes = opts.classes ?? null;
+  const ratingOpts = opts.ratingOpts || MAXPREPS_RATING_OPTS;
+  const pool = poolFor(team, classes);
+
+  let baseR;
+  let baseRank;
+  if (opts.baseline) {
+    baseR = opts.baseline.ratings;
+    baseRank = opts.baseline.rank;
+  } else {
+    baseR = marginPowerRating(games, ratingOpts);
+    baseRank = rankInPool(team, baseR, pool);
+  }
+
+  let graph = games;
+  const gamesOut = [];
+  for (const r of results) {
+    const opponent = String(r.opponent || "").trim();
+    if (!opponent) throw new Error("each result needs an opponent");
+    let gf;
+    let ga;
+    let pkWin;
+    if (r.margin != null && r.goalsFor == null && r.goalsAgainst == null) {
+      const scored = marginToScore(r.margin);
+      gf = scored.goalsFor;
+      ga = scored.goalsAgainst;
+      pkWin = scored.pkWin;
+    } else {
+      gf = Math.round(Number(r.goalsFor));
+      ga = Math.round(Number(r.goalsAgainst));
+      pkWin = r.pkWin ?? null;
+      if (!Number.isFinite(gf) || !Number.isFinite(ga) || gf < 0 || ga < 0) {
+        throw new Error(`bad score for ${opponent}`);
+      }
+      if (gf === ga && pkWin == null) pkWin = true;
+    }
+    graph = addGame(graph, team, opponent, gf, ga, { pkWin });
+    gamesOut.push({
+      opponent,
+      margin: gf === ga ? 0 : gf - ga,
+      score: scoreLabel(gf, ga, pkWin),
+      opp_rating: round4(baseR[opponent]),
+    });
+  }
+
+  const newR = marginPowerRating(graph, ratingOpts);
+  const newRank = rankInPool(team, newR, pool);
+
+  return {
+    model: "freeman",
+    games: gamesOut,
     rating_before: round4(baseR[team] ?? 0),
     rating_after: round4(newR[team] ?? 0),
     rating_delta: round4((newR[team] ?? 0) - (baseR[team] ?? 0)),

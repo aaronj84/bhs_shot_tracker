@@ -9,11 +9,13 @@ import {
   MAXPREPS_RATING_OPTS,
   dropForfeits,
   marginPowerRating,
+  marginToScore,
   poolFor,
   rankInPool,
   resultSign,
   swapResult,
   whatIf,
+  whatIfMany,
 } from "../../supabase/functions/_shared/mp/freeman.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -93,6 +95,45 @@ describe("freeman marginPowerRating", () => {
     expect(got.rank_after).toBe(expected.rank_after);
     expect(got.rating_before).toBeCloseTo(expected.rating_before, 4);
     expect(got.rating_after).toBeCloseTo(expected.rating_after, 4);
+  });
+});
+
+describe("freeman margin slate", () => {
+  it("maps signed margins to scores", () => {
+    expect(marginToScore(2)).toEqual({ goalsFor: 2, goalsAgainst: 0, pkWin: null });
+    expect(marginToScore(-2)).toEqual({ goalsFor: 0, goalsAgainst: 2, pkWin: null });
+    expect(marginToScore(0)).toEqual({ goalsFor: 0, goalsAgainst: 0, pkWin: true });
+  });
+
+  it("stacks seven margin results in one re-rate", () => {
+    const classes = Object.fromEntries(
+      snapshot.teams
+        .filter((t) => t.classification)
+        .map((t) => [t.display_name, t.classification]),
+    );
+    const slate = [
+      { opponent: "West Field", margin: 2 },
+      { opponent: "East", margin: 2 },
+      { opponent: "Uintah", margin: 2 },
+      { opponent: "Cedar", margin: 2 },
+      { opponent: "Viewmont", margin: 2 },
+      { opponent: "Morgan", margin: 2 },
+      { opponent: "Highland", margin: 2 },
+    ];
+    const got = whatIfMany(snapshot.games, "Brighton", slate, {
+      classes,
+      ratingOpts: RATING_OPTS,
+    });
+    expect(got.games).toHaveLength(7);
+    expect(got.games[0].score).toBe("2-0");
+    expect(got.rating_after).toBeGreaterThan(got.rating_before);
+    expect(got.rating_delta).toBeGreaterThan(0);
+    // One stacked call should beat (or match) doing nothing
+    const one = whatIf(snapshot.games, "Brighton", "West Field", 2, 0, {
+      classes,
+      ratingOpts: RATING_OPTS,
+    });
+    expect(got.rating_delta).toBeGreaterThan(one.rating_delta);
   });
 });
 

@@ -5,6 +5,7 @@
  *   { mode: "ask", question, history? }  — Gemini parses + Freeman + Gemini narrates
  *   { mode: "baseline", team? }
  *   { mode: "add", team?, opponent, goals_for, goals_against, pk_win? }
+ *   { mode: "slate", team?, games: [{ opponent, margin }] }  — up to 7; margin +2 = 2-0, -2 = 0-2
  *   { mode: "swap", team?, drop, add, goals_for, goals_against, pk_win? }
  *   pk_win is required when the score is level (UHSAA games go to PKs).
  *   Ratings are on the MaxPreps RTG scale (MAXPREPS_RATING_OPTS).
@@ -22,6 +23,7 @@ import {
   rankInPool,
   standings,
   whatIf,
+  whatIfMany,
   swapResult,
 } from "../_shared/mp/freeman.mjs";
 import {
@@ -423,6 +425,49 @@ Deno.serve(async (req) => {
       });
     }
 
+    if (mode === "slate") {
+      const raw = Array.isArray(body.games) ? body.games : [];
+      if (raw.length < 1 || raw.length > 7) {
+        return jsonResponse({ error: "slate needs 1–7 games with opponent + margin" }, 400);
+      }
+      const slate = [];
+      const seen = new Set<string>();
+      for (const row of raw) {
+        const opponent = resolveTeamName(String(row?.opponent || "").trim(), loaded.teams);
+        const margin = Number(row?.margin);
+        if (!opponent) {
+          return jsonResponse({ error: `Unknown opponent: ${String(row?.opponent || "").trim() || "(blank)"}` }, 400);
+        }
+        if (!Number.isFinite(margin)) {
+          return jsonResponse({ error: `Margin for ${opponent} must be a number (e.g. 2 or -2)` }, 400);
+        }
+        if (seen.has(opponent)) {
+          return jsonResponse({ error: `Duplicate opponent in slate: ${opponent}` }, 400);
+        }
+        seen.add(opponent);
+        slate.push({ opponent, margin: Math.round(margin) });
+      }
+      try {
+        const result = whatIfMany(loaded.games, team, slate, {
+          classes,
+          ratingOpts: RATING_OPTS,
+          baseline: { ratings, rank: baseline.rank },
+        });
+        return jsonResponse({
+          ok: true,
+          mode,
+          baseline,
+          result,
+          ...meta(loaded),
+        });
+      } catch (e) {
+        return jsonResponse(
+          { error: e instanceof Error ? e.message : "Slate scoring failed" },
+          400,
+        );
+      }
+    }
+
     if (mode === "swap") {
       const drop = String(body.drop || "").trim();
       const add = String(body.add || "").trim();
@@ -455,7 +500,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    return jsonResponse({ error: "mode must be ask, baseline, add, swap, or teams" }, 400);
+    return jsonResponse({ error: "mode must be ask, baseline, add, slate, swap, or teams" }, 400);
   } catch (e) {
     return jsonResponse(
       { error: e instanceof Error ? e.message : "Scenario failed" },
