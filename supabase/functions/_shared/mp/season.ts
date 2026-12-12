@@ -5,6 +5,12 @@
  */
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import seasonSnapshot from "./season_snapshot.json" with { type: "json" };
+import {
+  DRAFT_CLASSES_2027,
+  DRAFT_CLASSES_2027_META,
+} from "./draft_classes_2027.ts";
+
+export { DRAFT_CLASSES_2027_META };
 
 export type Game = {
   date: string;
@@ -48,6 +54,13 @@ export function classesFromTeams(teams: TeamRow[]): Record<string, string> {
     if (t.display_name && t.classification) out[t.display_name] = t.classification;
   }
   return out;
+}
+
+/** Overlay UHSAA Dec. 9 2027–29 draft classes on live MaxPreps classifications. */
+export function applyDraft2027Classes(
+  live: Record<string, string>,
+): Record<string, string> {
+  return { ...live, ...DRAFT_CLASSES_2027 };
 }
 
 export function ourTeamName(teams: TeamRow[], fallback = "Brighton"): string {

@@ -14,9 +14,14 @@ import {
   rankInPool,
   resultSign,
   swapResult,
+  priorSlateImpact,
+  buildTeamSpine,
+  slateOnRegionSpine,
   whatIf,
   whatIfMany,
 } from "../../supabase/functions/_shared/mp/freeman.mjs";
+import { BRIGHTON_REGION_SPINE_2027 } from "../../supabase/functions/_shared/mp/brighton_region_spine_2027.ts";
+import { BRIGHTON_PRESEASON_2026 } from "../../supabase/functions/_shared/mp/brighton_preseason_2026.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const fixtures = JSON.parse(
@@ -134,6 +139,71 @@ describe("freeman margin slate", () => {
       ratingOpts: RATING_OPTS,
     });
     expect(got.rating_delta).toBeGreaterThan(one.rating_delta);
+  });
+
+  it("measures 2026 preseason contribution by removing those games", () => {
+    const prior = [
+      { date: "2026-08-05", opponent: "Orem", goals_for: 5, goals_against: 0 },
+      { date: "2026-08-07", opponent: "Cedar", goals_for: 2, goals_against: 0 },
+      { date: "2026-08-11", opponent: "Hillcrest", goals_for: 7, goals_against: 0 },
+      { date: "2026-08-13", opponent: "Cyprus", goals_for: 8, goals_against: 0 },
+      { date: "2026-08-17", opponent: "Morgan", goals_for: 6, goals_against: 0 },
+    ];
+    const got = priorSlateImpact(snapshot.games, "Brighton", prior, {
+      ratingOpts: RATING_OPTS,
+    });
+    expect(got.n_dropped).toBe(5);
+    expect(got.record.wins).toBe(5);
+    expect(got.rating_with).toBeGreaterThan(got.rating_without);
+    expect(got.rating_delta).toBeGreaterThan(0.5);
+  });
+
+  it("scores a proposed slate on the Region 5 spine vs 2026 preseason", () => {
+    const slate = [
+      { opponent: "West Field", margin: 2 },
+      { opponent: "East", margin: 2 },
+      { opponent: "Cedar", margin: 2 },
+      { opponent: "Desert Hills", margin: 2 },
+      { opponent: "Uintah", margin: 2 },
+      { opponent: "Wasatch", margin: 2 },
+      { opponent: "Highland", margin: 2 },
+    ];
+    const scored = slateOnRegionSpine(
+      snapshot.games,
+      "Brighton",
+      BRIGHTON_REGION_SPINE_2027,
+      slate,
+      {
+        ratingOpts: RATING_OPTS,
+        priorSlate: BRIGHTON_PRESEASON_2026,
+        priorMeta: { label: "2026 preseason" },
+      },
+    );
+    const { result, prior_preseason: prior } = scored;
+    expect(result.games).toHaveLength(7);
+    expect(result.games.every((g) => typeof g.game_delta === "number")).toBe(true);
+    expect(result.rating_after).toBeGreaterThan(result.rating_before);
+    expect(result.rating_delta_per_game).toBeCloseTo(result.rating_delta / 7, 4);
+    expect(prior).toBeTruthy();
+    expect(prior.games).toHaveLength(5);
+    expect(prior.rating_before).toBeCloseTo(result.rating_before, 4);
+    expect(prior.vs_proposed_delta).toBeCloseTo(
+      result.rating_delta - prior.rating_delta,
+      4,
+    );
+    // Leave-one-out deltas should roughly sum near total Δ (interactions ≠ exact)
+    const sumLeaveOne = result.games.reduce((s, g) => s + g.game_delta, 0);
+    expect(sumLeaveOne).toBeGreaterThan(0);
+  });
+
+  it("builds an 8–2 Region 5 spine with no leftover Brighton games", () => {
+    const spine = buildTeamSpine(snapshot.games, "Brighton", BRIGHTON_REGION_SPINE_2027);
+    const brighton = spine.filter((g) => g.home === "Brighton" || g.away === "Brighton");
+    expect(brighton).toHaveLength(10);
+    const wins = brighton.filter((g) =>
+      g.home === "Brighton" ? g.home_score > g.away_score : g.away_score > g.home_score,
+    );
+    expect(wins).toHaveLength(8);
   });
 });
 

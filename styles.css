@@ -8161,6 +8161,103 @@ body.club-view .app-main {
   color: var(--text-muted);
 }
 
+.q-slate-prior {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.55rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.q-slate-prior-head {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.q-slate-prior-games {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.q-slate-prior-vs {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.q-stat-strip .q-stat-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.q-text-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.q-y2026-head h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.q-y2026-head .muted {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.q-y2026-codes-lead {
+  margin: 0.65rem 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.q-y2026-game {
+  margin: 0 0 0.55rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.q-y2026-opp {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.q-y2026-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.q-y2026-game .q-code-tiles {
+  margin-top: 0.4rem;
+}
+
+.q-y2026-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
 .q-slate-breakdown-h {
   margin: 0.65rem 0 0.25rem;
   font-size: 0.78rem;

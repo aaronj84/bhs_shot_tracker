@@ -29,6 +29,7 @@
     { id: "list", label: "List" },
     { id: "compare", label: "Compare" },
     { id: "slate", label: "Slate" },
+    { id: "y2026", label: "2026" },
     { id: "defs", label: "FAQ" },
   ];
 
@@ -749,15 +750,82 @@
   }
 
   function slateHeadline(r) {
-    const d = r.rating_delta;
+    const d = Number(r.rating_delta) || 0;
     const lift =
       d >= 1.5 ? "Big rating lift" : d >= 0.5 ? "Solid rating lift" : d >= 0.1 ? "Small rating lift" : d > -0.1 ? "Basically flat" : d > -0.5 ? "Small rating hit" : "Rating hit";
-    let seed;
-    if (r.rank_delta > 0) seed = `moves Brighton up ${r.rank_delta} seed${r.rank_delta === 1 ? "" : "s"} to #${r.rank_after}`;
-    else if (r.rank_delta < 0) seed = `drops Brighton ${Math.abs(r.rank_delta)} seed${Math.abs(r.rank_delta) === 1 ? "" : "s"} to #${r.rank_after}`;
-    else seed = `keeps Brighton at #${r.rank_after}`;
-    const cls = r.classification ? ` in ${r.classification}` : "";
-    return `${lift} (${d >= 0 ? "+" : ""}${d.toFixed(2)}) — ${seed}${cls}.`;
+    return `${lift} (${d >= 0 ? "+" : ""}${d.toFixed(2)}) from this preseason slate.`;
+  }
+
+  function priorPreseasonBlock(prior) {
+    if (!prior || prior.rating_delta == null) return "";
+    const d = Number(prior.rating_delta);
+    const per = Number(prior.rating_delta_per_game);
+    const vs = Number(prior.vs_proposed_delta);
+    const vsPer = Number(prior.vs_proposed_per_game);
+    const vsLine = Number.isFinite(vs)
+      ? vs > 0.05
+        ? `This slate is <strong>${vs.toFixed(2)} better</strong> total${Number.isFinite(vsPer) ? ` (${vsPer >= 0 ? "+" : ""}${vsPer.toFixed(2)}/game)` : ""} than 2026 preseason.`
+        : vs < -0.05
+          ? `This slate is <strong>${Math.abs(vs).toFixed(2)} behind</strong> total${Number.isFinite(vsPer) ? ` (${vsPer >= 0 ? "+" : ""}${vsPer.toFixed(2)}/game)` : ""} 2026 preseason.`
+          : `About even with 2026 preseason.`
+      : "";
+    const games = (prior.games || [])
+      .map((g) => {
+        const m = g.margin > 0 ? `+${g.margin}` : g.margin;
+        const gd = g.game_delta != null ? ` Δ${Number(g.game_delta) >= 0 ? "+" : ""}${Number(g.game_delta).toFixed(2)}` : "";
+        return `${esc(g.opponent)} ${m}${gd}`;
+      })
+      .join(" · ");
+    return `
+      <div class="q-slate-prior">
+        <p class="q-slate-prior-head"><strong>2026 preseason on same spine</strong> · ${prior.record?.wins ?? "—"}–${prior.record?.losses ?? "—"} · Δ <strong class="${d >= 0 ? "is-pos" : "is-neg"}">${d >= 0 ? "+" : ""}${d.toFixed(2)}</strong>${Number.isFinite(per) ? ` <span class="muted">(${per >= 0 ? "+" : ""}${per.toFixed(2)}/game)</span>` : ""}</p>
+        <p class="q-slate-prior-games muted">${games || "Orem · Cedar · Hillcrest · Cyprus · Morgan"}</p>
+        ${vsLine ? `<p class="q-slate-prior-vs">${vsLine} See the <button type="button" class="q-text-link" data-q-panel="y2026">2026</button> tab for codes.</p>` : ""}
+      </div>`;
+  }
+
+  function renderPreseason2026(allTeams) {
+    const pack = root.PRESEASON_2026;
+    if (!pack || !Array.isArray(pack.games)) {
+      return `<section class="q-y2026"><p class="muted">2026 preseason data not loaded.</p></section>`;
+    }
+    const byName = new Map((allTeams || []).map((t) => [t.t, t]));
+    const imp = pack.impact || {};
+    const d = Number(imp.rating_delta);
+    const rows = pack.games
+      .map((g, i) => {
+        const team = byName.get(g.opponent);
+        const mLabel = g.margin > 0 ? `+${g.margin}` : String(g.margin);
+        const tiles = team ? codeTiles(team, { hint: false }) : `<p class="muted">No 2027 code for ${esc(g.opponent)}.</p>`;
+        return `
+          <article class="q-y2026-game">
+            <div class="q-y2026-game-top">
+              <div>
+                <h4 class="q-y2026-opp">${i + 1}. ${esc(g.opponent)}${team?.code ? ` <code class="q-code-sm ${quadBadgeClass(team.q)}">${esc(team.code)}</code>` : ""}</h4>
+                <p class="q-y2026-meta">${esc(g.date)} · ${esc(g.venue || "")} · ${esc(g.score)} <span class="q-num ${g.margin > 0 ? "is-pos" : ""}">(${esc(mLabel)})</span>${team ? ` · ${esc(quadShort(team.q))}` : ""}</p>
+              </div>
+            </div>
+            ${tiles}
+            ${g.coach_note ? `<p class="q-y2026-note">${esc(g.coach_note)}</p>` : ""}
+          </article>`;
+      })
+      .join("");
+
+    return `
+      <section class="q-y2026" aria-label="2026 preseason">
+        <div class="q-y2026-head">
+          <h3>2026 Preseason</h3>
+          <p class="muted">${esc(pack.note || "")}</p>
+        </div>
+        <div class="q-stat-strip" aria-label="2026 preseason rating impact">
+          <div><span>Record</span><strong>${imp.record?.wins ?? 5}–${imp.record?.losses ?? 0}</strong></div>
+          <div><span>Rating w/ slate</span><strong>${Number(imp.rating_with).toFixed(2)}</strong></div>
+          <div><span>Without those 5</span><strong>${Number(imp.rating_without).toFixed(2)}</strong></div>
+          <div><span>Δ Rating</span><strong class="${d >= 0 ? "is-pos" : "is-neg"}">${d >= 0 ? "+" : ""}${d.toFixed(2)}</strong></div>
+        </div>
+        <p class="q-y2026-codes-lead">Today’s <strong>2027 codes</strong> for those same opponents — how the slate would grade now:</p>
+        ${rows}
+      </section>`;
   }
 
   function slateNeighborLine(r) {
@@ -783,7 +851,9 @@
     const wins = r.record?.wins ?? (r.games || []).filter((g) => g.margin > 0 || String(g.score || "").includes("won on PKs")).length;
     const losses = r.record?.losses ?? Math.max(0, (r.games || []).length - wins);
     const cappedN = r.record?.capped_margins ?? (r.games || []).filter((g) => Math.abs(g.margin) > 4).length;
-    const neighbor = slateNeighborLine(r);
+    const prior = r.prior_preseason || null;
+    const perGame = Number(r.rating_delta_per_game);
+    const spineLabel = r.spine?.label || "2027 Region 5 (8–2)";
     const byName = new Map(((root.QUADRANTS_DATA && root.QUADRANTS_DATA.teams) || []).map((t) => [t.t, t]));
     const gameRows = (r.games || [])
       .map((g, i) => {
@@ -791,6 +861,9 @@
         const mLabel = Number.isFinite(m) ? (m > 0 ? `+${m}` : String(m)) : "—";
         const mClass = m > 0 ? "is-pos" : m < 0 ? "is-neg" : "";
         const capped = Number.isFinite(m) && Math.abs(m) > 4;
+        const gd = Number(g.game_delta);
+        const gdLabel = Number.isFinite(gd) ? `${gd >= 0 ? "+" : ""}${gd.toFixed(2)}` : "—";
+        const gdClass = Number.isFinite(gd) ? (gd > 0.02 ? "is-pos" : gd < -0.02 ? "is-neg" : "") : "";
         const team = byName.get(g.opponent);
         const tiles = team ? codeTiles(team, { hint: false }) : "";
         return `
@@ -798,32 +871,36 @@
             <td class="q-slate-n">${i + 1}</td>
             <td>
               <div class="q-td-team">${esc(g.opponent)}${team?.code ? ` <code class="q-code-sm">${esc(team.code)}</code>` : ""}</div>
-              <div class="q-td-sub">${esc(g.score || "")}${g.opp_rating != null ? ` · opp ${Number(g.opp_rating).toFixed(1)}` : ""}${capped ? " · capped at 4" : ""}</div>
+              <div class="q-td-sub">${esc(g.score || "")}${capped ? " · capped at 4" : ""}</div>
               ${tiles}
             </td>
             <td class="q-num ${mClass}">${esc(mLabel)}</td>
+            <td class="q-num ${gdClass}">${esc(gdLabel)}</td>
           </tr>`;
       })
       .join("");
+
+    const priorDelta = prior && prior.rating_delta != null ? Number(prior.rating_delta) : null;
+    const priorPer = prior && prior.rating_delta_per_game != null ? Number(prior.rating_delta_per_game) : null;
 
     return `
       <div class="q-slate-result" aria-live="polite">
         <p class="q-slate-headline">${esc(slateHeadline(r))}</p>
         <div class="q-stat-strip">
           <div><span>Slate W–L</span><strong>${wins}–${losses}</strong></div>
-          <div><span>Rating</span><strong>${r.rating_before.toFixed(2)} → ${r.rating_after.toFixed(2)}</strong></div>
-          <div><span>Δ Rating</span><strong class="${dClass}">${r.rating_delta >= 0 ? "+" : ""}${r.rating_delta.toFixed(2)}</strong></div>
-          <div><span>Class seed</span><strong>#${r.rank_before} → #${r.rank_after}</strong></div>
+          <div><span>On ${esc(spineLabel)}</span><strong>${r.rating_before.toFixed(2)} → ${r.rating_after.toFixed(2)}</strong></div>
+          <div><span>Δ This slate</span><strong class="${dClass}">${r.rating_delta >= 0 ? "+" : ""}${r.rating_delta.toFixed(2)}</strong>${Number.isFinite(perGame) ? `<small class="q-stat-sub">${perGame >= 0 ? "+" : ""}${perGame.toFixed(2)}/game</small>` : ""}</div>
+          <div><span>Δ 2026 pre</span><strong class="${priorDelta == null ? "" : priorDelta >= 0 ? "is-pos" : "is-neg"}">${priorDelta == null ? "—" : `${priorDelta >= 0 ? "+" : ""}${priorDelta.toFixed(2)}`}</strong>${priorPer != null ? `<small class="q-stat-sub">${priorPer >= 0 ? "+" : ""}${priorPer.toFixed(2)}/game</small>` : ""}</div>
         </div>
-        ${neighbor ? `<p class="q-slate-neighbors">${esc(neighbor)}</p>` : ""}
-        <h4 class="q-slate-breakdown-h">Game-by-game</h4>
+        ${priorPreseasonBlock(prior)}
+        <h4 class="q-slate-breakdown-h">Game-by-game impact</h4>
         <div class="q-slate-wrap">
           <table class="q-slate-table q-slate-breakdown">
-            <thead><tr><th>#</th><th>Result</th><th class="q-num">Marg</th></tr></thead>
+            <thead><tr><th>#</th><th>Result</th><th class="q-num">Marg</th><th class="q-num">Δ</th></tr></thead>
             <tbody>${gameRows}</tbody>
           </table>
         </div>
-        <p class="muted q-slate-note">Added onto the live MaxPreps graph${r.as_of ? ` (as of ${esc(r.as_of)})` : ""}${r.classification ? ` · ${esc(r.classification)} pool` : ""}. Scorer caps margin at 4 goals${cappedN ? ` (${cappedN} of your margins were above the cap)` : ""}. Not a full 2027 forecast.</p>
+        <p class="muted q-slate-note">Spine = <strong>${esc(spineLabel)}</strong> (Brighton’s real games replaced). Δ per game = leave-one-out on that spine + this slate. 2026 preseason uses the same spine so 5 vs 7 compares on total and /game. Scorer caps margin at 4${cappedN ? ` (${cappedN} above cap)` : ""}.</p>
       </div>`;
   }
 
@@ -1131,6 +1208,8 @@
       panelHtml = st.compare.length ? renderCompare(data.teams) : renderCompareEmpty();
     } else if (st.panel === "slate") {
       panelHtml = renderSlate(data.teams);
+    } else if (st.panel === "y2026") {
+      panelHtml = renderPreseason2026(data.teams);
     } else {
       panelHtml = faqHtml;
     }
@@ -1142,7 +1221,7 @@
           <h2>2027 Opponent Quadrants</h2>
           <p class="muted q-sub">${esc(data.note)}</p>
         </div>
-        ${filtersHtml}
+        ${st.panel === "y2026" || st.panel === "defs" ? "" : filtersHtml}
         ${st.toast ? `<p class="q-toast" role="status">${esc(st.toast)}</p>` : ""}
         <div class="q-panel" data-panel="${esc(st.panel)}">${panelHtml}</div>
         ${renderPanelNav()}
@@ -1357,6 +1436,7 @@
             rating_before: Number(r.rating_before) || 0,
             rating_after: Number(r.rating_after) || 0,
             rating_delta: Number(r.rating_delta) || 0,
+            rating_delta_per_game: Number(r.rating_delta_per_game),
             rank_before: Number(r.rank_before) || 0,
             rank_after: Number(r.rank_after) || 0,
             rank_delta: Number(r.rank_delta) || 0,
@@ -1366,6 +1446,8 @@
             games: r.games || [],
             standings_before: r.standings_before || baseline.standings || [],
             standings_after: r.standings_after || [],
+            prior_preseason: body.prior_preseason || null,
+            spine: body.spine || baseline.spine || null,
           };
         }
       } catch (err) {
