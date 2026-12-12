@@ -11,6 +11,7 @@
     search: "",
     sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "mi" | "name"
     selected: "West Field",
+    compareOn: false,   // toggle: show checkboxes to pick teams for compare
     compare: [],        // up to 4 school names
     faqSearch: "",
     faqOpenAll: false,
@@ -121,7 +122,7 @@
       q: "How do I compare schools?",
       tags: "compare comparison side by side select checkbox",
       a: [
-        "Tick the checkbox on any row in the table, or use + Compare on a school's card. Up to 4 schools show side by side in the Compare panel.",
+        "Tap the Compare chip to turn compare mode on. Checkboxes appear on each row — pick up to 4 schools (or use + Compare on a school's card). Turn Compare off to hide the boxes; your picks stay until you Clear.",
         "In each row, the best value is highlighted: highest win odds, E[Δr], big-win lift, forecast, and robustness; lowest downside, RMS (steadiest), and distance (closest). Top 30 rank: lower is better.",
       ],
     },
@@ -402,9 +403,13 @@
         ${codeTiles(team)}
         <p class="q-detail-why">${esc(team.why)}</p>
         <p class="q-detail-hist">23–26 ratings: ${esc(team.hist)} · Robust: ${team.rob}/4</p>
-        <div class="q-detail-actions">
+        ${
+          st.compareOn
+            ? `<div class="q-detail-actions">
           <button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ In compare" : "+ Compare"}</button>
-        </div>
+        </div>`
+            : ""
+        }
       </section>`;
   }
 
@@ -523,12 +528,17 @@
       )
       .join("");
 
+    const colCount = st.compareOn ? 6 : 5;
     const tableRows = rows
       .map((r) => {
         const inCmp = st.compare.includes(r.t);
         return `
           <tr class="q-row ${r.t === st.selected ? "is-selected" : ""}" data-q-pick="${esc(r.t)}">
-            <td class="q-cmp-cell"><input type="checkbox" class="q-cmp-box" data-q-cmp="${esc(r.t)}" ${inCmp ? "checked" : ""} aria-label="Compare ${esc(r.t)}" /></td>
+            ${
+              st.compareOn
+                ? `<td class="q-cmp-cell"><input type="checkbox" class="q-cmp-box" data-q-cmp="${esc(r.t)}" ${inCmp ? "checked" : ""} aria-label="Compare ${esc(r.t)}" /></td>`
+                : ""
+            }
             <td>
               <div class="q-td-team">${r.top30 ? `<span class="q-rank">#${r.top30}</span> ` : ""}${esc(r.t)}</div>
               <div class="q-td-sub">${esc(r.c27)} · ${esc(r.r27)} · ${esc(miLabel(r))}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
@@ -557,6 +567,7 @@
             <button type="button" class="q-chip ${st.preset === "leads" ? "is-on" : ""}" data-q-preset="leads">Ryan's Leads</button>
             <button type="button" class="q-chip ${st.zoomTR ? "is-on" : ""}" data-q-toggle="zoomTR">Zoom Leaders</button>
             <button type="button" class="q-chip ${st.hideR5 ? "is-on" : ""}" data-q-toggle="hideR5">Hide Reg 5</button>
+            <button type="button" class="q-chip ${st.compareOn ? "is-on" : ""}" data-q-toggle="compareOn" aria-pressed="${st.compareOn ? "true" : "false"}">${st.compareOn ? "Compare ✓" : "Compare"}</button>
           </div>
           <div class="q-search-row">
             <input type="search" id="q-search" class="q-search" placeholder="Search school, region, code…" value="${esc(st.search)}" aria-label="Search schools" />
@@ -574,17 +585,22 @@
 
         <div class="q-plot-card">
           ${buildPlotSvg(rows, data)}
-          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5 · dashed ring = in compare</p>
+          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5${st.compare.length ? " · dashed ring = in compare" : ""}</p>
         </div>
 
         ${renderDetailCard(selObj)}
         ${renderCompare(data.teams)}
+        ${
+          st.compareOn && !st.compare.length
+            ? `<p class="muted q-compare-hint">Compare is on — tick schools in the table (up to 4).</p>`
+            : ""
+        }
 
         <div class="q-table-wrap">
-          <table class="q-table">
+          <table class="q-table ${st.compareOn ? "q-table-cmp" : ""}">
             <thead>
               <tr>
-                <th class="q-cmp-head"><span class="sr-only">Compare</span></th>
+                ${st.compareOn ? `<th class="q-cmp-head"><span class="sr-only">Compare</span></th>` : ""}
                 <th>School</th>
                 <th>Code</th>
                 <th class="q-num">Win</th>
@@ -593,7 +609,7 @@
               </tr>
             </thead>
             <tbody>
-              ${tableRows || `<tr><td colspan="6" class="muted" style="text-align:center;padding:1rem;">No schools match these filters.</td></tr>`}
+              ${tableRows || `<tr><td colspan="${colCount}" class="muted" style="text-align:center;padding:1rem;">No schools match these filters.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -653,6 +669,7 @@
         const key = btn.getAttribute("data-q-toggle");
         if (key === "zoomTR") st.zoomTR = !st.zoomTR;
         if (key === "hideR5") st.hideR5 = !st.hideR5;
+        if (key === "compareOn") st.compareOn = !st.compareOn;
         render(rootEl, tabsHtml);
       });
     });

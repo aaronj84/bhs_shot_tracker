@@ -7278,11 +7278,20 @@ body.club-view .app-main {
   border-bottom: 1px solid var(--border);
 }
 
-.q-table th:nth-child(1) { width: 36%; }
+/* Default (compare off): School / Code / Win / E[Δr] / Stability */
+.q-table th:nth-child(1) { width: 38%; }
 .q-table th:nth-child(2) { width: 16%; }
-.q-table th:nth-child(3) { width: 11%; }
-.q-table th:nth-child(4) { width: 15%; }
-.q-table th:nth-child(5) { width: 22%; }
+.q-table th:nth-child(3) { width: 12%; }
+.q-table th:nth-child(4) { width: 16%; }
+.q-table th:nth-child(5) { width: 18%; }
+
+/* Compare on: checkbox + School / Code / Win / E[Δr] / Stability */
+.q-table.q-table-cmp th:nth-child(1) { width: 1.75rem; }
+.q-table.q-table-cmp th:nth-child(2) { width: 36%; }
+.q-table.q-table-cmp th:nth-child(3) { width: 15%; }
+.q-table.q-table-cmp th:nth-child(4) { width: 11%; }
+.q-table.q-table-cmp th:nth-child(5) { width: 15%; }
+.q-table.q-table-cmp th:nth-child(6) { width: 18%; }
 
 .q-table td {
   padding: 0.48rem 0.35rem;
@@ -7586,19 +7595,32 @@ body.club-view .app-main {
   font-size: 0.72rem;
 }
 
+.q-compare-hint {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--bg-soft);
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+}
+
 /* ---- Table: compare checkbox column ---- */
 .q-cmp-head,
 .q-cmp-cell {
-  width: 2.1rem;
+  width: 1.75rem;
+  max-width: 1.75rem;
   text-align: center;
-  padding-left: 0.3rem;
-  padding-right: 0;
+  padding: 0.45rem 0.15rem !important;
+  vertical-align: middle;
 }
 
 .q-cmp-box {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
   cursor: pointer;
   accent-color: #0b1f33;
+  vertical-align: middle;
 }
 
