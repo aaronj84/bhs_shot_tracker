@@ -10,8 +10,9 @@
     zoomTR: false,
     search: "",
     sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "mi" | "name"
-    // Five code dials ("" = any): [tier, big-win, winnability, downside, class]
-    codeDial: ["", "", "", "", ""],
+    // Five code dials: each is an array of selected values (empty = any)
+    codeDial: [[], [], [], [], []],
+    codeDialOpen: null, // index of open dial panel, or null
     selected: "West Field",
     compareOn: false,   // toggle: show checkboxes to pick teams for compare
     compare: [],        // up to 4 school names
@@ -107,7 +108,7 @@
     {
       q: "How do the code dials work?",
       tags: "dial filter code tier win big downside class",
-      a: "The five dials under the filters match the five characters of the code: Tier · Rating Impact · Winnability · Risk · Class. Leave a dial on · to allow any grade. Set Winnability to A for ≥95% win odds, Tier to 1–3 for preferred targets, etc. Chart and table both respect the dials. Tap Clear to reset.",
+      a: "Tap a dial (Tier · Rating Impact · Winnability · Risk · Class) to open checkboxes for that code position. Pick any set — e.g. Tier 1+2+3, or Winnability A+B. Empty = allow any. Chart and table both respect the dials. Tap Clear to reset all.",
     },
     {
       q: "How are the fit tiers (1–9) assigned?",
@@ -203,36 +204,100 @@
     return `${t.loc === "approx" ? "≈ " : ""}${Math.round(t.mi)} mi`;
   }
 
+  function ensureCodeDial() {
+    if (!Array.isArray(st.codeDial) || st.codeDial.length !== 5) {
+      st.codeDial = [[], [], [], [], []];
+    }
+    for (let i = 0; i < 5; i++) {
+      if (!Array.isArray(st.codeDial[i])) st.codeDial[i] = [];
+    }
+  }
+
   function codeDialActive() {
-    return (st.codeDial || []).some((c) => c);
+    ensureCodeDial();
+    return st.codeDial.some((arr) => arr.length > 0);
   }
 
   function matchesCodeDial(code) {
-    const dial = st.codeDial || [];
+    ensureCodeDial();
     const chars = String(code || "");
     for (let i = 0; i < 5; i++) {
-      if (dial[i] && chars[i] !== dial[i]) return false;
+      const sel = st.codeDial[i];
+      if (sel.length && !sel.includes(chars[i])) return false;
     }
     return true;
   }
 
+  function dialSummary(selected, opts) {
+    if (!selected.length) return "·";
+    // Compact consecutive ranges for numeric/letter sequences that match opts order
+    const idx = selected.map((v) => opts.indexOf(v)).filter((n) => n >= 0).sort((a, b) => a - b);
+    if (!idx.length) return selected.join("");
+    const parts = [];
+    let start = idx[0];
+    let prev = idx[0];
+    for (let k = 1; k <= idx.length; k++) {
+      const cur = idx[k];
+      if (cur === prev + 1) {
+        prev = cur;
+        continue;
+      }
+      parts.push(start === prev ? opts[start] : `${opts[start]}–${opts[prev]}`);
+      start = cur;
+      prev = cur;
+    }
+    const s = parts.join(",");
+    return s.length > 6 ? `${selected.length}✓` : s;
+  }
+
   function renderCodeDials() {
+    ensureCodeDial();
     const dials = CODE_DIALS.map((d, i) => {
-      const cur = (st.codeDial && st.codeDial[i]) || "";
-      const opts = [
-        `<option value="">·</option>`,
-        ...d.opts.map((o) => `<option value="${o}" ${cur === o ? "selected" : ""}>${o}</option>`),
-      ].join("");
+      const cur = st.codeDial[i];
+      const open = st.codeDialOpen === i;
+      const summary = dialSummary(cur, d.opts);
       return `
-        <label class="q-dial ${cur ? "is-on" : ""}">
-          <span>${esc(d.label)}</span>
-          <select data-q-dial="${i}" aria-label="Filter code ${esc(d.label)}">${opts}</select>
-        </label>`;
+        <button type="button" class="q-dial ${cur.length ? "is-on" : ""} ${open ? "is-open" : ""}" data-q-dial-open="${i}" aria-expanded="${open ? "true" : "false"}" aria-label="Filter ${esc(d.label)}">
+          <span class="q-dial-label">${esc(d.label)}</span>
+          <span class="q-dial-value">${esc(summary)}</span>
+        </button>`;
     }).join("");
+
+    let panel = "";
+    if (st.codeDialOpen != null && CODE_DIALS[st.codeDialOpen]) {
+      const i = st.codeDialOpen;
+      const d = CODE_DIALS[i];
+      const cur = st.codeDial[i];
+      const boxes = d.opts
+        .map(
+          (o) => `
+          <label class="q-dial-check">
+            <input type="checkbox" data-q-dial-check="${i}" value="${esc(o)}" ${cur.includes(o) ? "checked" : ""} />
+            <span>${esc(o)}</span>
+          </label>`
+        )
+        .join("");
+      panel = `
+        <div class="q-dial-panel" role="group" aria-label="${esc(d.label)} values">
+          <div class="q-dial-panel-head">
+            <strong>${esc(d.label)}</strong>
+            <div class="q-dial-panel-actions">
+              <button type="button" class="q-chip" data-q-dial-all="${i}">All</button>
+              <button type="button" class="q-chip" data-q-dial-none="${i}">None</button>
+              <button type="button" class="q-chip" data-q-dial-done>Done</button>
+            </div>
+          </div>
+          <div class="q-dial-checks">${boxes}</div>
+        </div>`;
+    }
+
     return `
-      <div class="q-dial-row" role="group" aria-label="Filter by code">
-        ${dials}
-        <button type="button" class="q-chip q-dial-clear ${codeDialActive() ? "" : "is-disabled"}" data-q-dial-clear ${codeDialActive() ? "" : "disabled"}>Clear</button>
+      <div class="q-dial-block">
+        <div class="q-dial-row" role="group" aria-label="Filter by code">
+          ${dials}
+          <button type="button" class="q-chip q-dial-clear ${codeDialActive() ? "" : "is-disabled"}" data-q-dial-clear ${codeDialActive() ? "" : "disabled"}>Clear</button>
+        </div>
+        ${panel}
       </div>`;
   }
 
@@ -924,19 +989,54 @@
       st.sort = e.target.value || "top30";
       render(rootEl, tabsHtml);
     });
-    rootEl.querySelectorAll("[data-q-dial]").forEach((sel) => {
-      sel.addEventListener("change", (e) => {
-        const i = Number(sel.getAttribute("data-q-dial"));
-        if (!Array.isArray(st.codeDial) || st.codeDial.length !== 5) {
-          st.codeDial = ["", "", "", "", ""];
-        }
-        if (!Number.isFinite(i) || i < 0 || i > 4) return;
-        st.codeDial[i] = e.target.value || "";
+    rootEl.querySelectorAll("[data-q-dial-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-q-dial-open"));
+        if (!Number.isFinite(i)) return;
+        st.codeDialOpen = st.codeDialOpen === i ? null : i;
         render(rootEl, tabsHtml);
       });
     });
+    rootEl.querySelectorAll("[data-q-dial-check]").forEach((box) => {
+      box.addEventListener("change", (e) => {
+        e.stopPropagation();
+        ensureCodeDial();
+        const i = Number(box.getAttribute("data-q-dial-check"));
+        const val = box.value;
+        if (!Number.isFinite(i) || i < 0 || i > 4) return;
+        const set = new Set(st.codeDial[i]);
+        if (box.checked) set.add(val);
+        else set.delete(val);
+        // Keep option order
+        st.codeDial[i] = CODE_DIALS[i].opts.filter((o) => set.has(o));
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-dial-all]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-q-dial-all"));
+        ensureCodeDial();
+        if (!Number.isFinite(i) || !CODE_DIALS[i]) return;
+        st.codeDial[i] = CODE_DIALS[i].opts.slice();
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-dial-none]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-q-dial-none"));
+        ensureCodeDial();
+        if (!Number.isFinite(i)) return;
+        st.codeDial[i] = [];
+        render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelector("[data-q-dial-done]")?.addEventListener("click", () => {
+      st.codeDialOpen = null;
+      render(rootEl, tabsHtml);
+    });
     rootEl.querySelector("[data-q-dial-clear]")?.addEventListener("click", () => {
-      st.codeDial = ["", "", "", "", ""];
+      st.codeDial = [[], [], [], [], []];
+      st.codeDialOpen = null;
       render(rootEl, tabsHtml);
     });
     // Compare checkboxes: stop the click from also selecting the row.

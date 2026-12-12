@@ -7604,13 +7604,16 @@ body.club-view .app-main {
   border: 1px dashed var(--border-strong);
 }
 
-/* ---- Code dials (Tier · Big · Win · Down · Class) ---- */
+/* ---- Code dials (Tier · Rating Impact · Winnability · Risk · Class) ---- */
+.q-dial-block {
+  margin-top: 0.45rem;
+}
+
 .q-dial-row {
   display: flex;
   flex-wrap: nowrap;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 0.3rem;
-  margin-top: 0.45rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 0.1rem;
@@ -7619,52 +7622,117 @@ body.club-view .app-main {
 .q-dial {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  justify-content: space-between;
+  gap: 0.15rem;
   flex: 1 1 0;
-  min-width: 3.1rem;
-}
-
-.q-dial span {
-  font-size: 0.58rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  color: var(--text-dim);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.q-dial select {
-  width: 100%;
-  text-align: center;
-  text-align-last: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0.35rem 0.1rem;
+  min-width: 3.15rem;
+  min-height: 2.85rem;
+  padding: 0.3rem 0.2rem;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--bg);
   color: var(--text);
-  appearance: none;
-  -webkit-appearance: none;
+  cursor: pointer;
+  text-align: center;
 }
 
-.q-dial.is-on select {
+.q-dial-label {
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.q-dial-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.q-dial.is-on {
   background: #0b1f33;
   color: #fff;
   border-color: #0b1f33;
 }
 
+.q-dial.is-on .q-dial-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.q-dial.is-open {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
 .q-dial-clear {
   flex: 0 0 auto;
-  align-self: flex-end;
-  margin-bottom: 0;
+  align-self: center;
 }
 
 .q-dial-clear.is-disabled,
 .q-dial-clear:disabled {
   opacity: 0.4;
   pointer-events: none;
+}
+
+.q-dial-panel {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.55rem 0.45rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.q-dial-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.q-dial-panel-head strong {
+  font-size: 0.85rem;
+}
+
+.q-dial-panel-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.q-dial-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.q-dial-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 2.2rem;
+}
+
+.q-dial-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #0b1f33;
+  margin: 0;
+}
+
+.q-dial-check:has(input:checked) {
+  background: #0b1f33;
+  color: #fff;
+  border-color: #0b1f33;
 }
 
 /* ---- 7-game slate ---- */
