@@ -1,0 +1,113 @@
+team,lat,lon,status,basis,matched_name,city
+Brighton,40.61082,-111.82701,anchor,Photon school record,Brighton High School,Cottonwood Heights
+Layton,41.0602,-111.971,approx,Layton city center (Photon returned a junior high),,
+Springville,40.16524,-111.61147,ok,Photon school record (Springville High School),,
+Manti,39.27458,-111.63934,ok,Photon school record (match 1.00),Manti High School,Manti
+Pleasant Grove,40.35921,-111.72528,ok,Photon school record (match 1.00),Pleasant Grove High School,Pleasant Grove
+East,40.7509,-111.8553,ok,Photon school record (match 1.00),East High School,Salt Lake City
+Box Elder,41.50598,-112.02688,ok,Photon school record (match 1.00),Box Elder High School,Brigham City
+Timpanogos,40.32204,-111.69141,ok,Photon school record (match 1.00),Timpanogos High School,Orem
+Weber,41.3235,-111.98517,ok,Photon school record (match 1.00),Weber High School,North Ogden
+Copper Hills,40.6097,-111.9391,approx,West Jordan city center,,
+Bonneville,41.17477,-111.97552,ok,Photon school record (match 1.00),Bonneville High School,Washington Terrace
+West Field,41.22989,-112.08567,ok,Photon school record (match 1.00),West Field High School,Weber
+Judge Memorial Catholic,40.75503,-111.86007,ok,Photon school record (match 1.00),Judge Memorial Catholic High School,Salt Lake City
+Uintah,40.4555,-109.5287,approx,Vernal city center (Uintah HS),,
+Stansbury,40.6377,-112.296,approx,Stansbury Park,,
+Spanish Fork,40.11176,-111.66383,ok,Photon school record (match 1.00),Spanish Fork High School,Spanish Fork
+Herriman,40.5144,-112.0331,approx,Herriman city center,,
+Skyridge,40.42585,-111.84776,ok,Photon school record (match 1.00),Skyridge High School,Lehi
+Carbon,39.60838,-110.7966,ok,Photon school record (match 1.00),Carbon High School,Price
+Sky View,41.82604,-111.82316,ok,Photon school record (match 1.00),Sky View High School,Smithfield
+Cedar,37.665,-113.07159,ok,Photon school record (match 1.00),Cedar City High School,Cedar City
+Riverton,40.52461,-111.95952,ok,Photon school record (match 1.00),Riverton High School,Riverton
+Cedar Valley,40.3141,-112.008,approx,Eagle Mountain city center,,
+Salem Hills,40.05755,-111.67646,ok,Photon school record (match 1.00),Salem Hills High School,Salem
+Mountain Crest,41.6322,-111.8524,approx,Hyrum city center,,
+Mountain Ridge,40.5144,-112.0331,approx,Herriman city center,,
+Desert Hills,37.05041,-113.56606,ok,Photon school record (match 1.00),Desert Hills High School,St. George
+Corner Canyon,40.51635,-111.86938,ok,Photon school record (match 1.00),Corner Canyon High School,Draper
+Lehi,40.39017,-111.83871,ok,Photon school record (match 1.00),Lehi High School,Lehi
+Mountain View,40.29581,-111.71118,ok,Photon school record (match 1.00),Mountain View High School,Orem
+Ogden,41.223,-111.9738,approx,Ogden city center (Photon returned a junior high),,
+Wasatch,40.49586,-111.40683,ok,Photon school record (match 1.00),Wasatch High School,Heber City
+Timpview,40.27969,-111.64584,ok,Photon school record (match 1.00),Timpview High School,Provo
+Morgan,41.03899,-111.6725,ok,Photon school record (match 1.00),Morgan High School,Morgan
+Waterford,40.57866,-111.84573,ok,Photon school record (match 1.00),Waterford School,Sandy
+Viewmont,40.8894,-111.8808,approx,Bountiful city center (Viewmont HS is in Bountiful),,
+Alta,40.54831,-111.86101,ok,Photon school record (match 1.00),Alta High School,Sandy
+Canyon View,37.71431,-113.06368,ok,Photon school record (match 1.00),Canyon View High School,Cedar City
+Skyline,40.69172,-111.80026,ok,Photon school record (match 1.00),Skyline High School,Millcreek
+Provo,40.24909,-111.7166,ok,Photon school record (match 1.00),Provo High School,Provo
+Maeser Prep Academy,,,missing,no reliable location found,,
+Clearfield,41.09955,-112.00642,ok,Photon school record (match 1.00),Clearfield High School,Clearfield
+American Heritage,40.39276,-111.76788,ok,Photon school record (match 1.00),American Heritage School and Family Education Center,American Fork
+Bingham,40.56434,-111.9458,ok,Photon school record (match 1.00),Bingham High School,South Jordan
+Woods Cross,40.86825,-111.89489,ok,Photon school record (match 1.00),Woods Cross High School,Woods Cross
+American Fork,40.38719,-111.77987,ok,Photon school record (match 1.00),American Fork High School,American Fork
+Crimson Cliffs,37.07086,-113.50859,ok,Photon school record (match 1.00),Crimson Cliffs High School,Washington
+Maple Mountain,40.11025,-111.61359,ok,Photon school record (match 1.00),Maple Mountain High School,Spanish Fork
+Snow Canyon,37.13212,-113.63575,ok,"Photon school record (Snow Canyon High School, St. George)",,
+Ridgeline,41.68513,-111.8306,ok,Photon school record (match 1.00),Ridgeline High School,Millville
+Farmington,40.98,-111.8875,approx,Farmington city center,,
+Syracuse,41.10529,-112.063,ok,Photon school record (match 1.00),Syracuse High School,Syracuse
+Park City,40.66751,-111.49691,ok,Photon school record (match 1.00),Park City High School,Park City
+Dixie,37.09523,-113.57811,ok,Photon school record (match 1.00),Dixie High School,St. George
+Richfield,38.7694,-112.0847,approx,Richfield city center,,
+Highland,40.72337,-111.84426,ok,Photon school record (match 1.00),Highland High School,Salt Lake City
+Jordan,40.5649,-111.839,approx,Sandy city center (Jordan HS is in Sandy),,
+Orem,40.29297,-111.68358,ok,Photon school record (match 1.00),Orem High School,Orem
+Davis,41.02902,-111.93065,ok,Photon school record (match 1.00),Davis High School,Kaysville
+Green Canyon,41.7697,-111.8032,approx,North Logan area center,,
+Olympus,40.68508,-111.82289,ok,Photon school record (match 1.00),Olympus High School,Holladay
+Bountiful,40.8894,-111.8808,approx,Bountiful city center (Photon returned a junior high),,
+Lone Peak,40.41782,-111.77598,ok,Photon school record (match 1.00),Lone Peak High School,Highland
+Kearns,40.64944,-112.00339,ok,Photon school record (match 1.00),Kearns High School,Kearns
+Hurricane,37.175,-113.2899,approx,Hurricane city center,,
+Grantsville,40.6001,-112.4635,approx,Grantsville city center,,
+Northridge,41.0602,-111.971,approx,Layton city center,,
+Murray,40.6669,-111.8879,approx,Murray city center (Photon has no school record),,
+Hillcrest,40.6111,-111.8999,approx,Midvale city center,,
+Union,,,missing,no reliable location found,,
+Fremont,41.29069,-112.09077,ok,Photon school record (match 1.00),Fremont High School,Plain City
+Logan,41.737,-111.8338,approx,Logan city center (Photon has no school record),,
+Deer Creek,,,missing,no reliable location found,,
+St. Joseph,,,missing,no reliable location found,,
+Salt Lake Academy,40.7608,-111.891,approx,Salt Lake City center,,
+Juan Diego Catholic,40.5247,-111.8638,approx,Draper city center,,
+Bear River,41.72482,-112.16367,ok,Photon school record (match 1.00),Bear River High School,Tremonton
+Grand County,38.56413,-109.54516,ok,Photon school record (match 1.00),Grand County High School,Moab
+Pine View,37.12009,-113.52523,ok,Photon school record (match 1.00),Pine View High School,St. George
+Westlake,40.3494,-111.9046,approx,Saratoga Springs city center,,
+Payson,40.02985,-111.73518,ok,Photon school record (match 1.00),Payson High School,Payson
+Rowland Hall,40.75112,-111.86311,ok,Photon school record (match 1.00),Rowland Hall St Marks School,Salt Lake City
+American Leadership Academy,40.09647,-111.67094,ok,Photon school record (match 1.00),American Leadership Academy,Spanish Fork
+Cyprus,40.7094,-112.0949,approx,Magna city center,,
+Juab,39.72045,-111.82293,ok,Photon school record (match 1.00),Juab High School,Nephi
+Beaver,38.27612,-112.64035,ok,Photon school record (match 1.00),Beaver High School,Beaver
+Delta,39.35815,-112.57469,ok,Photon school record (match 1.00),Delta High School,Delta
+North Sanpete,39.53525,-111.4471,ok,Photon school record (match 1.00),North Sanpete High School,Mount Pleasant
+Ben Lomond,41.24983,-111.95036,ok,Photon school record (match 1.00),Ben Lomond High School,Ogden
+Enterprise,37.56527,-113.71504,ok,Photon school record (match 1.00),Enterprise High School,Enterprise
+Tooele,40.5308,-112.2983,approx,Tooele city center,,
+West,40.77406,-111.8987,ok,Photon school record (match 1.00),West High School,Salt Lake City
+Millard,39.3582,-112.5747,approx,Delta (Millard HS and Delta HS share the town),,
+Granger,40.6916,-111.9388,approx,West Valley City center,,
+Roy,41.1715,-112.0274,approx,Roy city center,,
+Cottonwood,40.64658,-111.85214,ok,Photon school record (match 1.00),Cottonwood High School,Murray
+South Summit,40.6447,-111.281,approx,Kamas city center,,
+Deseret Peak,40.4595,-112.6263,approx,Tooele area,,
+Taylorsville,40.6677,-111.9388,approx,Taylorsville city center (Photon returned a junior high),,
+Draper APA,40.5247,-111.8638,approx,Draper city center,,
+Summit Academy,40.6864,-111.876,approx,Millcreek area,,
+San Juan,37.63019,-109.47729,ok,Photon school record (match 1.00),San Juan High School,Blanding
+West Jordan,40.6097,-111.9391,approx,West Jordan city center,,
+Providence Hall,40.6687,-111.8243,approx,Holladay city center,,
+Parowan,37.8447,-112.82856,ok,Photon school record (match 1.00),Parowan High School,Parowan
+Hunter,40.67919,-112.02676,ok,Photon school record (match 1.00),Hunter High School,West Valley City
+Emery,39.22651,-111.02227,ok,Photon school record (match 1.00),Emery High School,Castle Dale
+Utah Military Academy - Camp Williams,40.4296,-112.0155,approx,Camp Williams (Photon area record),,
+Utah Military Academy - Hill Field,41.1116,-112.0261,approx,Clearfield city center (Hill AFB area),,
+South Sevier,38.63116,-112.13094,ok,Photon school record (match 1.00),South Sevier High School,Monroe
+North Summit,40.91611,-111.39419,ok,Photon school record (match 1.00),North Summit High School,Coalville
+Gunnison Valley,39.14299,-111.81682,ok,Photon school record (match 1.00),Gunnison Valley High School,Gunnison

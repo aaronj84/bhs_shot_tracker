@@ -5,6 +5,7 @@
  *   { mode: "ask", question, history? }  — Gemini parses + Freeman + Gemini narrates
  *   { mode: "baseline", team? }
  *   { mode: "add", team?, opponent, goals_for, goals_against, pk_win? }
+ *   { mode: "slate", team?, games: [{ opponent, margin }] }  — up to 7; margin +2 = 2-0, -2 = 0-2
  *   { mode: "swap", team?, drop, add, goals_for, goals_against, pk_win? }
  *   pk_win is required when the score is level (UHSAA games go to PKs).
  *   Ratings are on the MaxPreps RTG scale (MAXPREPS_RATING_OPTS).
@@ -21,17 +22,30 @@ import {
   poolFor,
   rankInPool,
   standings,
+  priorSlateImpact,
   whatIf,
+  whatIfMany,
+  slateOnRegionSpine,
   swapResult,
 } from "../_shared/mp/freeman.mjs";
 import {
+  applyDraft2027Classes,
   brightonSchedule,
   classesFromTeams,
+  DRAFT_CLASSES_2027_META,
   loadSeason,
   ourTeamName,
   resolveTeamName,
   type SeasonLoad,
 } from "../_shared/mp/season.ts";
+import {
+  BRIGHTON_PRESEASON_2026,
+  BRIGHTON_PRESEASON_2026_META,
+} from "../_shared/mp/brighton_preseason_2026.ts";
+import {
+  BRIGHTON_REGION_SPINE_2027,
+  BRIGHTON_REGION_SPINE_2027_META,
+} from "../_shared/mp/brighton_region_spine_2027.ts";
 import { narrateScenario, parseScenarioQuestion } from "../_shared/mp/ask.ts";
 
 const corsHeaders: Record<string, string> = {
@@ -86,6 +100,9 @@ function meta(loaded: SeasonLoad) {
     source: loaded.source,
     as_of: loaded.as_of ?? null,
     games_count: loaded.games.length,
+    classification_basis: "2027_draft",
+    draft_alignment_as_of: DRAFT_CLASSES_2027_META.as_of,
+    draft_alignment_source: DRAFT_CLASSES_2027_META.source,
   };
 }
 
@@ -119,7 +136,8 @@ Deno.serve(async (req) => {
     const mode = String(body.mode || "baseline").toLowerCase();
 
     const loaded = await loadSeason(userClient);
-    const classes = classesFromTeams(loaded.teams);
+    // Seed / class pool uses UHSAA Dec. 9 2027 draft (Brighton → 6A), not live 2026 MaxPreps class.
+    const classes = applyDraft2027Classes(classesFromTeams(loaded.teams));
     const defaultTeam = ourTeamName(loaded.teams, DEFAULT_TEAM);
 
     if (mode === "teams") {
@@ -423,6 +441,81 @@ Deno.serve(async (req) => {
       });
     }
 
+    if (mode === "slate") {
+      const raw = Array.isArray(body.games) ? body.games : [];
+      if (raw.length < 1 || raw.length > 7) {
+        return jsonResponse({ error: "slate needs 1–7 games with opponent + margin" }, 400);
+      }
+      const slate = [];
+      const seen = new Set<string>();
+      for (const row of raw) {
+        const opponent = resolveTeamName(String(row?.opponent || "").trim(), loaded.teams);
+        const margin = Number(row?.margin);
+        if (!opponent) {
+          return jsonResponse({ error: `Unknown opponent: ${String(row?.opponent || "").trim() || "(blank)"}` }, 400);
+        }
+        if (!Number.isFinite(margin)) {
+          return jsonResponse({ error: `Margin for ${opponent} must be a number (e.g. 2 or -2)` }, 400);
+        }
+        if (seen.has(opponent)) {
+          return jsonResponse({ error: `Duplicate opponent in slate: ${opponent}` }, 400);
+        }
+        seen.add(opponent);
+        slate.push({ opponent, margin: Math.round(margin) });
+      }
+      try {
+        // Brighton NR slate: replace Brighton's season with the fixed 2027
+        // Region 5 spine (8–2), then score proposed slate vs 2026 preseason
+        // on that same spine. Per-game Δ = leave-one-out within the slate.
+        const useSpine = team === "Brighton" || team === defaultTeam;
+        if (useSpine) {
+          const scored = slateOnRegionSpine(
+            loaded.games,
+            team,
+            BRIGHTON_REGION_SPINE_2027,
+            slate,
+            {
+              classes,
+              ratingOpts: RATING_OPTS,
+              priorSlate: BRIGHTON_PRESEASON_2026,
+              priorMeta: BRIGHTON_PRESEASON_2026_META,
+            },
+          );
+          return jsonResponse({
+            ok: true,
+            mode,
+            baseline: {
+              ...baseline,
+              rating: scored.result.rating_before,
+              spine: BRIGHTON_REGION_SPINE_2027_META,
+            },
+            result: scored.result,
+            prior_preseason: scored.prior_preseason,
+            spine: BRIGHTON_REGION_SPINE_2027_META,
+            ...meta(loaded),
+          });
+        }
+        const result = whatIfMany(loaded.games, team, slate, {
+          classes,
+          ratingOpts: RATING_OPTS,
+          baseline: { ratings, rank: baseline.rank },
+        });
+        return jsonResponse({
+          ok: true,
+          mode,
+          baseline,
+          result,
+          prior_preseason: null,
+          ...meta(loaded),
+        });
+      } catch (e) {
+        return jsonResponse(
+          { error: e instanceof Error ? e.message : "Slate scoring failed" },
+          400,
+        );
+      }
+    }
+
     if (mode === "swap") {
       const drop = String(body.drop || "").trim();
       const add = String(body.add || "").trim();
@@ -455,7 +548,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    return jsonResponse({ error: "mode must be ask, baseline, add, swap, or teams" }, 400);
+    return jsonResponse({ error: "mode must be ask, baseline, add, slate, swap, or teams" }, 400);
   } catch (e) {
     return jsonResponse(
       { error: e instanceof Error ? e.message : "Scenario failed" },
