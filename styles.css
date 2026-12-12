@@ -7456,6 +7456,16 @@ body.club-view .app-main {
   overflow-wrap: anywhere;
 }
 
+.q-tile-impact {
+  grid-column: span 1;
+}
+
+.q-tile-impact small {
+  font-size: 0.58rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
 .q-code-hint {
   margin: 0.35rem 0 0;
   font-size: 0.72rem;
@@ -7733,6 +7743,21 @@ body.club-view .app-main {
   background: #0b1f33;
   color: #fff;
   border-color: #0b1f33;
+}
+
+.q-dial-blurb {
+  margin: 0.45rem 0 0.2rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.q-dial-grades {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- 7-game slate ---- */

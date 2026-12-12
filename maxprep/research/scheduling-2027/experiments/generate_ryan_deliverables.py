@@ -775,6 +775,8 @@ def main() -> None:
                 "mi": round(o["miles"], 1) if o["miles"] is not None else None,
                 "loc": o["loc_status"],
                 "bw": round(o["delta_big_win"], 3),
+                "w1": round(o["delta_1goal_win"], 3),
+                "loss": round(o["delta_1goal_loss"], 3),
                 "why": why_for(o),
             }
         )

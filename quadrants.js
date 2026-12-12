@@ -26,11 +26,41 @@
 
   const SLATE_N = 7;
   const CODE_DIALS = [
-    { key: "tier", label: "Tier", opts: ["1", "2", "3", "4", "5", "6", "7", "8", "9"] },
-    { key: "big", label: "Rating Impact", opts: ["A", "B", "C", "D", "E", "F"] },
-    { key: "win", label: "Winnability", opts: ["A", "B", "C", "D", "E", "F"] },
-    { key: "down", label: "Risk", opts: ["A", "B", "C", "D", "E", "F"] },
-    { key: "cls", label: "Class", opts: ["6", "5", "4", "3", "2", "1"] },
+    {
+      key: "tier",
+      label: "Tier",
+      opts: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      blurb: "Overall fit for our 2027 schedule — 1 is a preferred booking, 9 means avoid.",
+      grades: "1 Preferred · 2 Aggressive sweet spot · 3 Confidence/dev · 4 Productive test · 5 Neutral/dev · 6 Tough test · 7 Elite stretch · 8 Rating sacrifice · 9 Avoid",
+    },
+    {
+      key: "big",
+      label: "Rating Impact",
+      opts: ["A", "B", "C", "D", "E", "F"],
+      blurb: "How much a win lifts (or hurts) our MaxPreps rating. Graded on a 4-goal win; tile also shows win-by-1 and loss.",
+      grades: "A ≥ +0.55 · B ≥ +0.30 · C ≥ +0.10 · D ≥ −0.05 · E ≥ −0.25 · F worse",
+    },
+    {
+      key: "win",
+      label: "Winnability",
+      opts: ["A", "B", "C", "D", "E", "F"],
+      blurb: "Our chance to beat them. A = almost sure win; F = underdog.",
+      grades: "A ≥ 95% · B ≥ 85% · C ≥ 70% · D ≥ 55% · E ≥ 40% · F under 40%",
+    },
+    {
+      key: "down",
+      label: "Risk",
+      opts: ["A", "B", "C", "D", "E", "F"],
+      blurb: "Upset cost: lose chance × rating points we'd drop if we lose. A = tiny risk; F = painful if we drop the game.",
+      grades: "A ≤ 0.05 · B ≤ 0.15 · C ≤ 0.35 · D ≤ 0.65 · E ≤ 1.00 · F above 1.00",
+    },
+    {
+      key: "cls",
+      label: "Class",
+      opts: ["6", "5", "4", "3", "2", "1"],
+      blurb: "2027 UHSAA classification. Filter only — does not change the score.",
+      grades: "6 = 6A · 5 = 5A · 4 = 4A · 3 = 3A · 2 = 2A · 1 = 1A",
+    },
   ];
 
   const TIER_NAMES = {
@@ -68,12 +98,12 @@
           </tr>
           <tr>
             <td><strong>4</strong></td>
-            <td><strong>Downside</strong>: chance of losing × rating points lost in that loss. Lower is safer.</td>
+            <td><strong>Risk (upset cost)</strong>: lose chance × rating points we'd drop if we lose. Example: 5% lose × 1.75 hit ≈ 0.08. Lower is safer.</td>
             <td>A ≤ 0.05 · B ≤ 0.15 · C ≤ 0.35 · D ≤ 0.65 · E ≤ 1.00 · F above 1.00</td>
           </tr>
           <tr>
             <td><strong>5</strong></td>
-            <td><strong>Draft class</strong>: the school's 2027 class digit (6 = 6A, 5 = 5A, 4 = 4A …). A filter tag only; it has no weight in the score.</td>
+            <td><strong>Class</strong>: 2027 classification (6A / 5A / 4A …). Filter tag only — not part of the score.</td>
             <td>Not graded</td>
           </tr>
         </tbody>
@@ -288,6 +318,8 @@
             </div>
           </div>
           <div class="q-dial-checks">${boxes}</div>
+          <p class="q-dial-blurb">${esc(d.blurb || "")}</p>
+          ${d.grades ? `<p class="q-dial-grades">${esc(d.grades)}</p>` : ""}
         </div>`;
     }
 
@@ -475,17 +507,34 @@
       </svg>`;
   }
 
+  function fmtDelta(v) {
+    if (v == null || !Number.isFinite(Number(v))) return "—";
+    const n = Number(v);
+    return `${n >= 0 ? "+" : ""}${n.toFixed(2)}`;
+  }
+
+  function classLabel(team, digit) {
+    const fromMeta = String(team.c27 || team.c26 || "").match(/\b([1-6]A)\b/);
+    if (fromMeta) return fromMeta[1];
+    if (digit && /^[1-6]$/.test(digit)) return `${digit}A`;
+    return "class";
+  }
+
   function codeTiles(team) {
     const [c1, c2, c3, c4, c5] = String(team.code || "").split("");
     const tierName = TIER_NAMES[Number(c1)] || "";
-    const bw = team.bw == null ? "" : `${team.bw >= 0 ? "+" : ""}${Number(team.bw).toFixed(2)} if we win by 4`;
+    const impactLines =
+      team.bw == null
+        ? ""
+        : `&gt;4: ${fmtDelta(team.bw)}<br>W: ${fmtDelta(team.w1)}<br>L: ${fmtDelta(team.loss)}`;
+    const riskLine = `upset cost ${Number(team.dn).toFixed(2)}`;
     return `
       <div class="q-code-tiles" aria-label="How to read ${esc(team.code)}">
         <div class="q-tile"><b>${esc(c1)}</b><span>Tier</span><small>${esc(tierName)}</small></div>
-        <div class="q-tile"><b>${esc(c2)}</b><span>Rating Impact</span><small>${esc(bw)}</small></div>
+        <div class="q-tile q-tile-impact"><b>${esc(c2)}</b><span>Rating Impact</span><small>${impactLines}</small></div>
         <div class="q-tile"><b>${esc(c3)}</b><span>Winnability</span><small>${team.pw}% win odds</small></div>
-        <div class="q-tile"><b>${esc(c4)}</b><span>Risk</span><small>${Number(team.dn).toFixed(2)} expected loss</small></div>
-        <div class="q-tile"><b>${esc(c5)}</b><span>Class</span><small>filter only</small></div>
+        <div class="q-tile"><b>${esc(c4)}</b><span>Risk</span><small>${esc(riskLine)}</small></div>
+        <div class="q-tile"><b>${esc(c5)}</b><span>Class</span><small>${esc(classLabel(team, c5))}</small></div>
       </div>
       <p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>`;
   }
