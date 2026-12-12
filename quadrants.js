@@ -3,32 +3,41 @@
   "use strict";
 
   const st = {
-    cls: "non6a",       // "non6a" | "5A" | "4A" | "3A2A" | "6A" | "all"
+    cls: "all",         // kept for compat; class filter is the Class dial (code char 5)
     quad: "all",        // "all" | "Leaders" | "High-Variance Bets" | "Steady Dev / Low Lift" | "Avoid / Volatile"
     preset: "all",      // "all" | "top30" | "leads"
     hideR5: true,
-    zoomTR: false,
     search: "",
     sort: "top30",      // "top30" | "ev" | "rms" | "pw" | "fc" | "mi" | "name"
-    // Five code dials: each is an array of selected values (empty = any)
+    // Code dials for all 5 chars (Tier/Impact/Win%/Risk/Class)
     codeDial: [[], [], [], [], []],
     codeDialOpen: null, // index of open dial panel, or null
-    selected: "West Field",
-    compareOn: false,   // toggle: show checkboxes to pick teams for compare
+    selected: null,     // school name when picked from chart/list
+    panel: "chart",     // "chart" | "list" | "compare" | "slate" | "defs"
     compare: [],        // up to 4 school names
     slate: Array.from({ length: 7 }, () => ({ opp: "", margin: 2 })),
     slateBusy: false,
     slateError: "",
     slateResult: null,  // last Calc Impact payload
+    toast: "",          // brief action feedback
     faqSearch: "",
     faqOpenAll: false,
   };
+
+  const PANELS = [
+    { id: "chart", label: "Chart" },
+    { id: "list", label: "List" },
+    { id: "compare", label: "Compare" },
+    { id: "slate", label: "Slate" },
+    { id: "defs", label: "FAQ" },
+  ];
 
   const SLATE_N = 7;
   const CODE_DIALS = [
     {
       key: "tier",
       label: "Tier",
+      short: "Tier",
       opts: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       blurb: "Overall fit for our 2027 schedule — 1 is a preferred booking, 9 means avoid.",
       grades: "1 Preferred · 2 Aggressive sweet spot · 3 Confidence/dev · 4 Productive test · 5 Neutral/dev · 6 Tough test · 7 Elite stretch · 8 Rating sacrifice · 9 Avoid",
@@ -36,6 +45,7 @@
     {
       key: "big",
       label: "Rating Impact",
+      short: "Impact",
       opts: ["A", "B", "C", "D", "E", "F"],
       blurb: "How much a win lifts (or hurts) our MaxPreps rating. Graded on a 4-goal win; tile also shows win-by-1 and loss.",
       grades: "A ≥ +0.55 · B ≥ +0.30 · C ≥ +0.10 · D ≥ −0.05 · E ≥ −0.25 · F worse",
@@ -43,6 +53,7 @@
     {
       key: "win",
       label: "Winnability",
+      short: "Win%",
       opts: ["A", "B", "C", "D", "E", "F"],
       blurb: "Our chance to beat them. A = almost sure win; F = underdog.",
       grades: "A ≥ 95% · B ≥ 85% · C ≥ 70% · D ≥ 55% · E ≥ 40% · F under 40%",
@@ -50,6 +61,7 @@
     {
       key: "down",
       label: "Risk",
+      short: "Risk",
       opts: ["A", "B", "C", "D", "E", "F"],
       blurb: "Upset cost: lose chance × rating points we'd drop if we lose. A = tiny risk; F = painful if we drop the game.",
       grades: "A ≤ 0.05 · B ≤ 0.15 · C ≤ 0.35 · D ≤ 0.65 · E ≤ 1.00 · F above 1.00",
@@ -57,11 +69,22 @@
     {
       key: "cls",
       label: "Class",
+      short: "Class",
       opts: ["6", "5", "4", "3", "2", "1"],
-      blurb: "2027 UHSAA classification. Filter only — does not change the score.",
+      blurb: "2027 UHSAA classification. Same as the old Non-6A / 5A / 4A chips — pick any set (empty = any).",
       grades: "6 = 6A · 5 = 5A · 4 = 4A · 3 = 3A · 2 = 2A · 1 = 1A",
     },
   ];
+
+  const SORT_LABELS = {
+    top30: "Top 30 rank",
+    ev: "Expected lift",
+    rms: "Steadiest first",
+    pw: "Win %",
+    fc: "2027 forecast",
+    mi: "Closest first",
+    name: "A–Z",
+  };
 
   const TIER_NAMES = {
     1: "Preferred Scheduling Target",
@@ -138,7 +161,7 @@
     {
       q: "How do the code dials work?",
       tags: "dial filter code tier win big downside class",
-      a: "Tap a dial (Tier · Rating Impact · Winnability · Risk · Class) to open checkboxes for that code position. Pick any set — e.g. Tier 1+2+3, or Winnability A+B. Empty = allow any. Chart and table both respect the dials. Tap Clear to reset all.",
+      a: "Tap a dial (Tier · Impact · Win% · Risk · Class) to open checkboxes for that code position. Pick any set — e.g. Tier 1+2+3, Class 5+4, or Win% A+B. Empty = allow any. Chart and school list both respect the dials. Tap Clear to reset.",
     },
     {
       q: "How are the fit tiers (1–9) assigned?",
@@ -235,10 +258,11 @@
   }
 
   function ensureCodeDial() {
-    if (!Array.isArray(st.codeDial) || st.codeDial.length !== 5) {
-      st.codeDial = [[], [], [], [], []];
+    const n = CODE_DIALS.length;
+    if (!Array.isArray(st.codeDial) || st.codeDial.length !== n) {
+      st.codeDial = Array.from({ length: n }, () => []);
     }
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < n; i++) {
       if (!Array.isArray(st.codeDial[i])) st.codeDial[i] = [];
     }
   }
@@ -251,7 +275,7 @@
   function matchesCodeDial(code) {
     ensureCodeDial();
     const chars = String(code || "");
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < CODE_DIALS.length; i++) {
       const sel = st.codeDial[i];
       if (sel.length && !sel.includes(chars[i])) return false;
     }
@@ -288,7 +312,7 @@
       const summary = dialSummary(cur, d.opts);
       return `
         <button type="button" class="q-dial ${cur.length ? "is-on" : ""} ${open ? "is-open" : ""}" data-q-dial-open="${i}" aria-expanded="${open ? "true" : "false"}" aria-label="Filter ${esc(d.label)}">
-          <span class="q-dial-label">${esc(d.label)}</span>
+          <span class="q-dial-label">${esc(d.short || d.label)}</span>
           <span class="q-dial-value">${esc(summary)}</span>
         </button>`;
     }).join("");
@@ -391,6 +415,47 @@
     return "Avoid";
   }
 
+  function paddedRange(vals, minSpan, padFrac) {
+    const nums = vals.filter((v) => Number.isFinite(v));
+    if (!nums.length) return null;
+    let lo = Math.min(...nums);
+    let hi = Math.max(...nums);
+    if (hi - lo < minSpan) {
+      const mid = (lo + hi) / 2;
+      lo = mid - minSpan / 2;
+      hi = mid + minSpan / 2;
+    }
+    const pad = (hi - lo) * padFrac;
+    return [lo - pad, hi + pad];
+  }
+
+  function niceTicks(min, max, target) {
+    if (!(max > min)) return [min];
+    const span = max - min;
+    const raw = span / Math.max(1, target - 1);
+    const pow = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+    const norm = raw / pow;
+    const step = (norm >= 7.5 ? 10 : norm >= 3.5 ? 5 : norm >= 1.5 ? 2 : 1) * pow;
+    const start = Math.ceil((min - step * 1e-9) / step) * step;
+    const ticks = [];
+    for (let v = start; v <= max + step * 1e-6; v += step) {
+      ticks.push(Number(v.toPrecision(12)));
+      if (ticks.length > 12) break;
+    }
+    return ticks.length ? ticks : [min, max];
+  }
+
+  function fmtAxisX(v) {
+    if (Math.abs(v) < 1e-9) return "0";
+    const a = Math.abs(v);
+    const dig = a >= 1 ? 1 : a >= 0.1 ? 2 : 3;
+    return `${v > 0 ? "+" : ""}${v.toFixed(dig)}`;
+  }
+
+  function fmtAxisY(v) {
+    return Number.isInteger(v) || Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(1);
+  }
+
   function buildPlotSvg(rows, data) {
     const W = 358;
     const H = 250;
@@ -401,52 +466,79 @@
     const iw = W - padL - padR;
     const ih = H - padT - padB;
 
-    const xMin = st.zoomTR ? 0.14 : -0.45;
-    const xMax = 0.43;
-    const yMinRms = 0.4; // top
-    const yMaxRms = st.zoomTR ? 6.2 : 12.5; // bottom
+    const xCut = Number(data.xCut) || 0.15;
+    const yCut = Number(data.yCut) || 6.0;
+    const plotRows = rows;
+    const fitRows = plotRows.length ? plotRows : rows;
 
-    const sx = (ev) => padL + (Math.max(0, Math.min(1, (ev - xMin) / (xMax - xMin)))) * iw;
-    const sy = (rms) => padT + (Math.max(0, Math.min(1, (rms - yMinRms) / (yMaxRms - yMinRms)))) * ih;
+    const xDom =
+      paddedRange(
+        fitRows.map((r) => r.ev),
+        0.12,
+        0.1
+      ) || [-0.45, 0.43];
+    const yDom =
+      paddedRange(
+        fitRows.map((r) => r.rms),
+        1.5,
+        0.1
+      ) || [0.4, 12.5];
+    // RMS: lower (more predictable) at top of chart
+    let xMin = xDom[0];
+    let xMax = xDom[1];
+    let yMinRms = yDom[0]; // top
+    let yMaxRms = yDom[1]; // bottom
+    if (yMinRms < 0) yMinRms = 0;
 
-    const xCutPx = sx(data.xCut);
-    const yCutPx = sy(data.yCut);
+    const sx = (ev) => padL + ((ev - xMin) / (xMax - xMin || 1)) * iw;
+    const sy = (rms) => padT + ((rms - yMinRms) / (yMaxRms - yMinRms || 1)) * ih;
+    const clampX = (ev) => Math.max(padL, Math.min(padL + iw, sx(ev)));
+    const clampY = (rms) => Math.max(padT, Math.min(padT + ih, sy(rms)));
+
+    const xCutPx = clampX(xCut);
+    const yCutPx = clampY(yCut);
+    const cutInX = xCut >= xMin && xCut <= xMax;
+    const cutInY = yCut >= yMinRms && yCut <= yMaxRms;
 
     let bg = "";
-    if (st.zoomTR) {
-      bg = `<rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="#ecfdf5" stroke="#86efac"/>`;
-    } else {
+    {
+      const left = padL;
+      const right = padL + iw;
+      const top = padT;
+      const bottom = padT + ih;
+      const cx = cutInX ? xCutPx : xCut < xMin ? left : right;
+      const cy = cutInY ? yCutPx : yCut < yMinRms ? top : bottom;
       bg = `
-        <rect x="${padL}" y="${padT}" width="${Math.max(0, xCutPx - padL)}" height="${Math.max(0, yCutPx - padT)}" fill="#f8fafc"/>
-        <rect x="${xCutPx}" y="${padT}" width="${Math.max(0, padL + iw - xCutPx)}" height="${Math.max(0, yCutPx - padT)}" fill="#ecfdf5"/>
-        <rect x="${padL}" y="${yCutPx}" width="${Math.max(0, xCutPx - padL)}" height="${Math.max(0, padT + ih - yCutPx)}" fill="#fef2f2"/>
-        <rect x="${xCutPx}" y="${yCutPx}" width="${Math.max(0, padL + iw - xCutPx)}" height="${Math.max(0, padT + ih - yCutPx)}" fill="#fffbeb"/>
-        <line x1="${xCutPx.toFixed(1)}" y1="${padT}" x2="${xCutPx.toFixed(1)}" y2="${padT + ih}" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>
-        <line x1="${padL}" y1="${yCutPx.toFixed(1)}" x2="${padL + iw}" y2="${yCutPx.toFixed(1)}" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>
-        <text x="${padL + iw - 4}" y="${padT + 12}" text-anchor="end" font-size="8.5" font-weight="700" fill="#065f46">LEADERS</text>
-        <text x="${padL + iw - 4}" y="${padT + ih - 5}" text-anchor="end" font-size="8.5" font-weight="700" fill="#92400e">HIGH-VAR</text>
-        <text x="${padL + 4}" y="${padT + 12}" font-size="8.5" font-weight="700" fill="#475569">STEADY DEV</text>
-        <text x="${padL + 4}" y="${padT + ih - 5}" font-size="8.5" font-weight="700" fill="#991b1b">AVOID</text>
+        <rect x="${left}" y="${top}" width="${Math.max(0, cx - left)}" height="${Math.max(0, cy - top)}" fill="#f8fafc"/>
+        <rect x="${cx}" y="${top}" width="${Math.max(0, right - cx)}" height="${Math.max(0, cy - top)}" fill="#ecfdf5"/>
+        <rect x="${left}" y="${cy}" width="${Math.max(0, cx - left)}" height="${Math.max(0, bottom - cy)}" fill="#fef2f2"/>
+        <rect x="${cx}" y="${cy}" width="${Math.max(0, right - cx)}" height="${Math.max(0, bottom - cy)}" fill="#fffbeb"/>
+        ${cutInX ? `<line x1="${xCutPx.toFixed(1)}" y1="${top}" x2="${xCutPx.toFixed(1)}" y2="${bottom}" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>` : ""}
+        ${cutInY ? `<line x1="${left}" y1="${yCutPx.toFixed(1)}" x2="${right}" y2="${yCutPx.toFixed(1)}" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>` : ""}
+        ${right - cx > 36 && cy - top > 16 ? `<text x="${right - 4}" y="${top + 12}" text-anchor="end" font-size="8.5" font-weight="700" fill="#065f46">LEADERS</text>` : ""}
+        ${right - cx > 40 && bottom - cy > 16 ? `<text x="${right - 4}" y="${bottom - 5}" text-anchor="end" font-size="8.5" font-weight="700" fill="#92400e">HIGH-VAR</text>` : ""}
+        ${cx - left > 48 && cy - top > 16 ? `<text x="${left + 4}" y="${top + 12}" font-size="8.5" font-weight="700" fill="#475569">STEADY DEV</text>` : ""}
+        ${cx - left > 28 && bottom - cy > 16 ? `<text x="${left + 4}" y="${bottom - 5}" font-size="8.5" font-weight="700" fill="#991b1b">AVOID</text>` : ""}
       `;
     }
 
-    const xTicks = st.zoomTR ? [0.15, 0.25, 0.35, 0.4] : [-0.4, -0.2, 0.0, 0.15, 0.3, 0.4];
-    const yTicks = st.zoomTR ? [1, 2, 3, 4, 5, 6] : [1, 3, 6, 9, 12];
+    const xTicks = niceTicks(xMin, xMax, 5).filter((v) => v >= xMin - 1e-9 && v <= xMax + 1e-9);
+    const yTicks = niceTicks(yMinRms, yMaxRms, 5).filter((v) => v >= yMinRms - 1e-9 && v <= yMaxRms + 1e-9);
     const grid =
       xTicks
         .map((v) => {
           const xx = sx(v);
-          return `<text x="${xx.toFixed(1)}" y="${padT + ih + 12}" text-anchor="middle" font-size="8.5" fill="#64748b">${v >= 0 ? "+" : ""}${v.toFixed(2)}</text>`;
+          if (xx < padL - 0.5 || xx > padL + iw + 0.5) return "";
+          return `<text x="${xx.toFixed(1)}" y="${padT + ih + 12}" text-anchor="middle" font-size="8.5" fill="#64748b">${fmtAxisX(v)}</text>`;
         })
         .join("") +
       yTicks
         .map((v) => {
           const yy = sy(v);
-          return `<text x="${padL - 5}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#64748b">${v}</text>`;
+          if (yy < padT - 0.5 || yy > padT + ih + 0.5) return "";
+          return `<text x="${padL - 5}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#64748b">${fmtAxisY(v)}</text>`;
         })
         .join("");
-
-    const plotRows = st.zoomTR ? rows.filter((r) => r.ev >= 0.14 && r.rms <= 6.2) : rows;
     const dots = plotRows
       .map((r) => {
         const cx = sx(r.ev);
@@ -479,7 +571,7 @@
         const ring = inCmp && !isSel
           ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(sz + 3.2).toFixed(1)}" fill="none" stroke="#0b1f33" stroke-width="1.2" stroke-dasharray="2 2"/>`
           : "";
-        const showLabel = isSel || inCmp || (st.zoomTR && plotRows.length <= 14);
+        const showLabel = isSel || inCmp || plotRows.length <= 12;
         const anchor = cx > W - 95 ? "end" : "start";
         const lx = anchor === "end" ? cx - 8 : cx + 8;
         return `
@@ -538,21 +630,54 @@
         <div class="q-tile"><b>${esc(c4)}</b><span>Risk</span><small>${esc(riskLine)}</small></div>
         <div class="q-tile"><b>${esc(c5)}</b><span>Class</span><small>${esc(classLabel(team, c5))}</small></div>
       </div>
-      ${showHint ? `<p class="q-code-hint">Full key and tier rules are in <strong>Definitions &amp; Methodology</strong> below.</p>` : ""}`;
+      ${showHint ? `<p class="q-code-hint">Full key and tier rules are in the <strong>FAQ</strong> panel.</p>` : ""}`;
   }
 
   function toggleCompare(name) {
     const i = st.compare.indexOf(name);
     if (i >= 0) {
       st.compare.splice(i, 1);
-    } else {
-      st.compare.push(name);
-      if (st.compare.length > 4) st.compare.shift();
+      st.toast = `Removed ${name} from compare`;
+      return "removed";
     }
+    st.compare.push(name);
+    if (st.compare.length > 4) {
+      const dropped = st.compare.shift();
+      st.toast = `Added ${name} · dropped ${dropped}`;
+    } else {
+      st.toast = `Added ${name} to compare (${st.compare.length}/4)`;
+    }
+    return "added";
+  }
+
+  function slateFilledCount() {
+    ensureSlate();
+    return st.slate.filter((s) => s.opp).length;
+  }
+
+  function tryAddToSlate(name) {
+    const ok = addToSlate(name);
+    if (ok) {
+      st.toast = `Added ${name} to slate (${slateFilledCount()}/${SLATE_N})`;
+    } else if (st.slate.some((s) => s.opp === name)) {
+      st.toast = `${name} is already on the slate`;
+    } else {
+      st.toast = "Slate is full (7) — clear a slot first";
+      st.panel = "slate";
+    }
+    return ok;
   }
 
   function renderDetailCard(team) {
-    if (!team) return "";
+    if (!team) {
+      return `
+      <section class="q-detail q-detail-empty" aria-label="Selected opponent">
+        <div class="q-detail-empty-inner">
+          <p class="q-detail-placeholder-title">No school selected</p>
+          <p class="q-detail-placeholder">Tap a point on the chart to open the team card here.</p>
+        </div>
+      </section>`;
+    }
     const inCmp = st.compare.includes(team.t);
     const miText = team.mi == null ? "distance n/a" : `${team.loc === "approx" ? "≈ " : ""}${Math.round(team.mi)} mi from Brighton`;
     return `
@@ -572,21 +697,17 @@
             <span class="q-badge ${quadBadgeClass(team.q)}">${esc(quadShort(team.q))}</span>
           </div>
         </div>
-        <div class="q-stat-strip">
-          <div><span>2027 Fcst</span><strong>${team.fc.toFixed(1)}</strong></div>
+        <div class="q-stat-strip" aria-label="Key numbers">
+          <div><span>Forecast</span><strong>${team.fc.toFixed(1)}</strong></div>
           <div><span>Win %</span><strong>${team.pw}%</strong></div>
-          <div><span>E[Δr]</span><strong class="${team.ev >= 0 ? "is-pos" : "is-neg"}">${team.ev >= 0 ? "+" : ""}${team.ev.toFixed(3)}</strong></div>
-          <div><span>Stability</span><strong>${esc(team.stab)} (${team.rms.toFixed(1)})</strong></div>
+          <div><span>Lift</span><strong class="${team.ev >= 0 ? "is-pos" : "is-neg"}">${team.ev >= 0 ? "+" : ""}${team.ev.toFixed(2)}</strong></div>
+          <div><span>Steady</span><strong>${esc(team.stab)} <span class="q-stat-sub">${team.rms.toFixed(1)}</span></strong></div>
         </div>
         ${codeTiles(team)}
         <p class="q-detail-why">${esc(team.why)}</p>
         <p class="q-detail-hist">23–26 ratings: ${esc(team.hist)} · Robust: ${team.rob}/4</p>
         <div class="q-detail-actions">
-          ${
-            st.compareOn
-              ? `<button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ In compare" : "+ Compare"}</button>`
-              : ""
-          }
+          <button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(team.t)}">${inCmp ? "✓ Compare" : "+ Compare"}</button>
           <button type="button" class="q-chip" data-q-slate-add="${esc(team.t)}">+ Slate</button>
         </div>
       </section>`;
@@ -747,7 +868,7 @@
     }
 
     return `
-      <section class="q-slate" aria-label="7-game non-region slate">
+      <section class="q-slate" id="q-slate" aria-label="7-game non-region slate">
         <div class="q-slate-head">
           <h3>7-Game Slate <span class="q-slate-count">${filled}/${SLATE_N}</span></h3>
           <div class="q-slate-head-actions">
@@ -781,10 +902,10 @@
       ["Quadrant", (t) => esc(quadShort(t.q)), null],
       ["2027 Forecast", (t) => t.fc.toFixed(1), "fc", "high"],
       ["Win odds", (t) => `${t.pw}%`, "pw", "high"],
-      ["E[Δr] (rating gain)", (t) => `${t.ev >= 0 ? "+" : ""}${t.ev.toFixed(3)}`, "ev", "high"],
-      ["Rating Impact", (t) => (t.bw == null ? "n/a" : `${t.bw >= 0 ? "+" : ""}${Number(t.bw).toFixed(2)}`), "bw", "high"],
-      ["Risk (lower = safer)", (t) => Number(t.dn).toFixed(3), "dn", "low"],
-      ["Stability (grade · RMS)", (t) => `${esc(t.stab)} · ${t.rms.toFixed(1)}`, "rms", "low"],
+      ["Expected lift", (t) => `${t.ev >= 0 ? "+" : ""}${t.ev.toFixed(3)}`, "ev", "high"],
+      ["Rating impact (win by 4)", (t) => (t.bw == null ? "n/a" : `${t.bw >= 0 ? "+" : ""}${Number(t.bw).toFixed(2)}`), "bw", "high"],
+      ["Upset cost (lower = safer)", (t) => Number(t.dn).toFixed(3), "dn", "low"],
+      ["Steady (grade · RMS)", (t) => `${esc(t.stab)} · ${t.rms.toFixed(1)}`, "rms", "low"],
       ["Robust (of 4)", (t) => `${t.rob}/4`, "rob", "high"],
       ["Top 30 rank", (t) => (t.top30 ? `#${t.top30}` : "—"), "top30", "low"],
       ["Ratings 23–26", (t) => esc(t.hist), null],
@@ -823,14 +944,17 @@
 
     const hint =
       picks.length < 2
-        ? `<p class="muted q-compare-note">Pick at least one more school (use the checkboxes in the table) to compare side by side.</p>`
+        ? `<p class="muted q-compare-note">Add at least one more school from the List (+ Compare on each row).</p>`
         : `<p class="muted q-compare-note">Best value per row is highlighted. Distance is straight-line from Brighton High School (≈ = approximate location).</p>`;
 
     return `
       <section class="q-compare" aria-label="Compare schools">
         <div class="q-compare-head">
           <h3>Compare (${picks.length} of 4)</h3>
-          <button type="button" class="q-chip" data-q-cmp-clear>Clear</button>
+          <div class="q-compare-head-actions">
+            <button type="button" class="q-chip" data-q-panel="list">Add from List</button>
+            <button type="button" class="q-chip" data-q-cmp-clear>Clear</button>
+          </div>
         </div>
         <div class="q-compare-wrap">
           <table class="q-compare-table">
@@ -842,6 +966,32 @@
       </section>`;
   }
 
+  function renderCompareEmpty() {
+    return `
+      <section class="q-compare q-compare-empty" aria-label="Compare schools">
+        <div class="q-compare-head">
+          <h3>Compare</h3>
+          <button type="button" class="q-chip" data-q-panel="list">Open List</button>
+        </div>
+        <p class="muted q-compare-hint">Tap <strong>+ Compare</strong> on schools in the List (up to 4). Then come back here for the side-by-side.</p>
+      </section>`;
+  }
+
+  function renderPanelNav() {
+    const cmpN = st.compare.length;
+    const slateN = slateFilledCount();
+    return `
+      <nav class="q-jump" aria-label="Panels">
+        ${PANELS.map((p) => {
+          const on = st.panel === p.id ? "is-on" : "";
+          let badge = "";
+          if (p.id === "compare" && cmpN) badge = `<span class="q-nav-badge">${cmpN}</span>`;
+          if (p.id === "slate" && slateN) badge = `<span class="q-nav-badge">${slateN}</span>`;
+          return `<button type="button" class="${on}" data-q-panel="${p.id}" aria-current="${st.panel === p.id ? "page" : "false"}">${esc(p.label)}${badge}</button>`;
+        }).join("")}
+      </nav>`;
+  }
+
   function render(rootEl, tabsHtml) {
     if (!rootEl) return;
     const data = root.QUADRANTS_DATA;
@@ -851,31 +1001,13 @@
     }
 
     const rows = filteredTeams(data.teams);
-    const selObj =
-      data.teams.find((x) => x.t === st.selected) ||
-      rows[0] ||
-      data.teams[0];
-    if (selObj && selObj.t !== st.selected) st.selected = selObj.t;
-
-    const clsBtns = [
-      ["non6a", "Non-6A"],
-      ["5A", "5A"],
-      ["4A", "4A"],
-      ["3A2A", "3A/2A"],
-      ["6A", "6A"],
-      ["all", "All"],
-    ]
-      .map(
-        ([k, lbl]) =>
-          `<button type="button" class="q-chip ${st.cls === k ? "is-on" : ""}" data-q-cls="${k}">${lbl}</button>`
-      )
-      .join("");
+    const selObj = st.selected ? data.teams.find((x) => x.t === st.selected) || null : null;
 
     const quadBtns = [
-      ["all", "All Quads"],
+      ["all", "All"],
       ["Leaders", "Leaders"],
       ["High-Variance Bets", "High-Var"],
-      ["Steady Dev / Low Lift", "Steady Dev"],
+      ["Steady Dev / Low Lift", "Steady"],
       ["Avoid / Volatile", "Avoid"],
     ]
       .map(
@@ -883,29 +1015,125 @@
           `<button type="button" class="q-chip ${st.quad === k ? "is-on" : ""}" data-q-quad="${esc(k)}">${lbl}</button>`
       )
       .join("");
+    const shortcutBtns = [
+      `<button type="button" class="q-chip ${st.preset === "top30" ? "is-on" : ""}" data-q-preset="top30">Top 30</button>`,
+      `<button type="button" class="q-chip ${st.preset === "leads" ? "is-on" : ""}" data-q-preset="leads">Leads</button>`,
+      `<button type="button" class="q-chip ${!st.hideR5 ? "is-on" : ""}" data-q-toggle="hideR5" aria-pressed="${!st.hideR5 ? "true" : "false"}">${st.hideR5 ? "+ Reg 5" : "Reg 5"}</button>`,
+    ].join("");
 
-    const colCount = st.compareOn ? 6 : 5;
-    const tableRows = rows
+    const listRows = rows
       .map((r) => {
         const inCmp = st.compare.includes(r.t);
+        const onSlate = st.slate.some((s) => s.opp === r.t);
+        const lift = `${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(2)}`;
         return `
-          <tr class="q-row ${r.t === st.selected ? "is-selected" : ""}" data-q-pick="${esc(r.t)}">
-            ${
-              st.compareOn
-                ? `<td class="q-cmp-cell"><input type="checkbox" class="q-cmp-box" data-q-cmp="${esc(r.t)}" ${inCmp ? "checked" : ""} aria-label="Compare ${esc(r.t)}" /></td>`
-                : ""
-            }
-            <td>
-              <div class="q-td-team">${r.top30 ? `<span class="q-rank">#${r.top30}</span> ` : ""}${esc(r.t)}</div>
-              <div class="q-td-sub">${esc(r.c27)} · ${esc(r.r27)} · ${esc(miLabel(r))}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
-            </td>
-            <td><code class="q-code-sm ${quadBadgeClass(r.q)}">${esc(r.code)}</code></td>
-            <td class="q-num">${r.pw}%</td>
-            <td class="q-num ${r.ev >= 0 ? "is-pos" : "is-neg"}">${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(2)}</td>
-            <td class="q-num">${esc(r.stab)}<span class="q-td-sub"> ${r.rms.toFixed(1)}</span></td>
-          </tr>`;
+          <li class="q-school ${r.t === st.selected ? "is-selected" : ""}">
+            <button type="button" class="q-school-main" data-q-pick="${esc(r.t)}">
+              <div class="q-school-top">
+                <div class="q-school-name">${r.top30 ? `<span class="q-rank">#${r.top30}</span> ` : ""}${esc(r.t)}</div>
+                <code class="q-code-sm ${quadBadgeClass(r.q)}">${esc(r.code)}</code>
+              </div>
+              <div class="q-school-meta">${esc(r.c27)} · ${esc(r.r27)} · ${esc(miLabel(r))}${r.tag ? ` · ${esc(r.tag)}` : ""}</div>
+              <div class="q-school-metrics" aria-label="Win percent, expected lift, steadiness, risk">
+                <div class="q-metric"><span>Win %</span><strong>${r.pw}%</strong></div>
+                <div class="q-metric"><span>Lift</span><strong class="${r.ev >= 0 ? "is-pos" : "is-neg"}">${lift}</strong></div>
+                <div class="q-metric"><span>Steady</span><strong>${esc(r.stab)} <span class="q-metric-sub">${r.rms.toFixed(1)}</span></strong></div>
+                <div class="q-metric"><span>Risk</span><strong>${esc(String(r.code || "").charAt(3) || "—")} <span class="q-metric-sub">${Number(r.dn).toFixed(2)}</span></strong></div>
+              </div>
+            </button>
+            <div class="q-school-actions">
+              <button type="button" class="q-chip ${inCmp ? "is-on" : ""}" data-q-cmp-add="${esc(r.t)}">${inCmp ? "✓ Compare" : "+ Compare"}</button>
+              <button type="button" class="q-chip ${onSlate ? "is-on" : ""}" data-q-slate-add="${esc(r.t)}">${onSlate ? "✓ Slate" : "+ Slate"}</button>
+            </div>
+          </li>`;
       })
       .join("");
+
+    const sortLabel = SORT_LABELS[st.sort] || SORT_LABELS.top30;
+    if (!PANELS.some((p) => p.id === st.panel)) st.panel = "chart";
+
+    const filtersHtml = `
+      <div class="q-filters">
+        ${renderCodeDials()}
+        <div class="q-chip-row q-chip-row-scroll" role="group" aria-label="Quadrant and shortcuts">
+          ${quadBtns}
+          <span class="q-chip-sep" aria-hidden="true"></span>
+          ${shortcutBtns}
+        </div>
+      </div>`;
+
+    const faqHtml = `
+      <section class="q-faq" aria-label="Definitions and methodology">
+        <div class="q-faq-head">
+          <h3>Definitions &amp; Methodology</h3>
+          <button type="button" class="q-chip" id="q-faq-toggle-all">${st.faqOpenAll ? "Collapse all" : "Expand all"}</button>
+        </div>
+        <input type="search" id="q-faq-search" class="q-search q-faq-search" placeholder="Search definitions, codes, methodology…" value="${esc(st.faqSearch)}" aria-label="Search definitions and methodology" />
+        <div class="q-faq-list">
+          ${(() => {
+            const fq = st.faqSearch.trim().toLowerCase();
+            const items = FAQ_ITEMS.filter(
+              (it) => !fq || `${it.q} ${faqText(it)} ${it.tags}`.toLowerCase().includes(fq)
+            );
+            if (!items.length) {
+              return `<p class="muted" style="font-size:0.82rem;padding:0.5rem 0;">No matching definitions.</p>`;
+            }
+            return items
+              .map(
+                (it) => `
+              <details class="q-faq-item" ${st.faqOpenAll || fq ? "open" : ""}>
+                <summary>${esc(it.q)}</summary>
+                <div class="q-faq-body">${faqBody(it)}</div>
+              </details>`
+              )
+              .join("");
+          })()}
+        </div>
+      </section>`;
+
+    let panelHtml = "";
+    if (st.panel === "chart") {
+      panelHtml = `
+        <section class="q-plot-card" aria-label="Quadrant chart">
+          ${buildPlotSvg(rows, data)}
+          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5${st.compare.length ? " · dashed ring = in compare" : ""}</p>
+        </section>
+        ${renderDetailCard(selObj)}`;
+    } else if (st.panel === "list") {
+      panelHtml = `
+        <section class="q-school-list-block" aria-label="Schools">
+          <div class="q-list-head">
+            <div>
+              <h3 class="q-list-title">${rows.length} school${rows.length === 1 ? "" : "s"}</h3>
+              <p class="q-list-sort">Sorted by ${esc(sortLabel)}</p>
+            </div>
+          </div>
+          <div class="q-search-row">
+            <input type="search" id="q-search" class="q-search" placeholder="Search school, region, code…" value="${esc(st.search)}" aria-label="Search schools" />
+            <select id="q-sort" class="q-sort" aria-label="Sort by">
+              <option value="top30" ${st.sort === "top30" ? "selected" : ""}>Top 30 rank</option>
+              <option value="ev" ${st.sort === "ev" ? "selected" : ""}>Expected lift</option>
+              <option value="rms" ${st.sort === "rms" ? "selected" : ""}>Steadiest first</option>
+              <option value="pw" ${st.sort === "pw" ? "selected" : ""}>Win %</option>
+              <option value="fc" ${st.sort === "fc" ? "selected" : ""}>2027 forecast</option>
+              <option value="mi" ${st.sort === "mi" ? "selected" : ""}>Closest first</option>
+              <option value="name" ${st.sort === "name" ? "selected" : ""}>A–Z</option>
+            </select>
+          </div>
+          ${
+            listRows
+              ? `<ul class="q-school-list">${listRows}</ul>`
+              : `<p class="muted q-list-empty">No schools match these filters.</p>`
+          }
+        </section>
+        ${renderDetailCard(selObj)}`;
+    } else if (st.panel === "compare") {
+      panelHtml = st.compare.length ? renderCompare(data.teams) : renderCompareEmpty();
+    } else if (st.panel === "slate") {
+      panelHtml = renderSlate(data.teams);
+    } else {
+      panelHtml = faqHtml;
+    }
 
     rootEl.innerHTML = `
       <div class="shots-admin shots-prep quadrants-page">
@@ -914,91 +1142,10 @@
           <h2>2027 Opponent Quadrants</h2>
           <p class="muted q-sub">${esc(data.note)}</p>
         </div>
-
-        <div class="q-controls">
-          <div class="q-chip-row" role="group" aria-label="Classification filter">${clsBtns}</div>
-          <div class="q-chip-row" role="group" aria-label="Quadrant filter">${quadBtns}</div>
-          <div class="q-chip-row" role="group" aria-label="Quick presets">
-            <button type="button" class="q-chip ${st.preset === "top30" ? "is-on" : ""}" data-q-preset="top30">Top 30</button>
-            <button type="button" class="q-chip ${st.preset === "leads" ? "is-on" : ""}" data-q-preset="leads">Ryan's Leads</button>
-            <button type="button" class="q-chip ${st.zoomTR ? "is-on" : ""}" data-q-toggle="zoomTR">Zoom Leaders</button>
-            <button type="button" class="q-chip ${st.hideR5 ? "is-on" : ""}" data-q-toggle="hideR5">Hide Reg 5</button>
-            <button type="button" class="q-chip ${st.compareOn ? "is-on" : ""}" data-q-toggle="compareOn" aria-pressed="${st.compareOn ? "true" : "false"}">${st.compareOn ? "Compare ✓" : "Compare"}</button>
-          </div>
-          <div class="q-search-row">
-            <input type="search" id="q-search" class="q-search" placeholder="Search school, region, code…" value="${esc(st.search)}" aria-label="Search schools" />
-            <select id="q-sort" class="q-sort" aria-label="Sort by">
-              <option value="top30" ${st.sort === "top30" ? "selected" : ""}>Sort: Top 30</option>
-              <option value="ev" ${st.sort === "ev" ? "selected" : ""}>Sort: E[Δr]</option>
-              <option value="rms" ${st.sort === "rms" ? "selected" : ""}>Sort: Stability</option>
-              <option value="pw" ${st.sort === "pw" ? "selected" : ""}>Sort: Win %</option>
-              <option value="fc" ${st.sort === "fc" ? "selected" : ""}>Sort: 2027 Fcst</option>
-              <option value="mi" ${st.sort === "mi" ? "selected" : ""}>Sort: Distance (closest)</option>
-              <option value="name" ${st.sort === "name" ? "selected" : ""}>Sort: A–Z</option>
-            </select>
-          </div>
-          ${renderCodeDials()}
-        </div>
-
-        <div class="q-plot-card">
-          ${buildPlotSvg(rows, data)}
-          <p class="q-plot-caption">${rows.length} school${rows.length === 1 ? "" : "s"} · ▲ 6A · ■ 5A · ● 4A/other · ◇ Region 5${st.compare.length ? " · dashed ring = in compare" : ""}</p>
-        </div>
-
-        ${renderDetailCard(selObj)}
-        ${renderCompare(data.teams)}
-        ${
-          st.compareOn && !st.compare.length
-            ? `<p class="muted q-compare-hint">Compare is on — tick schools in the table (up to 4).</p>`
-            : ""
-        }
-        ${renderSlate(data.teams)}
-
-        <div class="q-table-wrap">
-          <table class="q-table ${st.compareOn ? "q-table-cmp" : ""}">
-            <thead>
-              <tr>
-                ${st.compareOn ? `<th class="q-cmp-head"><span class="sr-only">Compare</span></th>` : ""}
-                <th>School</th>
-                <th>Code</th>
-                <th class="q-num">Win</th>
-                <th class="q-num">E[Δr]</th>
-                <th class="q-num">Stability</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${tableRows || `<tr><td colspan="${colCount}" class="muted" style="text-align:center;padding:1rem;">No schools match these filters.</td></tr>`}
-            </tbody>
-          </table>
-        </div>
-
-        <section class="q-faq" aria-label="Definitions and methodology">
-          <div class="q-faq-head">
-            <h3>Definitions &amp; Methodology</h3>
-            <button type="button" class="q-chip" id="q-faq-toggle-all">${st.faqOpenAll ? "Collapse all" : "Expand all"}</button>
-          </div>
-          <input type="search" id="q-faq-search" class="q-search q-faq-search" placeholder="Search definitions, codes, methodology…" value="${esc(st.faqSearch)}" aria-label="Search definitions and methodology" />
-          <div class="q-faq-list">
-            ${(() => {
-              const fq = st.faqSearch.trim().toLowerCase();
-              const items = FAQ_ITEMS.filter(
-                (it) => !fq || `${it.q} ${faqText(it)} ${it.tags}`.toLowerCase().includes(fq)
-              );
-              if (!items.length) {
-                return `<p class="muted" style="font-size:0.82rem;padding:0.5rem 0;">No matching definitions.</p>`;
-              }
-              return items
-                .map(
-                  (it) => `
-                <details class="q-faq-item" ${st.faqOpenAll || fq ? "open" : ""}>
-                  <summary>${esc(it.q)}</summary>
-                  <div class="q-faq-body">${faqBody(it)}</div>
-                </details>`
-                )
-                .join("");
-            })()}
-          </div>
-        </section>
+        ${filtersHtml}
+        ${st.toast ? `<p class="q-toast" role="status">${esc(st.toast)}</p>` : ""}
+        <div class="q-panel" data-panel="${esc(st.panel)}">${panelHtml}</div>
+        ${renderPanelNav()}
       </div>`;
 
     // Bind events
@@ -1025,10 +1172,20 @@
     rootEl.querySelectorAll("[data-q-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-q-toggle");
-        if (key === "zoomTR") st.zoomTR = !st.zoomTR;
         if (key === "hideR5") st.hideR5 = !st.hideR5;
-        if (key === "compareOn") st.compareOn = !st.compareOn;
+        st.toast = "";
         render(rootEl, tabsHtml);
+      });
+    });
+    rootEl.querySelectorAll("[data-q-panel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-q-panel");
+        if (!id || !PANELS.some((p) => p.id === id)) return;
+        st.panel = id;
+        st.toast = "";
+        st.codeDialOpen = null;
+        render(rootEl, tabsHtml);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
     rootEl.querySelector("#q-search")?.addEventListener("input", (e) => {
@@ -1090,20 +1247,13 @@
       render(rootEl, tabsHtml);
     });
     rootEl.querySelector("[data-q-dial-clear]")?.addEventListener("click", () => {
-      st.codeDial = [[], [], [], [], []];
+      st.codeDial = Array.from({ length: CODE_DIALS.length }, () => []);
       st.codeDialOpen = null;
       render(rootEl, tabsHtml);
     });
-    // Compare checkboxes: stop the click from also selecting the row.
-    rootEl.querySelectorAll("[data-q-cmp]").forEach((box) => {
-      box.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleCompare(box.getAttribute("data-q-cmp"));
-        render(rootEl, tabsHtml);
-      });
-    });
     rootEl.querySelectorAll("[data-q-cmp-add]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         toggleCompare(btn.getAttribute("data-q-cmp-add"));
         render(rootEl, tabsHtml);
       });
@@ -1148,13 +1298,9 @@
       });
     });
     rootEl.querySelectorAll("[data-q-slate-add]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const name = btn.getAttribute("data-q-slate-add");
-        if (!addToSlate(name)) {
-          st.slateError = st.slate.some((s) => s.opp === name)
-            ? `${name} is already on the slate.`
-            : "Slate is full (7/7). Clear a slot first.";
-        }
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        tryAddToSlate(btn.getAttribute("data-q-slate-add"));
         render(rootEl, tabsHtml);
       });
     });
@@ -1232,7 +1378,11 @@
     rootEl.querySelectorAll("[data-q-pick]").forEach((el) => {
       el.addEventListener("click", () => {
         st.selected = el.getAttribute("data-q-pick") || st.selected;
+        st.toast = "";
         render(rootEl, tabsHtml);
+        if (st.panel === "chart") {
+          rootEl.querySelector(".q-detail")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
     });
     rootEl.querySelector("#q-faq-search")?.addEventListener("input", (e) => {
