@@ -18,6 +18,7 @@ This is an offline research workspace within the existing MaxPreps research area
 - [E03 Multi-year backtest & 2027 forecast](results/e03-2026-12-11-multiyear-forecast.json): 2023–2026 statewide MaxPreps panel, rolling out-of-sample backtests, 2027 recency-weighted shrunk forecasts, program stability grades, and Brighton 9–1/8–2/7–3/6–4 stress tests.
 - [E04 2027 Draft Classifications, Coaching Scenarios & 7-Game Portfolios](results/e04-2026-12-11-portfolios-and-2027-draft.json): official UHSAA Dec. 9 draft classes (112/112 matched, 21-team 6A pool), Bountiful/Timpview/Crimson Cliffs coaching scenarios, full 17-game portfolio simulations (N=5,000), and 8th-game vs. rest sensitivity.
 - [Coach-ready brief for Ryan](RYAN_2027_SCHEDULING_BRIEF.md): 1-page action summary of live leads, steady non-6A outreach targets, and two recommended 7-game blueprints.
+- [Quadrants app how-to for Ryan](RYAN_QUADRANT_APP_HOWTO.md): detailed phone-UI guide (Chart / List / Compare / Slate / 2026 / FAQ), code key, Calc Impact spine, screenshot checklist for an illustrated handout.
 
 ## What we are optimizing
 
