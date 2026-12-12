@@ -88,7 +88,7 @@
     {
       q: "What do the 4 Quadrants mean?",
       tags: "quadrants leaders high-var steady dev avoid colors",
-      a: "The chart plots Expected 2027 Rating Return (X-axis, cutoff +0.15 pts) against 2023–2026 Program Stability (Y-axis, cutoff 6.0 YoY RMS). Top-Right (Green · Leaders): high rating lift AND dependable program — primary outreach targets. Bottom-Right (Amber · High-Var): strong projected return, but wide year-to-year swings. Top-Left (Blue · Steady Dev): safe 97–99% wins with near-zero rating lift — good for 1–2 early confidence games. Bottom-Left (Red · Avoid): rating drag (e.g. Cyprus) or high-downside stretch risks.",
+      a: "Left→right = how much booking this team helps Brighton's rating (right of the dashed line = useful lift). Bottom→top = how predictable that program has been (higher = steadier). Top-Right (Green · Leaders): high rating lift AND dependable — primary targets. Bottom-Right (Amber · High-Var): strong lift, but boom/bust year to year. Top-Left (Blue · Steady Dev): safe wins with little rating lift — good for 1–2 early confidence games. Bottom-Left (Red · Avoid): rating drag or high-downside stretch risks.",
     },
     {
       q: "How do I read the 5-Character Code (e.g. 1BAB5)?",
@@ -357,8 +357,8 @@
         <rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="none" stroke="#cbd5e1"/>
         ${grid}
         ${dots}
-        <text x="${padL + iw / 2}" y="${H - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Expected 2027 Return E[Δr] →</text>
-        <text x="10" y="${padT + ih / 2}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" transform="rotate(-90 10 ${padT + ih / 2})">YoY RMS (↑ Steadier)</text>
+        <text x="${padL + iw / 2}" y="${H - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Rating help if we book them →</text>
+        <text x="10" y="${padT + ih / 2}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155" transform="rotate(-90 10 ${padT + ih / 2})">More predictable ↑</text>
       </svg>`;
   }
 
